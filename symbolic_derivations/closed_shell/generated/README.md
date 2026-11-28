@@ -69,3 +69,8 @@ and `derive_p_space(method)` including the fully collected metric
 and force components. The physical bra is the adjoint of the CI
 ket, and no normalization denominator is introduced. The derivations
 do not implement numerical orbital velocities or time propagation.
+
+The numerical counterparts and their validation are described in
+[`dev/closed_shell_p_space_kernels.md`](../../../dev/closed_shell_p_space_kernels.md).
+Use `generate_p_space_contractions.py` to regenerate the frozen
+numerical P-space contraction table independently of these LaTeX fragments.
