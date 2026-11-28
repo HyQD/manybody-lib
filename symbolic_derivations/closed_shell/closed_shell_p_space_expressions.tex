@@ -1,0 +1,269 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[margin=0.68in]{geometry}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\allowdisplaybreaks[4]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+\setlength{\headheight}{14pt}
+\setlength{\jot}{2pt}
+\raggedbottom
+\numberwithin{equation}{section}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Closed-shell CI internal orbital equations}
+\fancyhead[R]{\nouppercase{\leftmark}}
+\fancyfoot[C]{\thepage}
+\title{Closed-shell projected one-body actions and\\
+       direct P-space orbital equations through triples}
+\author{}
+\date{29 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Exact symbolic expressions for the projected action of a one-body operator
+and the contracted P-space orbital metric and driving forces in CIS, CID,
+CISD, CIDT and CISDT. The expressions use the HJO right singles/doubles
+and Matthews triples parametrizations, physical Hermitian bras, and no
+explicit normalization denominator. The internal orbital equations
+correspond to variational imaginary-time relaxation with no inactive
+core or external one-particle orbital directions. Rank selection
+evaluates the omitted-configuration projection without constructing
+the sixth-order $\zeta$ tensor or quadruple CI coefficients.
+\end{abstract}
+\tableofcontents
+\clearpage
+
+\section{Definitions and conventions}
+
+The closed-shell reference is $|\Phi_0\rangle$. Occupied spatial
+orbitals are indexed by $i,j,k,l,\ldots$, virtual spatial orbitals
+by $a,b,c,d,\ldots$, and general spatial orbitals by $p,q,r,s,\ldots$.
+Use the spin-free operators
+\begin{align}
+E_{pq}&=\sum_\sigma a^\dagger_{p\sigma}a_{q\sigma},\\
+e_{pqrs}&=\sum_{\sigma\tau}a^\dagger_{p\sigma}a^\dagger_{q\tau}
+a_{s\tau}a_{r\sigma}=E_{pr}E_{qs}-\delta_{qr}E_{ps}.
+\end{align}
+The electronic Hamiltonian is
+\begin{align}
+H&=\sum_{pq}h^p_qE_{pq}+\frac12\sum_{pqrs}u^{pq}_{rs}e_{pqrs},\\
+f^p_q&=h^p_q+\sum_i(2u^{pi}_{qi}-u^{pi}_{iq}).
+\end{align}
+Here $u^{pq}_{rs}=\langle pq|rs\rangle$ are ordinary spatial
+physicists' two-electron integrals, not antisymmetrized integrals.
+The generated force expressions use $f$ and $u$, equivalent to the
+bare Hamiltonian via the equation above. The reference energy is
+grade zero and does not enter any omitted-space driving term.
+All orbital and amplitude quantities may be complex.
+
+Repeated internal labels are summed. External occupied and virtual
+indices are fixed. Dummy labels are renamed for display, using
+$i,j,k,l,m,n$ and $a,b,c,d,e,f$, with primed labels if required.
+
+Define the right excitation-rank components
+\begin{align}
+|\Psi_0\rangle&=C_0|\Phi_0\rangle,\\
+|\Psi_1\rangle&=\sum_{ai}C_i^aE_{ai}|\Phi_0\rangle,\\
+|\Psi_2\rangle&=\frac12\sum_{abij}C_{ij}^{ab}E_{ai}E_{bj}|\Phi_0\rangle,\\
+|\Psi_3\rangle&=\frac16\sum_{abcijk}C_{ijk}^{abc}E_{ai}E_{bj}E_{ck}|\Phi_0\rangle.
+\end{align}
+The doubles and triples right amplitudes are simultaneous-column
+symmetric. The Matthews triples null space is the fully symmetric
+occupied-index component; the right sigma vector is metric-resolved
+in the physical gauge. The metric and force expressions use the
+\emph{physical} Hermitian bra of these states, with the same rank
+prefactors. In particular a starred amplitude is not an independent
+HJO dual coefficient.
+
+The retained set of ranks $\mathcal R$ is $\{0,1\}$ for CIS,
+$\{0,2\}$ for CID, $\{0,1,2\}$ for CISD, $\{0,2,3\}$ for CIDT,
+and $\{0,1,2,3\}$ for CISDT. The ket is
+$|\Psi\rangle=\sum_{r\in\mathcal R}|\Psi_r\rangle$.
+Let $\Pi_r$ denote the projector onto the excitation-rank sector:
+\[
+\Pi=\sum_{r\in\mathcal R}\Pi_r,\qquad \Omega=1-\Pi.
+\]
+These are many-electron projectors, distinct from the one-particle
+external-space projector $Q=0$ throughout this document.
+
+\section{Projected one-body sigma vectors}
+
+For arbitrary (not necessarily Hermitian) $A^p_q$ define
+\[
+\hat A=\sum_{pq} A^p_q E_{pq}= A_0 + \hat A_N,
+\qquad A_0=2\sum_i A^i_i .
+\]
+The projected right action is
+\[
+\Pi\hat A|\Psi\rangle=\sum_{r\in\mathcal R}|\sigma_{A,r}\rangle,
+\]
+where each $|\sigma_{A,r}\rangle$ has the same excitation-rank
+prefactors and right parametrization as $|\Psi_r\rangle$.
+HJO dual projections and Matthews metric resolution give the
+right components below. Only rank-preserving and adjacent rank
+pairs can be connected by a one-body operator.
+The symbols $A_0,A^p_q$ are kept separate, with the trace definition
+above applied when evaluating a bare one-body operator.
+
+For a pure occupied--virtual connection $Y^\dagger=-Y$,
+the diagonal blocks and $Y_0$ are zero. The projected action
+$\sigma_Y$ enters the normalized imaginary-time coefficient
+equation as $\mathbf C'=-\boldsymbol\sigma_H-\boldsymbol\sigma_Y+E\mathbf C$.
+
+\input{generated/projected_one_body_sigma.tex}
+
+\section{General P-space metric and driving terms}
+
+For the orbital pair $(a,i)$, let
+\[
+|u_{ai}\rangle=\Omega E_{ai}|\Psi\rangle,\qquad
+|v_{ai}\rangle=\Omega E_{ia}|\Psi\rangle .
+\]
+Define the contracted metric blocks and force vectors
+\begin{align}
+U_{ai,bj}&=\langle u_{ai}|u_{bj}\rangle, &
+V_{ai,bj}&=\langle v_{ai}|v_{bj}\rangle, &
+C_{ai,bj}&=\langle u_{ai}|v_{bj}\rangle,\\
+F_{+,ai}&=\langle u_{ai}|H|\Psi\rangle, &
+F_{-,ai}&=\langle v_{ai}|H|\Psi\rangle .
+\end{align}
+The metric block $C$ denotes a tangent cross-Gram matrix,
+not a CI amplitude. These expressions are unnormalized; no division
+by $\langle\Psi|\Psi\rangle$ is included. A common positive
+normalization cancels from the orbital equation.
+
+For the anti-Hermitian internal imaginary-time connection,
+$y_{ai}=Y^a_i=\langle\phi_a|\phi'_i\rangle$ and
+$Y^i_a=-(y_{ai})^*$, eliminating the explicit coefficient
+velocities leaves the least-squares residual
+\[
+|R\rangle=\Omega H|\Psi\rangle
++\sum_{ai}(y_{ai}|u_{ai}\rangle-y_{ai}^*|v_{ai}\rangle).
+\]
+Stationarity of its squared norm with respect to the real and
+imaginary parts of $y$ gives
+\begin{align}
+M y-N y^*&=-g,\\
+M&=U+V^T,\qquad N=C+C^T,\qquad g=F_+-F_-^*.
+\end{align}
+$T$ exchanges the complete pairs $(a,i)$ and $(b,j)$, not
+individual orbital indices. $U,V,M$ are Hermitian and $N$ is
+symmetric. In real coordinates,
+\[
+\begin{pmatrix}
+\operatorname{Re}(M-N)&-\operatorname{Im}(M+N)\\
+\operatorname{Im}(M-N)&\operatorname{Re}(M+N)
+\end{pmatrix}
+\begin{pmatrix}\operatorname{Re}y\\\operatorname{Im}y\end{pmatrix}
+=-\begin{pmatrix}\operatorname{Re}g\\\operatorname{Im}g\end{pmatrix}.
+\]
+The real matrix is positive semidefinite as a tangent Gram matrix;
+null directions require a rank-aware solution.
+For CIS, CISD and CISDT the reverse omitted tangent vanishes,
+so $V=C=F_-=0$ and the system is $Uy=-F_+$.
+
+\subsection{Excitation-rank selection and shared blocks}
+
+The grade of an operator is its number of virtual creations minus its
+number of virtual annihilations. Let $H^{(d)}$ denote the grade-$d$
+component of $H$; $d\in\{-2,-1,0,1,2\}$. Since $E_{ai}$ has grade
+$+1$ and $E_{ia}$ grade $-1$, the omitted rank in every contraction is
+uniquely selected. The following shared rank-pair blocks are used:
+\begin{align}
+U^{(r,s)}_{ai,bj}&=\langle\Psi_r|E_{ia}E_{bj}|\Psi_s\rangle,\\
+V^{(r,s)}_{ai,bj}&=\langle\Psi_r|E_{ai}E_{jb}|\Psi_s\rangle,\\
+C^{(r,s)}_{ai,bj}&=\langle\Psi_r|E_{ia}E_{jb}|\Psi_s\rangle,\\
+F_{+,ai}^{(r,s)}&=\langle\Psi_r|E_{ia}H^{(r+1-s)}|\Psi_s\rangle,\\
+F_{-,ai}^{(r,s)}&=\langle\Psi_r|E_{ai}H^{(r-1-s)}|\Psi_s\rangle.
+\end{align}
+For $U$, require $r+1=s+1\notin\mathcal R$; for $V$, require
+$r-1=s-1\geq0$ outside $\mathcal R$; for $C$, require
+$r+1=s-1\notin\mathcal R$. For the forces require $r+1$ or
+$r-1\geq0$, respectively, outside $\mathcal R$, and
+$|r\pm1-s|\leq2$. Both $r,s$ belong to $\mathcal R$.
+Thus the many-electron projector is implemented exactly by
+rank selection, not by subtraction of similar retained and
+full-space contractions.
+
+For contiguous ranks $0,\ldots,L$, for example,
+\[
+U=U^{(L,L)},\qquad F_+=F_+^{(L,L)}+F_+^{(L,L-1)}.
+\]
+The second force contribution is the double transfer from
+$L-1$ to $L+1$. In terms of the bare two-body Hamiltonian,
+the full forward two-body contraction consists of
+\begin{align}
+&\sum_{kbjl}u^{kb}_{jl}
+ \langle\Psi_L|E_{ia}e_{kbjl}|\Psi_L\rangle
+ +\sum_{bcjd}u^{bc}_{jd}
+ \langle\Psi_L|E_{ia}e_{bcjd}|\Psi_L\rangle
+\notag\\
+&\quad+\frac12\sum_{bcjl}u^{bc}_{jl}
+ \langle\Psi_L|E_{ia}e_{bcjl}|\Psi_{L-1}\rangle.
+\end{align}
+The last term is absent from the printed Eq.~(25) of
+Miyagi and Madsen~\cite{MM2014}, although it follows directly
+from their unreduced Eqs.~(22)--(24). In addition the spatial
+spin-free operator $e_{pqrs}$ is symmetric under simultaneous
+pair exchange, not separately antisymmetric in either index pair.
+The contractions here use unrestricted spatial sums, allowing repeated
+spatial labels, rather than Eq.~(25)'s strict index inequalities.
+
+\section{Direct contracted metric blocks}
+
+Each block is printed once below. The assembly table specifies
+the complete expression for every truncation. The free indices
+are $(a,i,b,j)$ throughout.
+
+\input{generated/p_space_metric.tex}
+
+\section{Direct contracted orbital driving terms}
+
+Each force block is printed once, including the terms coupling
+the highest retained rank to the lower rank that reaches its
+omitted neighbour by a double transfer. The free indices are
+$(a,i)$. There is no explicit sixth-order $\zeta$ tensor.
+
+\input{generated/p_space_force.tex}
+
+\section{Reproducibility}
+
+From the repository root run
+\begin{verbatim}
+python symbolic_derivations/closed_shell/generate_p_space.py \
+    --method all --section all \
+    --output-dir symbolic_derivations/closed_shell/generated
+\end{verbatim}
+Compile this document from
+\texttt{symbolic\_derivations/closed\_shell}:
+\begin{verbatim}
+latexmk -pdf -interaction=nonstopmode -halt-on-error \
+    closed_shell_p_space_expressions.tex
+\end{verbatim}
+The symbolic API also returns the fully collected components for
+each method, in particular the final $M,N,g$ expressions.
+The derivation is not a numerical orbital equation solver or an
+imaginary-time propagation implementation.
+
+\begin{thebibliography}{9}
+\bibitem{HJO}
+T. Helgaker, P. J{\o}rgensen and J. Olsen, \emph{Molecular Electronic-Structure
+Theory}, Wiley (2000), \href{https://doi.org/10.1002/9781119019572}
+{doi:10.1002/9781119019572}.
+\bibitem{MM2014}
+H. Miyagi and L. B. Madsen, Time-dependent restricted-active-space
+self-consistent-field theory for laser-driven many-electron dynamics.
+II. Extended formulation and numerical analysis,
+\emph{Phys. Rev. A} \textbf{89}, 063416 (2014),
+\href{https://doi.org/10.1103/PhysRevA.89.063416}
+{doi:10.1103/PhysRevA.89.063416}.
+\bibitem{Matthews}
+D. A. Matthews, \emph{Non-orthogonal Spin-adaptation and Application to Coupled Cluster up to Quadruple Excitations}, Ph.D. thesis,
+University of Texas at Austin (2014), \href{https://www.cs.utexas.edu/~flame/pubs/DevinDissertation.pdf}{dissertation}.
+\end{thebibliography}
+\end{document}

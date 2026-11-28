@@ -9,6 +9,20 @@ from .canonicalize import canonicalize_expression, canonicalize_term
 from .commutators import atomic_commutator, commutator, multiply
 from .conjugation import conjugate_scalar_expression
 from .equations import (
+    ONE_BODY,
+    ONE_BODY_REFERENCE,
+    PSpaceEquations,
+    build_normal_ordered_one_body,
+    derive_one_body_sigma,
+    one_body_sigma_to_latex,
+    derive_p_space,
+    derive_metric_rank_block,
+    derive_p_space_metric,
+    metric_rank_blocks,
+    derive_force_rank_block,
+    derive_p_space_force,
+    derive_p_space_driving_force,
+    force_rank_blocks,
     CIRDMs,
     DerivationMeasurement,
     MatthewsRDMs,
@@ -117,6 +131,20 @@ from .tensors import (
 
 
 __all__ = [
+    "ONE_BODY",
+    "ONE_BODY_REFERENCE",
+    "PSpaceEquations",
+    "build_normal_ordered_one_body",
+    "derive_one_body_sigma",
+    "one_body_sigma_to_latex",
+    "derive_p_space",
+    "derive_metric_rank_block",
+    "derive_p_space_metric",
+    "metric_rank_blocks",
+    "derive_force_rank_block",
+    "derive_p_space_force",
+    "derive_p_space_driving_force",
+    "force_rank_blocks",
     "CILeftState",
     "CIRDMs",
     "CIState",

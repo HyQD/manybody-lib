@@ -45,3 +45,27 @@ LaTeX renderer substitutes conventional occupied labels `i,j,k,l,m,n` and
 virtual labels `a,b,c,d,e,f` term by term while avoiding free-index
 collisions.  Primed labels are used only when a term needs more than six
 distinct indices in one orbital space.
+
+## Projected one-body and direct P-space orbital equations
+
+`projected_one_body_sigma.tex`, `p_space_metric.tex` and
+`p_space_force.tex` are generated for the five closed-shell CI
+truncations by the native spin-free symbolic engine. The complete
+document is `../closed_shell_p_space_expressions.tex` (with compiled
+PDF alongside it). The P-space fragments contain shared rank-pair
+blocks and exact method-specific assembly tables, not six-index
+zeta tensors or omitted-rank CI amplitudes.
+
+Regenerate all three fragments from the repository root:
+
+```bash
+python symbolic_derivations/closed_shell/generate_p_space.py \
+    --method all --section all \
+    --output-dir symbolic_derivations/closed_shell/generated
+```
+
+The symbolic package also exposes `derive_one_body_sigma(method)`
+and `derive_p_space(method)` including the fully collected metric
+and force components. The physical bra is the adjoint of the CI
+ket, and no normalization denominator is introduced. The derivations
+do not implement numerical orbital velocities or time propagation.
