@@ -13,6 +13,8 @@ spaces.
 
 The full and reference-normal-ordered [CCSDT density matrices](spin_orbital_ccsdt_rdms.md)
 use the same parametrization.
+The [configuration weights derivation](spin_orbital_ccsd.md#configuration-weights)
+gives the determinant overlaps and excitation-rank weights through CCSDT.
 
 ## States and projections
 

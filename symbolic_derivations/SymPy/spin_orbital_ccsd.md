@@ -613,6 +613,147 @@ antisymmetrized products of the $\Lambda_1=0$ transition 1RDM and its
 linear $\Lambda_1$ correction. In CCD, excitation parity leaves five
 independent normal-ordered 2RDM blocks.
 
+## Configuration weights
+
+For each normalized determinant $|\Phi_\mu\rangle$ in the fixed spin-orbital
+basis, set $P_\mu=|\Phi_\mu\rangle\langle\Phi_\mu|$ and define
+$c_\mu=\langle\Phi_\mu|\Psi\rangle$ and
+$\widetilde c_\mu=\langle\widetilde\Psi|\Phi_\mu\rangle$.
+The bivariational expectation of a Hermitian projector is
+
+$$
+w_\mu=\operatorname{Re}\langle\widetilde\Psi|P_\mu|\Psi\rangle
+     =\operatorname{Re}(\widetilde c_\mu c_\mu),\qquad
+W_r=\sum_{\mu:\operatorname{rank}(\mu)=r}w_\mu .
+$$
+
+The real-amplitude expression in the paper is recovered when the product
+is real. For complex amplitudes, use the bra coefficient as supplied and
+take the real part after multiplying. The weights depend on the orbital
+basis, and individual weights can be negative or exceed one.
+[Kristiansen et al. (2025), Sec. 2 and Appendix A](#reference)
+
+### Weights summed by excitation rank
+
+Let $N_v=\sum_a a_a^\dagger a_a$ count electrons in the virtual space.
+A rank-$r$ determinant has eigenvalue $r$ under $N_v$. Since
+$[N_v,T_r]=rT_r$, $N_v|\Phi_0\rangle=0$, and the excitation operators
+commute, the generating polynomial is
+
+$$
+\begin{aligned}
+G(z)&=\langle\widetilde\Psi|z^{N_v}|\Psi\rangle\\
+    &=\left\langle\Phi_0\left|(1+\Lambda)
+      \exp\left(\sum_{r=1}^{3}(z^r-1)T_r\right)\right|\Phi_0\right\rangle,
+\qquad W_r=\operatorname{Re}([z^r]G(z)).
+\end{aligned}
+$$
+
+Write $\langle X\rangle_0=\langle\Phi_0|X|\Phi_0\rangle$ and define
+
+$$
+\begin{aligned}
+A &= \langle\Lambda_1T_1\rangle_0,
+& B &= \langle\Lambda_2T_2\rangle_0,
+& C &= \tfrac12\langle\Lambda_2T_1^2\rangle_0,\\
+D &= \langle\Lambda_3T_3\rangle_0,
+& E &= \langle\Lambda_3T_1T_2\rangle_0,
+& F &= \tfrac16\langle\Lambda_3T_1^3\rangle_0 .
+\end{aligned}
+$$
+
+At CCSDT, $G(z)$ is
+$1+A(z-1)+B(z^2-1)+C(z-1)^2+D(z^3-1)+E(z-1)(z^2-1)+F(z-1)^3$.
+Its coefficients yield
+
+$$
+\begin{aligned}
+W_0&=\operatorname{Re}(1-A-B+C-D+E-F),\\
+W_1&=\operatorname{Re}(A-2C-E+3F),\\
+W_2&=\operatorname{Re}(B+C-E-3F),\\
+W_3&=\operatorname{Re}(D+E+F).
+\end{aligned}
+$$
+
+In spin-orbital indices the contractions are
+
+$$
+\begin{aligned}
+A &= \lambda_a^i t_i^a,&
+B &= \tfrac14\lambda_{ab}^{ij}t_{ij}^{ab},&
+C &= \tfrac12\lambda_{ab}^{ij}t_i^a t_j^b,\\
+D &= \tfrac1{36}\lambda_{abc}^{ijk}t_{ijk}^{abc},&
+E &= \tfrac14 K_{ij}^{ab}t_{ij}^{ab},&
+F &= \tfrac16 K_{ij}^{ab}t_i^a t_j^b,\\
+K_{ij}^{ab}&=\lambda_{abc}^{ijk}t_k^c .
+\end{aligned}
+$$
+
+All repeated indices are summed. The rank-four contraction $K$ is shared
+by $E$ and $F$. Lower truncations set the omitted amplitudes to zero.
+The sum of the weights is
+$G(1)=\langle\widetilde\Psi|\Psi\rangle=1$, and weights beyond the highest
+rank of $\Lambda$ vanish.
+
+### Individual determinant weights
+
+Use the ordered-excitation convention above. Write
+$\mathcal D_r=\det[t_{i_q}^{a_p}]_{p,q=1}^r$ for the associated singles
+minor, and let $P_v=1-\pi_{ab}-\pi_{ac}$ and $P_o=1-\pi_{ij}-\pi_{ik}$,
+where $\pi$ exchanges the indicated labels throughout the term.
+For a rank-$r$ ket overlap, retain total excitation rank $r$ in $e^T$.
+For a bra overlap paired with $\Lambda_n$, retain rank $n-r$ in $e^{-T}$.
+The $T_1^r/r!$ terms in the ket give the corresponding singles minors
+by the antisymmetry of the excitation labels.
+The ket and bra coefficients through triples are
+
+$$
+\begin{aligned}
+c_0 &= 1, & \widetilde c_0 &= 1-A-B+C-D+E-F,\\
+c_i^a &= t_i^a,
+ & \widetilde c_a^i &= \lambda_a^i-\lambda_{ab}^{ij}t_j^b
+     -\tfrac14\lambda_{abc}^{ijk}t_{jk}^{bc}
+     +\tfrac12\lambda_{abc}^{ijk}t_j^b t_k^c,\\
+c_{ij}^{ab} &= t_{ij}^{ab}+\mathcal D_2,
+ & \widetilde c_{ab}^{ij} &= \lambda_{ab}^{ij}-\lambda_{abc}^{ijk}t_k^c,\\
+c_{ijk}^{abc} &= t_{ijk}^{abc}+P_vP_o(t_i^a t_{jk}^{bc})+\mathcal D_3,
+ & \widetilde c_{abc}^{ijk} &= \lambda_{abc}^{ijk}.
+\end{aligned}
+$$
+
+Each distinct determinant occurs once when both occupied and virtual
+index tuples are strictly increasing. The dense per-determinant arrays
+repeat each weight $(r!)^2$ times for rank $r$, so divide an unrestricted
+array sum by $(r!)^2$ to recover $W_r$.
+
+### Numerical interface
+
+```python
+from manybody_lib.coupled_cluster.spin_orbital import ccs, ccd, ccsd, ccsdt
+
+W0, W1 = ccs.compute_configuration_weights(t1, l1)
+W0, W1, W2 = ccd.compute_configuration_weights(t2, l2)
+W0, W1, W2 = ccsd.compute_configuration_weights(t1, t2, l1, l2)
+W0, W1, W2, W3 = ccsdt.compute_configuration_weights(t1, t2, t3, l1, l2, l3)
+w0, w1, w2, w3 = ccsdt.compute_configuration_weights(
+    t1, t2, t3, l1, l2, l3, per_determinant=True
+)
+```
+
+The default returns excitation-rank totals, with $W_1=0$ for CCD.
+Set `per_determinant=True` to obtain the same tuple with a scalar reference
+weight and virtual-first weight arrays for the positive ranks.
+The symbolic script obtains the overlaps by Wick pairing and extracts
+the coefficients of $G(z)$. Run it from the repository root with SymPy
+available. The `--method` option also accepts `ccs`, `ccd`, or `ccsd`.
+
+```bash
+python symbolic_derivations/SymPy/spin_orbital_cc_configuration_weights.py --method ccsdt
+```
+
+The output uses `align`. Enable `\allowdisplaybreaks` when typesetting
+the full CCSDT output.
+
 ## Reproducing the symbolic comparison
 
 Run from the repository root in an environment with SymPy available.
@@ -641,3 +782,8 @@ Copy the output into a LaTeX document with `amsmath`. Enable
 J. Gauss and J. F. Stanton, *Coupled-cluster calculations of nuclear magnetic
 resonance chemical shifts*, J. Chem. Phys. **103**, 3561–3577 (1995),
 Sec. II and Tables I–IV, pp. 3562–3567, and Sec. III, p. 3570. [DOI](https://doi.org/10.1063/1.470240)
+
+H. E. Kristiansen, H. Kvernmoen, S. Kvaal, and T. B. Pedersen,
+*Configuration Weights in Coupled-Cluster Theory*, J. Phys. Chem. A
+**129**, 2638–2654 (2025), Sec. 2 and Appendix A.
+[DOI](https://doi.org/10.1021/acs.jpca.4c07443)
