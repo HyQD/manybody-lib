@@ -1,8 +1,25 @@
-"""Spin-orbital CCS right singles residual."""
+"""Spin-orbital CCS right singles residual and correlation energy."""
 
 from opt_einsum import contract
 
 from .._common import Integrals, singles
+
+
+def compute_correlation_energy(f, v, t1):
+    """Evaluate the electronic CCS correlation energy.
+
+    The Fock matrix and antisymmetrized integrals use occupied-first
+    spin-orbital ordering and creation-first integral axes. The singles
+    amplitudes have shape (nvir, nocc) and enter algebraically for
+    complex inputs. The oovv block is sufficient when v is a mapping.
+    """
+    (t1,) = singles(t1)
+    nvir, nocc = t1.shape
+    integrals = Integrals(f, v, nocc, nvir)
+    return (
+        contract("ia,ai->", integrals.f[integrals.o, integrals.v], t1)
+        + 0.5 * contract("ijab,ai,bj->", integrals.block("oovv"), t1, t1)
+    )
 
 
 def _one_body_intermediates(integrals, t1):
