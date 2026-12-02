@@ -90,6 +90,12 @@ class Integrals:
             if self._dense.shape != (norb,) * 4:
                 raise ValueError("v must have shape (nocc + nvir,) repeated four times")
 
+    @property
+    def dtype(self):
+        """Common dtype for the Fock matrix and supplied integral blocks."""
+        blocks = self._blocks.values() if self._dense is None else (self._dense,)
+        return np.result_type(self.f, *blocks)
+
     def block(self, key):
         if self._dense is not None:
             return self._dense[tuple(self._slices[space] for space in key)]

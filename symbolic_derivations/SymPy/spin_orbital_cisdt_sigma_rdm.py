@@ -1,14 +1,11 @@
 from collections import Counter
-from itertools import permutations
 
 from sympy import (
     Add,
     Dummy,
-    Expr,
     Function,
     Mul,
     Rational,
-    Tuple,
     conjugate,
     default_sort_key,
     expand,
@@ -29,6 +26,11 @@ from sympy.physics.secondquant import (
     substitute_dummies,
     wicks,
 )
+
+if __package__:
+    from ._grouped_permutations import GroupedPermutationOperator
+else:
+    from _grouped_permutations import GroupedPermutationOperator
 
 
 # ============================================================
@@ -207,110 +209,6 @@ def contract(expr):
 # P(ijk|a/bc) contains 18 signed actions before intrinsic tensor symmetries
 # are used.
 # ============================================================
-
-
-def permutation_parity(permuted, original):
-    """Return the parity of ``permuted`` relative to ``original``."""
-
-    order = [original.index(index) for index in permuted]
-    inversions = sum(
-        order[left] > order[right]
-        for left in range(len(order))
-        for right in range(left + 1, len(order))
-    )
-    return -1 if inversions % 2 else 1
-
-
-class GroupedPermutationOperator(Expr):
-    """Signed external-index permutations with slash-separated groups.
-
-    Each side supports the triple-index patterns needed here:
-
-    * one group: identity;
-    * one singleton and one pair: three coset representatives;
-    * three singleton groups: the complete six-term antisymmetrizer.
-
-    Occupied and virtual actions are combined by a Cartesian product.
-    """
-
-    is_commutative = True
-
-    def __new__(cls, occupied_groups=(), virtual_groups=()):
-        occupied = Tuple(
-            *(Tuple(*tuple(group)) for group in occupied_groups)
-        )
-        virtual = Tuple(
-            *(Tuple(*tuple(group)) for group in virtual_groups)
-        )
-        return Expr.__new__(cls, occupied, virtual)
-
-    @property
-    def occupied_groups(self):
-        return tuple(tuple(group) for group in self.args[0])
-
-    @property
-    def virtual_groups(self):
-        return tuple(tuple(group) for group in self.args[1])
-
-    @staticmethod
-    def _side_actions(groups):
-        if not groups:
-            return ((1, {}),)
-
-        labels = tuple(index for group in groups for index in group)
-        if len(groups) == 1:
-            return ((1, {}),)
-
-        if all(len(group) == 1 for group in groups):
-            actions = []
-            for permuted in permutations(labels):
-                mapping = dict(zip(labels, permuted))
-                sign = permutation_parity(permuted, labels)
-                actions.append((sign, mapping))
-            return tuple(actions)
-
-        singletons = [group for group in groups if len(group) == 1]
-        pairs = [group for group in groups if len(group) == 2]
-        if len(labels) == 3 and len(singletons) == 1 and len(pairs) == 1:
-            singled = singletons[0][0]
-            actions = [(1, {})]
-            for equivalent in pairs[0]:
-                actions.append(
-                    (-1, {singled: equivalent, equivalent: singled})
-                )
-            return tuple(actions)
-
-        raise NotImplementedError(
-            "Only identity, singleton/pair, and full triple groups "
-            "are implemented"
-        )
-
-    @property
-    def actions(self):
-        occupied_actions = self._side_actions(self.occupied_groups)
-        virtual_actions = self._side_actions(self.virtual_groups)
-
-        combined = []
-        for occupied_sign, occupied_map in occupied_actions:
-            for virtual_sign, virtual_map in virtual_actions:
-                mapping = dict(occupied_map)
-                mapping.update(virtual_map)
-                combined.append(
-                    (occupied_sign * virtual_sign, mapping)
-                )
-        return tuple(combined)
-
-    def apply(self, expr):
-        """Return the explicit signed permutation expansion of ``expr``."""
-
-        return expand(
-            Add(
-                *(
-                    sign * expr.xreplace(mapping)
-                    for sign, mapping in self.actions
-                )
-            )
-        )
 
 
 P_k_ij = GroupedPermutationOperator(

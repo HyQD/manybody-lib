@@ -1,4 +1,4 @@
-"""Projected connected Wick derivation of spin-orbital CCSD equations.
+"""Projected connected Wick derivation for spin-orbital coupled cluster.
 
 The reference determinant is the particle-hole vacuum. For the
 reference-normal-ordered Hamiltonian H_N, the normal-ordered expansion of
@@ -7,9 +7,10 @@ contracts with H_N. All T fields are particle-hole creators, so there
 are no T-T contractions. The uncontracted T vertices commute to the
 left as even pure creators and cancel against exp(-T).
 
-The projections of this connected expansion can therefore be computed
-with full Wick pairings of L H_N T_1^m T_2^n R. Here L denotes the bra
-projection or one of the Lambda components and R the ket projection.
+The projections of this connected expansion use full Wick pairings of
+L H_N T_1^m T_2^n T_3^p R, with the cluster ranks selected by the model.
+Here L denotes the bra projection or a Lambda component and R the ket
+projection.
 The Wick sign is the parity of moving the first paired fields together
 at every recursion. Using particle-hole sectors rules out incompatible
 pairings before introducing any SymPy tensors.
@@ -19,12 +20,13 @@ from __future__ import annotations
 
 from collections import Counter
 from dataclasses import dataclass
+from functools import cached_property
 from itertools import product
 from math import factorial
 
-from sympy import Add, Dummy, Integer, Rational, Symbol
+from sympy import Add, Dummy, Integer, Mul, Rational, Symbol
 
-from .algebra import canonicalize, tensor
+from .algebra import canonicalize, canonicalize_products, tensor
 
 
 @dataclass(frozen=True)
@@ -33,7 +35,7 @@ class _Field:
     creates: bool
     vertex: str
 
-    @property
+    @cached_property
     def virtual(self):
         return bool(self.index.assumptions0.get("above_fermi"))
 
@@ -89,8 +91,8 @@ def _hamiltonian_blocks():
 
 
 def _excitation_vertex(rank, label, *, bra=False, amplitude=None, free=False):
-    virtual = tuple(_orbital("ab"[j], True, free=free) for j in range(rank))
-    occupied = tuple(_orbital("ij"[j], False, free=free) for j in range(rank))
+    virtual = tuple(_orbital("abc"[j], True, free=free) for j in range(rank))
+    occupied = tuple(_orbital("ijk"[j], False, free=free) for j in range(rank))
     upper, lower = (occupied, virtual) if bra else (virtual, occupied)
     fields = tuple(_field(p, True, label) for p in upper) + tuple(
         _field(q, False, label) for q in reversed(lower)
@@ -129,7 +131,8 @@ def _direct_pairings(fields, unlinked):
             yield sign * tail_sign, ((first.index, partner.index),) + pairs
 
 
-def _contract(block, left, right):
+def _contract_products(block, left, right, *, minimum_triples=0, maximum_triples=0):
+    """Yield the weighted tensor product descriptors of linked pairings."""
     left_fields = left.fields if left else ()
     right_fields = right.fields if right else ()
     skeleton = left_fields + block.fields + right_fields
@@ -140,49 +143,54 @@ def _contract(block, left, right):
     # creation operators. The counts therefore fix the total T rank.
     rank_t = imbalance[True]
     if rank_t != imbalance[False] or rank_t < 0:
-        return ()
+        return
     h_annihilators = sum(not field.creates for field in block.fields)
-    terms = []
-    for n2 in range(rank_t // 2 + 1):
-        n1 = rank_t - 2 * n2
-        if n1 + n2 > h_annihilators:
-            continue
-        names = tuple(f"T{j}" for j in range(n1 + n2))
-        t_vertices = tuple(
-            _excitation_vertex(rank, label, amplitude="t")
-            for rank, label in zip((1,) * n1 + (2,) * n2, names)
-        )
-        vertices = (
-            ((left,) if left else ())
-            + (block,)
-            + t_vertices
-            + ((right,) if right else ())
-        )
-        fields = tuple(field for vertex in vertices for field in vertex.fields)
-        factors = tuple(factor for vertex in vertices for factor in vertex.factors)
-        weight = Rational(1, factorial(n1) * factorial(n2))
-        for vertex in vertices:
-            weight *= vertex.weight
-        for sign, pairs in _direct_pairings(fields, frozenset(names)):
-            substitutions = {}
-            for first, second in pairs:
-                if not isinstance(second, Dummy):
-                    substitutions[first] = second
-                else:
-                    substitutions[second] = first
-            term = sign * weight
-            for name, upper, lower in factors:
-                term *= tensor(
-                    name,
-                    tuple(substitutions.get(index, index) for index in upper),
-                    tuple(substitutions.get(index, index) for index in lower),
-                )
-            terms.append(term)
-    return terms
+    for n3 in range(minimum_triples, min(maximum_triples, rank_t // 3) + 1):
+        remaining_rank = rank_t - 3 * n3
+        for n2 in range(remaining_rank // 2 + 1):
+            n1 = remaining_rank - 2 * n2
+            if n1 + n2 + n3 > h_annihilators:
+                continue
+            names = tuple(f"T{j}" for j in range(n1 + n2 + n3))
+            t_vertices = tuple(
+                _excitation_vertex(rank, label, amplitude="t")
+                for rank, label in zip((1,) * n1 + (2,) * n2 + (3,) * n3, names)
+            )
+            vertices = (
+                ((left,) if left else ())
+                + (block,)
+                + t_vertices
+                + ((right,) if right else ())
+            )
+            fields = tuple(field for vertex in vertices for field in vertex.fields)
+            factors = tuple(factor for vertex in vertices for factor in vertex.factors)
+            weight = Rational(1, factorial(n1) * factorial(n2) * factorial(n3))
+            for vertex in vertices:
+                weight *= vertex.weight
+            for sign, pairs in _direct_pairings(fields, frozenset(names)):
+                substitutions = {}
+                for first, second in pairs:
+                    if not isinstance(second, Dummy):
+                        substitutions[first] = second
+                    else:
+                        substitutions[second] = first
+                descriptors = [
+                    (
+                        name,
+                        tuple(substitutions.get(index, index) for index in upper),
+                        tuple(substitutions.get(index, index) for index in lower),
+                    )
+                    for name, upper, lower in factors
+                ]
+                yield sign * weight, descriptors
 
 
 def _project(blocks, left=None, right=None):
-    terms = [term for block in blocks for term in _contract(block, left, right)]
+    terms = [
+        coefficient * Mul(*(tensor(*descriptor) for descriptor in descriptors))
+        for block in blocks
+        for coefficient, descriptors in _contract_products(block, left, right)
+    ]
     return Add(*terms)
 
 
@@ -221,6 +229,36 @@ def derive_residuals():
             for left in left_components
         )
         equations[f"l{rank}"] = canonicalize(forward - reverse)
+    return equations
+
+
+def derive_right_corrections():
+    """Return the incremental singles/doubles and full triples CCSDT residuals.
+
+    For a reference-normal-ordered k-body Hamiltonian block with d
+    quasiparticle annihilators, a right rank-r projection can only have
+    total cluster excitation rank r + d - k. Here k is at most two,
+    so this total is at most r + 2. Every cluster also needs at least
+    one direct Hamiltonian contraction. For r <= 3 these constraints
+    allow at most one T3 vertex and at most four cluster vertices.
+    """
+    blocks = _hamiltonian_blocks()
+    equations = {}
+    for rank in (1, 2, 3):
+        bra = _excitation_vertex(rank, "P", bra=True, free=True)
+        # Lower ranks use only terms involving T3, since the remaining
+        # contractions are already present in the CCSD residuals.
+        equations[f"t{rank}"] = canonicalize_products(
+            term
+            for block in blocks
+            for term in _contract_products(
+                block,
+                bra,
+                None,
+                minimum_triples=int(rank < 3),
+                maximum_triples=1,
+            )
+        )
     return equations
 
 

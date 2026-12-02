@@ -36,9 +36,11 @@ def _ordered(indices):
     return tuple(sorted(indices)), sign
 
 
-def _canonical_monomial(factors):
-    """Return a contraction key and the sign of its antisymmetric pairs."""
-    indices = {index for factor in factors for index in (*factor.upper, *factor.lower)}
+def _canonical_product(tensor_indices):
+    """Return a contraction key and the sign of its antisymmetric groups."""
+    indices = {
+        index for _, upper, lower in tensor_indices for index in (*upper, *lower)
+    }
     free = {
         index: (0, _space(index), index.name)
         for index in indices
@@ -54,10 +56,6 @@ def _canonical_monomial(factors):
     )
     if len(free) + sum(map(len, summed)) != len(indices):
         raise ValueError("Cannot canonicalize sums over unrestricted indices")
-    tensor_indices = [
-        (str(factor.symbol), factor.upper, factor.lower) for factor in factors
-    ]
-
     best = None
     best_sign = 0
     for orbitals in product(*(permutations(group) for group in summed)):
@@ -89,18 +87,16 @@ def _index(label):
     return Symbol(name, **{_SPACES[space]: True})
 
 
-def canonicalize(expression):
-    """Collect equivalent terms under dummy renaming and pair antisymmetry."""
+def canonicalize_products(products):
+    """Canonicalize (coefficient, tensor descriptors) before building SymPy terms.
+
+    A descriptor is a tensor name and its two ordered index groups. This
+    permits Wick diagrams to combine by dummy renaming and antisymmetry
+    with no intermediate symbolic expansion.
+    """
     coefficients = defaultdict(int)
-    for term in Add.make_args(expand(expression)):
-        coefficient, factors = term.as_coeff_mul()
-        tensors = []
-        for factor in factors:
-            base, power = factor.as_base_exp()
-            if not isinstance(base, AntiSymmetricTensor) or not power.is_Integer:
-                raise ValueError(f"Expected a tensor product, got {term}")
-            tensors.extend([base] * int(power))
-        key, sign = _canonical_monomial(tensors)
+    for coefficient, descriptors in products:
+        key, sign = _canonical_product(descriptors)
         coefficients[key] += sign * coefficient
 
     return Add(
@@ -116,3 +112,22 @@ def canonicalize(expression):
             if coefficient
         )
     )
+
+
+def _expression_products(expression):
+    for term in Add.make_args(expand(expression)):
+        coefficient, factors = term.as_coeff_mul()
+        descriptors = []
+        for factor in factors:
+            base, power = factor.as_base_exp()
+            if not isinstance(base, AntiSymmetricTensor) or not power.is_Integer:
+                raise ValueError(f"Expected a tensor product, got {term}")
+            descriptors.extend(
+                [(str(base.symbol), base.upper, base.lower)] * int(power)
+            )
+        yield coefficient, descriptors
+
+
+def canonicalize(expression):
+    """Collect equivalent terms under dummy renaming and pair antisymmetry."""
+    return canonicalize_products(_expression_products(expression))

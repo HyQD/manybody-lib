@@ -8,7 +8,16 @@ from .one_rdm import _normal_one_rdm
 
 
 def _fill_normal_blocks(
-    density, t1, t2, l1, l2, gamma, occupied_doubles, virtual_doubles
+    density,
+    t1,
+    t2,
+    l1,
+    l2,
+    gamma,
+    occupied_doubles,
+    virtual_doubles,
+    *,
+    pair_exchanges=True,
 ):
     """Evaluate the nine blocks independent under the pair antisymmetries."""
     nvir, nocc = t1.shape
@@ -74,7 +83,8 @@ def _fill_normal_blocks(
     ij_cd += exchange.transpose(1, 0, 3, 2)
 
     fill_virtual_block(density, effective_doubles, l2)
-    fill_pair_exchanges(density, o, v)
+    if pair_exchanges:
+        fill_pair_exchanges(density, o, v)
 
 
 def compute_two_rdm(t1, t2, l1, l2, *, normal_ordered=False):
