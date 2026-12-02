@@ -585,11 +585,17 @@ integral conventions are the same as for CCSD.
 ```python
 from manybody_lib.coupled_cluster.spin_orbital import ccd, ccs
 
+energy_ccs = ccs.compute_correlation_energy(f, v, t1)
+energy_ccd = ccd.compute_correlation_energy(f, v, t2)
 r1 = ccs.compute_rhs_t(f, v, t1)
 s1 = ccs.compute_rhs_l(f, v, t1, l1)
 r2 = ccd.compute_rhs_t(f, v, t2)
 s2 = ccd.compute_rhs_l(f, v, t2, l2)
 ```
+
+The CCS correlation energy retains the linear and quadratic singles terms
+of $E_c$. The CCD correlation energy retains its linear doubles term.
+Both energy functions accept dense `v` or a mapping containing `oovv`.
 
 Both CCS equations can use just the `ooov`, `oovv`, `ovov`, and `ovvv`
 integral blocks. The CCD equations use `oooo`, `oovv`, and `ovov`, with

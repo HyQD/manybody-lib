@@ -1,8 +1,22 @@
-"""Right spin-orbital coupled-cluster doubles residual."""
+"""Spin-orbital CCD right doubles residual and correlation energy."""
 
 from opt_einsum import contract
 
 from .._common import Integrals, doubles
+
+
+def compute_correlation_energy(f, v, t2):
+    """Evaluate the electronic CCD correlation energy.
+
+    The Fock matrix and antisymmetrized integrals use occupied-first
+    spin-orbital ordering and creation-first integral axes. The doubles
+    amplitudes have shape (nvir, nvir, nocc, nocc) and enter algebraically
+    for complex inputs. The oovv block is sufficient when v is a mapping.
+    """
+    (t2,) = doubles(t2)
+    nvir, _, nocc, _ = t2.shape
+    integrals = Integrals(f, v, nocc, nvir)
+    return 0.25 * contract("ijab,abij->", integrals.block("oovv"), t2)
 
 
 def _intermediates(integrals, t2, *, left=False):
