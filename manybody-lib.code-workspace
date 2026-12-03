@@ -8,6 +8,30 @@
 		},
 		{
 			"path": "../../vice_cc"
+		},
+		{
+			"path": "../../GIAOINT"
+		},
+		{
+			"path": "../vibe-ci-prototype"
+		},
+		{
+			"path": "../tdmcscf"
+		},
+		{
+			"path": "../coupled-cluster"
+		},
+		{
+			"path": "../FRENKEL"
+		},
+		{
+			"path": "../gauss-integrator"
+		},
+		{
+			"path": "../INTEGRATOR-LIB/integrator-lib"
+		},
+		{
+			"path": "../NOCC"
 		}
 	],
 	"settings": {}
