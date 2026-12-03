@@ -1,4 +1,4 @@
-"""Compile the derived CCSDT equations into NumPy contraction schedules."""
+"""Compile CCSDT schedules or specialize the checked-in schedules to CCDT."""
 
 import argparse
 from itertools import product
@@ -117,10 +117,37 @@ def compile_schedules():
     return {"RESIDUAL_TERMS": residuals, "ONE_BODY_TERMS": one, "TWO_BODY_TERMS": two}
 
 
-def render_schedules(schedules):
+def specialize_ccdt_schedules():
+    """Restrict the CCSDT corrections to doubles and triples amplitudes."""
+    from manybody_lib.coupled_cluster.spin_orbital.ccsdt._terms import (
+        ONE_BODY_TERMS,
+        RESIDUAL_TERMS,
+        TWO_BODY_TERMS,
+    )
+
+    residuals = {key: RESIDUAL_TERMS[key] for key in ("t2", "t3", "l2", "l3")}
+    return {
+        name: {
+            block: tuple(
+                term for term in terms if not {"t1", "l1"}.intersection(term[3])
+            )
+            for block, terms in blocks.items()
+        }
+        for name, blocks in (
+            ("RESIDUAL_TERMS", residuals),
+            ("ONE_BODY_TERMS", ONE_BODY_TERMS),
+            ("TWO_BODY_TERMS", TWO_BODY_TERMS),
+        )
+    }
+
+
+def render_schedules(schedules, *, model="CCSDT"):
     # Keep the generated data diffable by writing one contraction per line.
+    command = "generate_spin_orbital_ccsdt_kernels.py"
+    if model == "CCDT":
+        command += " --ccdt"
     lines = [
-        '"""Generated CCSDT contractions. Regenerate with generate_spin_orbital_ccsdt_kernels.py."""',
+        f'"""Generated {model} contractions. Regenerate with {command}."""',
         "",
     ]
     for name, blocks in schedules.items():
@@ -145,12 +172,20 @@ def main():
     parser.add_argument(
         "--output", type=Path, help="write the generated module to this path"
     )
-    output = parser.parse_args().output
-    source = render_schedules(compile_schedules())
-    if output is None:
+    parser.add_argument(
+        "--ccdt",
+        action="store_true",
+        help="derive CCDT corrections by restricting the checked-in CCSDT schedules",
+    )
+    args = parser.parse_args()
+    if args.ccdt:
+        source = render_schedules(specialize_ccdt_schedules(), model="CCDT")
+    else:
+        source = render_schedules(compile_schedules())
+    if args.output is None:
         print(source, end="")
     else:
-        output.write_text(source)
+        args.output.write_text(source)
 
 
 if __name__ == "__main__":

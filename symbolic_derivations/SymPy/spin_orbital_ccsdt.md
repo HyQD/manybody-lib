@@ -15,6 +15,8 @@ The full and reference-normal-ordered [CCSDT density matrices](spin_orbital_ccsd
 use the same parametrization.
 The [configuration weights derivation](spin_orbital_ccsd.md#configuration-weights)
 gives the determinant overlaps and excitation-rank weights through CCSDT.
+The [CCDT specialization](spin_orbital_ccdt.md) uses these equations for
+the doubles and triples model with the singles amplitudes set to zero.
 
 ## States and projections
 

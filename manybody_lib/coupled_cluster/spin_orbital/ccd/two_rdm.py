@@ -12,7 +12,9 @@ from .._rdm import (
 from .one_rdm import _normal_one_rdm
 
 
-def _fill_normal_blocks(density, t2, l2, occupied_doubles, virtual_doubles):
+def _fill_normal_blocks(
+    density, t2, l2, occupied_doubles, virtual_doubles, *, pair_exchanges=True
+):
     """Fill the five nonzero independent reference-normal-ordered blocks."""
     nvir, _, nocc, _ = t2.shape
     o, v = slice(0, nocc), slice(nocc, nocc + nvir)
@@ -48,7 +50,8 @@ def _fill_normal_blocks(density, t2, l2, occupied_doubles, virtual_doubles):
     density[o, v, o, o] = 0
     density[o, v, v, v] = 0
     density[v, v, o, v] = 0
-    fill_pair_exchanges(density, o, v)
+    if pair_exchanges:
+        fill_pair_exchanges(density, o, v)
 
 
 def compute_two_rdm(t2, l2, *, normal_ordered=False):
