@@ -74,3 +74,63 @@ The numerical counterparts and their validation are described in
 [`dev/closed_shell_p_space_kernels.md`](../../../dev/closed_shell_p_space_kernels.md).
 Use `generate_p_space_contractions.py` to regenerate the frozen
 numerical P-space contraction table independently of these LaTeX fragments.
+
+## Closed-shell CCSD residuals with original integrals
+
+`rccsd_right.tex` contains the electronic energy and the HJO-dual right
+singles and doubles residuals from the native connected BCH expansion.
+The RCCSD document includes this fragment and `rccsd_left.tex` in
+Appendix C. Both use the original reference Fock matrix and spatial
+integrals with explicit singles amplitudes.
+The generator checks the exact re-expansion of the doubles permutation
+sum. Regenerate the fragment from the repository root.
+
+```console
+python symbolic_derivations/closed_shell/generate_rccsd_right.py \
+  > symbolic_derivations/closed_shell/generated/rccsd_right.tex
+```
+
+Pass `--expanded` for the complete unfactored expressions or choose
+`--method ccs` or `--method ccd` to generate a lower-rank limit.
+
+`rccsd_left.tex` contains the corresponding multiplier residuals from
+the pair-symmetric variation of the electronic CC Lagrangian. It takes
+the same command-line options.
+
+```console
+python symbolic_derivations/closed_shell/generate_rccsd_left.py \
+  > symbolic_derivations/closed_shell/generated/rccsd_left.tex
+```
+
+## Closed-shell CCSD density matrices
+
+`rccsd_one_rdm.tex` and `rccsd_two_rdm.tex` contain the full spin-summed
+RCCSD density blocks in the original orbital basis, with explicit
+singles amplitudes and reference contributions. The RCCSD document
+includes these fragments in its appendix. Pass `--expanded` to omit
+the simultaneous electron-exchange sums.
+
+```console
+python symbolic_derivations/closed_shell/generate_rccsd_rdms.py \
+  --output-dir symbolic_derivations/closed_shell/generated
+```
+
+## Factored closed-shell CCSD expressions
+
+The RCCSD factored generator writes the shared intermediates, right and
+left equations, and normal-ordered density blocks in the singles-dressed
+representation. It also writes `rccsd_intermediates_explicit_t1.tex`
+for the appendix, with the same F, W, and right mixed blocks expressed
+in the original integrals.
+The generator re-expands the intermediates, the orbital transformation,
+and the density reference contributions and compares every equation
+with the corresponding independent expanded expression.
+
+```console
+python symbolic_derivations/closed_shell/generate_rccsd_factored.py \
+  --output-dir symbolic_derivations/closed_shell/generated
+```
+
+Compile `closed_shell_ccsd_expressions.tex` with
+`latexmk -pdf closed_shell_ccsd_expressions.tex` from
+`symbolic_derivations/closed_shell`.

@@ -15,6 +15,8 @@ from manybody_lib.symbolic.closed_shell import (
     general,
     multiply,
     occupied,
+    reference_expectation,
+    virtual,
 )
 
 
@@ -144,6 +146,20 @@ def test_multiplication_freshens_independently_scoped_dummies() -> None:
     product = multiply(term, term)
     assert product.term_count == 1
     assert len(product.terms[0].dummies) == 2
+
+
+def test_weighted_commutator_retains_dummy_bindings() -> None:
+    f = TensorSymbol("f", rank=2)
+    t = TensorSymbol("t", rank=2)
+    i, j = (occupied(name, dummy=True) for name in "ij")
+    a, b = (virtual(name, dummy=True) for name in "ab")
+    left = Term(factors=(f(i, a),), operators=OperatorWord((OneBodyOperator(i, a),)))
+    right = Term(factors=(t(b, j),), operators=OperatorWord((OneBodyOperator(b, j),)))
+    expected = Expression.from_terms((Term(2, factors=(f(i, a), t(a, i))),))
+
+    assert reference_expectation(commutator(left, right)) == expected
+    difference = multiply(left, right) - multiply(right, left)
+    assert reference_expectation(difference) == expected
 
 
 def test_unreduced_two_body_commutator_remains_exact() -> None:

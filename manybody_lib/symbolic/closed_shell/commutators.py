@@ -88,17 +88,70 @@ def multiply(left: AlgebraicOperand, right: AlgebraicOperand) -> Expression:
 
 
 def _surround_words(
-    expression: Expression,
+    terms: tuple[Term, ...],
     left: OperatorWord = OperatorWord(),
     right: OperatorWord = OperatorWord(),
-) -> Expression:
-    return Expression.from_terms(
-        Term(
-            term.coefficient,
-            term.factors,
-            left * term.operators * right,
+) -> tuple[Term, ...]:
+    return tuple(
+        Term(term.coefficient, term.factors, left * term.operators * right)
+        for term in terms
+    )
+
+
+def _atomic_commutator_terms(
+    left: SpinFreeOperator,
+    right: SpinFreeOperator,
+) -> tuple[Term, ...]:
+    if not isinstance(left, (OneBodyOperator, TwoBodyOperator)):
+        raise TypeError("left must be an atomic spin-free operator")
+    if not isinstance(right, (OneBodyOperator, TwoBodyOperator)):
+        raise TypeError("right must be an atomic spin-free operator")
+
+    if isinstance(left, OneBodyOperator) and isinstance(right, OneBodyOperator):
+        p, q = left.indices
+        r, s = right.indices
+        return (
+            Term(
+                factors=(Delta(q, r),),
+                operators=OperatorWord((OneBodyOperator(p, s),)),
+            ),
+            Term(
+                -1,
+                factors=(Delta(p, s),),
+                operators=OperatorWord((OneBodyOperator(r, q),)),
+            ),
         )
-        for term in expression
+
+    if isinstance(left, TwoBodyOperator) and isinstance(right, OneBodyOperator):
+        p, q, r, s = left.indices
+        t, u = right.indices
+        return (
+            Term(
+                factors=(Delta(r, t),),
+                operators=OperatorWord((TwoBodyOperator(p, q, u, s),)),
+            ),
+            Term(
+                factors=(Delta(s, t),),
+                operators=OperatorWord((TwoBodyOperator(p, q, r, u),)),
+            ),
+            Term(
+                -1,
+                factors=(Delta(p, u),),
+                operators=OperatorWord((TwoBodyOperator(t, q, r, s),)),
+            ),
+            Term(
+                -1,
+                factors=(Delta(q, u),),
+                operators=OperatorWord((TwoBodyOperator(p, t, r, s),)),
+            ),
+        )
+
+    if isinstance(left, OneBodyOperator):
+        return tuple(term.scale(-1) for term in _atomic_commutator_terms(right, left))
+
+    return (
+        Term(operators=OperatorWord((left, right))),
+        Term(-1, operators=OperatorWord((right, left))),
     )
 
 
@@ -106,93 +159,20 @@ def atomic_commutator(
     left: SpinFreeOperator,
     right: SpinFreeOperator,
 ) -> Expression:
-    """Evaluate an atomic commutator.
+    """Reduce [E, E] and [e, E], leaving [e, e] as a word difference."""
 
-    The defining ``[E, E]`` and ``[e, E]`` rules are reduced.  There is no
-    required atomic ``[e, e]`` rule, so that case remains the exact word
-    difference ``e e - e e``.
-    """
-
-    if not isinstance(left, (OneBodyOperator, TwoBodyOperator)):
-        raise TypeError("left must be an atomic spin-free operator")
-    if not isinstance(right, (OneBodyOperator, TwoBodyOperator)):
-        raise TypeError("right must be an atomic spin-free operator")
-
-    if isinstance(left, OneBodyOperator) and isinstance(
-        right, OneBodyOperator
-    ):
-        p, q = left.indices
-        r, s = right.indices
-        return Expression.from_terms(
-            (
-                Term(
-                    factors=(Delta(q, r),),
-                    operators=OperatorWord((OneBodyOperator(p, s),)),
-                ),
-                Term(
-                    -1,
-                    factors=(Delta(p, s),),
-                    operators=OperatorWord((OneBodyOperator(r, q),)),
-                ),
-            )
-        )
-
-    if isinstance(left, TwoBodyOperator) and isinstance(
-        right, OneBodyOperator
-    ):
-        p, q, r, s = left.indices
-        t, u = right.indices
-        return Expression.from_terms(
-            (
-                Term(
-                    factors=(Delta(r, t),),
-                    operators=OperatorWord(
-                        (TwoBodyOperator(p, q, u, s),)
-                    ),
-                ),
-                Term(
-                    factors=(Delta(s, t),),
-                    operators=OperatorWord(
-                        (TwoBodyOperator(p, q, r, u),)
-                    ),
-                ),
-                Term(
-                    -1,
-                    factors=(Delta(p, u),),
-                    operators=OperatorWord(
-                        (TwoBodyOperator(t, q, r, s),)
-                    ),
-                ),
-                Term(
-                    -1,
-                    factors=(Delta(q, u),),
-                    operators=OperatorWord(
-                        (TwoBodyOperator(p, t, r, s),)
-                    ),
-                ),
-            )
-        )
-
-    if isinstance(left, OneBodyOperator) and isinstance(
-        right, TwoBodyOperator
-    ):
-        return -atomic_commutator(right, left)
-
-    return Expression.from_terms(
-        (
-            Term(operators=OperatorWord((left, right))),
-            Term(-1, operators=OperatorWord((right, left))),
-        )
-    )
+    return Expression.from_terms(_atomic_commutator_terms(left, right))
 
 
 @lru_cache(maxsize=None)
-def _word_commutator(left: OperatorWord, right: OperatorWord) -> Expression:
+def _word_commutator(left: OperatorWord, right: OperatorWord) -> tuple[Term, ...]:
+    # Preserve deltas and dummy labels until the surrounding word and both
+    # operands' scalar factors have been restored.
     if not left or not right:
-        return Expression.zero()
+        return ()
 
     if len(left) == 1 and len(right) == 1:
-        return atomic_commutator(left.operators[0], right.operators[0])
+        return _atomic_commutator_terms(left.operators[0], right.operators[0])
 
     if len(right) > 1:
         first = OperatorWord((right.operators[0],))
