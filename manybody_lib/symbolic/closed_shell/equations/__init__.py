@@ -1,6 +1,12 @@
 """Closed-shell symbolic equation generators."""
 
 from .ci import RightSigmaVector, derive_right_sigma, right_sigma_to_latex
+from .coupled_cluster import (
+    RCCSDLeftResiduals,
+    RCCSDRightResiduals,
+    derive_rccsd_left,
+    derive_rccsd_right,
+)
 from .rdm import (
     CIRDMs,
     RDMBlock,
@@ -11,6 +17,8 @@ from .rdm import (
     normalize_by_norm,
     rdms_to_latex,
 )
+from .rccsd_rdms import RCCSDRDMs, derive_rccsd_rdms
+from .rccsd_factorization import RCCSDFactorization, factor_rccsd
 from .matthews import (
     DerivationMeasurement,
     MatthewsRDMs,
@@ -60,6 +68,10 @@ __all__ = [
     "MatthewsRDMs",
     "MatthewsSigmaVector",
     "RDMBlock",
+    "RCCSDLeftResiduals",
+    "RCCSDFactorization",
+    "RCCSDRDMs",
+    "RCCSDRightResiduals",
     "RightSigmaVector",
     "SymbolicQuotient",
     "derive_ci_rdms",
@@ -69,6 +81,10 @@ __all__ = [
     "derive_matthews_two_rdm_block",
     "derive_one_rdm_block",
     "derive_right_sigma",
+    "derive_rccsd_left",
+    "derive_rccsd_rdms",
+    "factor_rccsd",
+    "derive_rccsd_right",
     "derive_two_rdm_block",
     "matthews_one_rdms_to_latex",
     "normalize_by_norm",

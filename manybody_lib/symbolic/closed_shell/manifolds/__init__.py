@@ -39,6 +39,14 @@ from .matthews import (
     matthews_triples_gauge_component,
     physical_matthews_triples,
 )
+from .rccsd import (
+    RCCSD_LAMBDA1,
+    RCCSD_LAMBDA2,
+    RCCSD_T1,
+    RCCSD_T2,
+    build_rccsd_cluster,
+    build_rccsd_lambda,
+)
 
 
 __all__ = [
@@ -57,6 +65,10 @@ __all__ = [
     "MATTHEWS_TRIPLES",
     "MatthewsMetric",
     "MatthewsPermutationPresentation",
+    "RCCSD_LAMBDA1",
+    "RCCSD_LAMBDA2",
+    "RCCSD_T1",
+    "RCCSD_T2",
     "REFERENCE_COEFFICIENT",
     "SINGLES_AMPLITUDE",
     "build_hjo_dual_projector",
@@ -64,6 +76,8 @@ __all__ = [
     "build_hjo_right_state",
     "build_matthews_left_state",
     "build_matthews_right_state",
+    "build_rccsd_cluster",
+    "build_rccsd_lambda",
     "derive_matthews_gram",
     "factor_matthews_metric_resolution",
     "hjo_metric",

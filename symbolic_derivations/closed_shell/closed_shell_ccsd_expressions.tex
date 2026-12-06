@@ -1,0 +1,399 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks[2]
+\newcommand{\refstate}{\Phi_0}
+\newcommand{\eref}{E_{\mathrm{ref}}}
+\newcommand{\rccsd}{\mathrm{RCCSD}}
+\numberwithin{equation}{section}
+
+\title{Closed-Shell CCSD Algebraic Expressions}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Spatial orbitals and Hamiltonian}
+
+The orthonormal spatial orbitals may be complex and noncanonical.
+Indices $i,j,k,l,\ldots$ label doubly occupied orbitals in the reference
+$\lvert\refstate\rangle$, $a,b,c,d,\ldots$ label virtual orbitals, and
+$p,q,r,s,\ldots$ label general orbitals. Repeated indices are summed
+over their orbital spaces. Upper operator and integral indices are
+creation labels.
+
+The spin-free one- and two-body operators are
+\begin{align}
+  E^p_q &= \sum_\sigma a^\dagger_{p\sigma}a_{q\sigma},\\
+  e^{pq}_{rs}
+    &= \sum_{\sigma,\tau}
+       a^\dagger_{p\sigma}a^\dagger_{q\tau}a_{s\tau}a_{r\sigma}
+     = E^p_r E^q_s-\delta_{rq}E^p_s.
+\end{align}
+Their two-body symmetry is $e^{pq}_{rs}=e^{qp}_{sr}$.
+
+Write $h^p_q=\langle p\vert\hat h\vert q\rangle$. The spatial
+two-electron integrals in physicists' order are
+\begin{equation}
+  u^{pq}_{rs}=\langle pq\vert\hat w\vert rs\rangle
+  =\iint \phi_p^*(1)\phi_q^*(2)\,w(1,2)\,\phi_r(1)\phi_s(2)
+         \,\mathrm d1\,\mathrm d2 .
+\end{equation}
+Simultaneous electron exchange gives $u^{pq}_{rs}=u^{qp}_{sr}$.
+For a Hermitian interaction $(u^{pq}_{rs})^*=u^{rs}_{pq}$.
+The algebra uses simultaneous exchange and retains both orientations
+of the bra and ket blocks. The recurring direct and exchange combination
+is $\ell^{pq}_{rs}=2u^{pq}_{rs}-u^{pq}_{sr}$.
+
+The electronic Hamiltonian and its reference normal ordering are
+\begin{align}
+  H &= h^p_q E^p_q + \tfrac12 u^{pq}_{rs}e^{pq}_{rs}
+     = \eref+H_N,\\
+  H_N &= f^p_q\{E^p_q\}
+       +\tfrac12 u^{pq}_{rs}\{e^{pq}_{rs}\},\\
+  f^p_q &= h^p_q + \sum_i \ell^{pi}_{qi},\\
+  \eref &= \langle\refstate\vert H\vert\refstate\rangle
+         =2\sum_i h^i_i + \sum_{ij} \ell^{ij}_{ij}.
+\end{align}
+Braces denote normal ordering relative to $\lvert\refstate\rangle$.
+$\eref$ is the electronic reference energy. Both $f^a_i$ and $f^i_a$
+are retained.
+
+\section{HJO excitation and projection operators}
+
+The right excitation operators and their left duals in the
+Helgaker--J{\o}rgensen--Olsen convention \cite{hjo2000} are
+\begin{align}
+  X^a_i &= E^a_i, &
+  Y^i_a &= \tfrac12 E^i_a,\\
+  X^{ab}_{ij} &= E^a_i E^b_j, &
+  Y^{ij}_{ab} &= \tfrac13 E^j_b E^i_a + \tfrac16 E^i_b E^j_a.
+\end{align}
+The raw excited ket is $X\lvert\refstate\rangle$ and the dual bra is
+$\langle\refstate\rvert Y$. In the redundant array representation their
+overlaps are
+\begin{align}
+ \langle\refstate\vert Y^i_a X^b_j\vert\refstate\rangle
+   &=\delta_{ij}\delta_{ab},\\
+ \langle\refstate\vert Y^{ij}_{ab}X^{cd}_{kl}\vert\refstate\rangle
+   &=\delta_{ik}\delta_{jl}\delta_{ac}\delta_{bd}
+     +\delta_{il}\delta_{jk}\delta_{ad}\delta_{bc}.
+\end{align}
+The rank-one and rank-two sectors have zero mutual overlap.
+Doubles arrays are symmetric under $(a,i)\leftrightarrow(b,j)$.
+The overlap kernel has two contributions for coincident compound
+indices, so $\langle\refstate\vert Y^{ii}_{aa}X^{aa}_{ii}
+\vert\refstate\rangle=2$ for fixed $a,i$. The redundant contraction
+retains the doubles weight $1/2$ also for these entries.
+
+\section{Coupled-cluster states and residual conventions}
+
+The right and left states are
+\begin{align}
+  \lvert\Psi\rangle &= e^T\lvert\refstate\rangle, &
+  \langle\widetilde\Psi\rvert
+    &=\langle\refstate\rvert(1+\Lambda)e^{-T},\\
+  T &= t^a_i X^a_i + \tfrac12 t^{ab}_{ij}X^{ab}_{ij}, &
+  \Lambda &= \lambda^i_a Y^i_a
+             +\tfrac12\lambda^{ij}_{ab}Y^{ij}_{ab}.
+\end{align}
+The doubles amplitudes obey $t^{ab}_{ij}=t^{ba}_{ji}$ and
+$\lambda^{ij}_{ab}=\lambda^{ji}_{ba}$. The multipliers $\lambda$ are
+algebraically independent of $t$. The overlap
+$\langle\widetilde\Psi\vert\Psi\rangle=1$ follows from the exponential
+ansatz and $\langle\refstate\vert\Lambda\vert\refstate\rangle=0$.
+
+Set $\bar H=e^{-T}H e^T$ and define the energy and right projections by
+\begin{align}
+  E_{\rccsd} &=\langle\refstate\vert\bar H\vert\refstate\rangle,\\
+  R^a_i &=\langle\refstate\vert Y^i_a\bar H\vert\refstate\rangle, &
+  R^{ab}_{ij}
+    &=\langle\refstate\vert Y^{ij}_{ab}\bar H\vert\refstate\rangle .
+\end{align}
+The Lagrangian and its variation in the right amplitudes are
+\begin{align}
+  \mathcal L &=
+    E_{\rccsd}+\lambda^i_a R^a_i+\tfrac12\lambda^{ij}_{ab}R^{ab}_{ij},\\
+  \delta_t\mathcal L &=
+    \widetilde R^i_a\,\delta t^a_i
+    +\tfrac12\widetilde R^{ij}_{ab}\,\delta t^{ab}_{ij}.
+\end{align}
+With pair-symmetric variations, $\widetilde R$ is the projection of
+$[\bar H,X]$ against $\langle\refstate\rvert(1+\Lambda)$.
+For presentation, $\mathcal P^{ab}_{ij}A^{ab}_{ij}
+=A^{ab}_{ij}+A^{ba}_{ji}$ denotes the sum over simultaneous pair
+exchange. The projector onto the pair-symmetric space is
+$\mathcal P^{ab}_{ij}/2$.
+
+\section{Density conventions}
+
+The spin-summed densities in the original spatial orbital basis are
+\begin{align}
+  \gamma^q_p &= \langle\widetilde\Psi\vert E^p_q\vert\Psi\rangle,\\
+  \Gamma^{rs}_{pq} &= \langle\widetilde\Psi\vert e^{pq}_{rs}\vert\Psi\rangle.
+\end{align}
+They include the reference contributions. Simultaneous electron exchange
+gives $\Gamma^{rs}_{pq}=\Gamma^{sr}_{qp}$. The independent left and right
+states generally produce non-Hermitian densities. In these conventions
+the Lagrangian is $h^p_q\gamma^q_p+\tfrac12 u^{pq}_{rs}\Gamma^{rs}_{pq}$.
+
+\section{Singles dressing and shared intermediates}
+\label{sec:shared-intermediates}
+
+Let $K^a_i=t^a_i$ be the only nonzero block of $K$.
+Then $K^2=0$ and the orbital factors $A=I-K$ and $B=I+K$
+are mutually inverse. Since $[T_1,T_2]=0$,
+\begin{equation}
+  \bar H=e^{-T_2}\widetilde H e^{T_2},
+  \qquad \widetilde H=e^{-T_1}He^{T_1}.
+\end{equation}
+The integrals of $\widetilde H$ and its one-body normal-ordered
+coefficient relative to the same determinant are
+\begin{align}
+  \widetilde h^p_q
+    &= A^p_P h^P_Q B^Q_q,\\
+  \widetilde u^{pq}_{rs}
+    &= A^p_P A^q_Q u^{PQ}_{RS} B^R_r B^S_s,\\
+  \widetilde f^p_q
+    &= \widetilde h^p_q+\sum_i
+       (2\widetilde u^{pi}_{qi}-\widetilde u^{pi}_{iq}),\\
+  \widetilde E_0
+    &=\eref + 2 f^i_a t^a_i + \ell^{ij}_{ab}t^a_i t^b_j .
+\end{align}
+Capital indices are summed over the full spatial orbital space. The
+transformed Fock matrix is formed by normal ordering the transformed
+bare tensors. The left singles residual uses the transformed
+commutator with $X^a_i$. In a direct Lagrangian differentiation,
+the dependence of the dressed tensors on $t^a_i$ contributes to
+that residual.
+
+The exchange combinations in the working expressions are
+\begin{align}
+  L^{pq}_{rs}&=2\widetilde u^{pq}_{rs}-\widetilde u^{pq}_{sr},&
+  \widehat t^{ab}_{ij}&=2t^{ab}_{ij}-t^{ab}_{ji}.
+\end{align}
+The $F$ and $W$ blocks organize the one- and two-body contractions of
+the similarity-transformed Hamiltonian, following the intermediate
+structure used for spin-orbital CCSD \cite{gaussstanton1995}.
+The spatial formulas use distinct exchange channels
+$W^{mb}_{ej}$ and $W^{mb}_{je}$. The right doubles equation uses
+the two modified channels $\mathcal W$ and includes the shared
+doubles ladder contribution in $W^{mn}_{ij}$. The occupied and virtual
+$G$ contractions are reused in the density corrections.
+Appendix~\ref{sec:explicit-intermediates} gives the $F$, $W$, and
+$\mathcal W$ blocks directly in terms of the original $f,u$ and
+the cluster amplitudes.
+
+\input{generated/rccsd_intermediates.tex}
+
+\section{Energy and right residuals}
+
+The similarity transform uses the connected BCH series
+\begin{equation}
+  \bar H = \sum_{k=0}^{4}\frac{C_k}{k!},
+  \qquad C_0=H,\qquad C_{k+1}=[C_k,T].
+\end{equation}
+A nonzero commutator with $E^a_i$ replaces an occupied creation
+slot by a virtual one or a virtual annihilation slot by an occupied
+one. Applying the product rule to $T_2$ makes the same replacement
+and leaves a second pure excitation. That excitation commutes with
+the cluster. Each commutation thus consumes one of at most four
+available slots on the two-body seed. The one-body seed has at most
+two such slots.
+
+The excitation grade counts virtual creation slots minus virtual
+annihilation slots. A commutator with $T_1$ increases this grade by
+one, and a commutator with $T_2$ increases it by two. Terms above
+grade two can therefore be omitted while generating the right equations.
+The final grades zero, one, and two contribute to the energy, singles,
+and doubles, respectively.
+
+The working equations use the dressed integrals and the shared
+intermediates above. Each occurrence of $\mathcal P^{ab}_{ij}$ acts
+on its bracketed terms. Appendix~\ref{sec:explicit-residuals} gives the
+same residuals directly in the original integrals.
+
+\input{generated/rccsd_right_factored.tex}
+
+\section{Multiplier residuals}
+
+The left equations follow from differentiating $\mathcal L$ with
+respect to $t$ while holding $\lambda$ fixed. Let $g^{ij}_{ab}$ be the
+formal derivative of the expanded scalar with respect to a single
+dense entry $t^{ab}_{ij}$. The pair-symmetric variation and the
+redundant doubles weight then give
+\begin{align}
+  \widetilde R^i_a &= \frac{\partial\mathcal L}{\partial t^a_i},\\
+  \widetilde R^{ij}_{ab}
+    &= g^{ij}_{ab}+g^{ji}_{ba}.
+\end{align}
+This also applies when the two compound indices coincide. There the
+two contributions are equal and cancel the factor $1/2$ in the
+doubles variation.
+
+For the operator check, $X_\mu$ commutes with $T$. This yields
+\begin{align}
+  \widetilde R_\mu
+    &=\langle\refstate\vert(1+\Lambda)
+       [\bar H,X_\mu]\vert\refstate\rangle\\
+    &=\langle\refstate\vert(1+\Lambda)
+       e^{-T}[H,X_\mu]e^T\vert\refstate\rangle .
+\end{align}
+The connected transform of the bare commutator reproduces the
+Lagrangian derivatives term for term at arbitrary amplitudes.
+If $S_\mu$ denotes the energy-shifted left projection
+$\langle\refstate\vert(1+\Lambda)(\bar H-E_{\rccsd})X_\mu
+\vert\refstate\rangle$, then
+\begin{align}
+  \widetilde R^i_a &= S^i_a-\lambda^{ij}_{ab}R^b_j,\\
+  \widetilde R^{ij}_{ab} &= S^{ij}_{ab}.
+\end{align}
+The correction to the singles projection vanishes when $R_1=0$.
+Appendix~\ref{sec:explicit-residuals} gives the multiplier residuals
+directly in the original integrals.
+
+\input{generated/rccsd_left_factored.tex}
+
+\section{Spin-summed density matrices}
+
+For each orbital block, the connected similarity transform is applied
+to $E^p_q$ or $e^{pq}_{rs}$ and contracted with
+$\langle\refstate\vert(1+\Lambda)$. Each excitation grade contracts only
+with the matching rank of the left state. The grade-zero expectation
+includes the reference contributions.
+
+At fixed $t,\lambda$, the same densities are coefficients of the bare
+Hamiltonian variation,
+\begin{equation}
+  \delta_{h,u}\mathcal L
+    =\gamma^q_p\,\delta h^p_q+\tfrac12\Gamma^{rs}_{pq}\,\delta u^{pq}_{rs}.
+\end{equation}
+This check substitutes $f(h,u)$ and $\eref(h,u)$ before taking the
+derivatives. The bare two-electron variation has simultaneous
+electron-exchange symmetry, so its density is the sum of the dense
+derivatives in the two exchanged orientations.
+
+For evaluation, superscript $[2]$ denotes expectation with $T_2$
+in the exponential and both $\Lambda_1$ and $\Lambda_2$ in the
+left state. The occupied projector is $P^q_p=\delta_{pq}$ in the
+occupied--occupied block and zero elsewhere. The one-body correction
+$D$ and the normal-ordered two-body density reconstruct the full
+densities in this representation,
+\begin{align}
+  \bigl(\gamma^{[2]}\bigr)^q_p
+    &=2P^q_p+D^q_p,\\
+  \bigl(\Gamma^{[2]}\bigr)^{rs}_{pq}
+    &=\bigl(\Gamma_{\mathrm N}^{[2]}\bigr)^{rs}_{pq}
+      +4P^r_pP^s_q-2P^s_pP^r_q
+      +\mathcal P^{rs}_{pq}\bigl[2P^r_pD^s_q-P^s_pD^r_q\bigr].
+\end{align}
+Here $\mathcal P^{rs}_{pq}$ adds the expression with
+$(p,r)$ and $(q,s)$ interchanged. Transforming the external
+operator indices then gives the densities in the original basis,
+\begin{align}
+  \gamma^q_p
+    &=A^P_p B^q_Q \bigl(\gamma^{[2]}\bigr)^Q_P,\\
+  \Gamma^{rs}_{pq}
+    &=A^P_p A^Q_q B^r_R B^s_S
+      \bigl(\Gamma^{[2]}\bigr)^{RS}_{PQ}.
+\end{align}
+Appendix~\ref{sec:explicit-rdms} gives these original-basis densities
+block by block with the singles amplitudes included explicitly.
+
+\subsection{One-body density matrix}
+
+\input{generated/rccsd_one_rdm_factored.tex}
+
+\subsection{Two-body density matrix}
+
+The ten displayed normal-ordered blocks give their six partners by
+simultaneous electron exchange.
+
+\input{generated/rccsd_two_rdm_factored.tex}
+
+\section{Algebraic checks}
+
+The generator substitutes all intermediate definitions and orbital
+factors back into the equations. Exact coefficient collection recovers
+the independently derived energy, Lagrangian, right and left residuals,
+and all fourteen full density blocks in the original orbital basis.
+The expanded fragments can be regenerated independently from the
+connected BCH and Lagrangian derivations.
+
+An independent determinant check builds the matrices of $E^p_q$ and
+$e^{pq}_{rs}$ for four electrons in four spatial orbitals. Explicit
+matrix exponentials give the energy, residuals, and densities for a
+complex trial with independent $t,\lambda$. The density checks also
+recover $\mathcal L$ by contraction with the bare integrals and verify
+\begin{equation}
+  \sum_p\gamma^p_p=N,\qquad
+  \sum_{pq}\Gamma^{pq}_{pq}=N(N-1),\qquad
+  \sum_q\Gamma^{rq}_{pq}=(N-1)\gamma^r_p .
+\end{equation}
+
+\appendix
+\section{Full density matrices with explicit singles amplitudes}
+\label{sec:explicit-rdms}
+
+These equations give $\gamma^q_p$ and $\Gamma^{rs}_{pq}$ directly in
+the original orbital basis, including the occupied-reference terms.
+The singles dependence is written explicitly in terms of $t^a_i$.
+Simultaneous electron exchange gives the six remaining two-body
+blocks and groups terms within the blocks it preserves.
+
+\subsection{One-body density matrix}
+
+\input{generated/rccsd_one_rdm.tex}
+
+\subsection{Two-body density matrix}
+
+\input{generated/rccsd_two_rdm.tex}
+
+\section{Intermediates with original integrals}
+\label{sec:explicit-intermediates}
+
+These are the $F$, $W$, and $\mathcal W$ blocks of
+Section~\ref{sec:shared-intermediates} in the same order. Substituting
+the orbital dressing and collecting exact coefficients gives expressions
+in the original $f^p_q$ and $u^{pq}_{rs}$ with explicit singles and
+doubles amplitudes.
+
+\input{generated/rccsd_intermediates_explicit_t1.tex}
+
+\section{Residuals with original integrals}
+\label{sec:explicit-residuals}
+
+The equations below use the original reference Fock matrix $f^p_q$
+and spatial integrals $u^{pq}_{rs}$, with the singles amplitudes
+$t^a_i$ shown explicitly. The right residuals follow from the connected
+BCH expansion and the multiplier residuals follow by differentiating
+the same CC Lagrangian. Each $\mathcal P^{ab}_{ij}$ adds the simultaneous
+exchange $(a,i)\leftrightarrow(b,j)$ of the bracketed terms to those terms.
+
+\subsection{Electronic energy and right residuals}
+
+\input{generated/rccsd_right.tex}
+
+\subsection{Multiplier residuals}
+
+\input{generated/rccsd_left.tex}
+
+\begin{thebibliography}{9}
+\bibitem{hjo2000}
+T. Helgaker, P. J{\o}rgensen, and J. Olsen,
+\emph{Molecular Electronic-Structure Theory},
+Wiley (2000), \href{https://doi.org/10.1002/9781119019572}{DOI}.
+\bibitem{gaussstanton1995}
+J. Gauss and J. F. Stanton,
+\emph{Coupled-cluster calculations of nuclear magnetic resonance chemical shifts},
+J. Chem. Phys. \textbf{103}, 3561 (1995),
+\href{https://doi.org/10.1063/1.470240}{DOI}.
+\end{thebibliography}
+
+\end{document}

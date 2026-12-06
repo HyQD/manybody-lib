@@ -163,50 +163,27 @@ def _left_state_sector(rank: int) -> CIStateSector:
     a = virtual("a", dummy=True)
     i = occupied("i", dummy=True)
     if rank == 1:
-        expression = Expression.from_terms(
-            (
-                Term(
-                    Fraction(1, 2),
-                    factors=(LEFT_SINGLES_AMPLITUDE(i, a),),
-                    operators=OperatorWord((OneBodyOperator(i, a),)),
-                ),
-            )
-        )
-        return CIStateSector(
-            rank,
-            ExactScalar(1),
-            LEFT_SINGLES_AMPLITUDE,
-            expression,
-        )
-
-    if rank != 2:
+        indices = (a, i)
+        amplitude = LEFT_SINGLES_AMPLITUDE(i, a)
+        prefactor = ExactScalar(1)
+    elif rank == 2:
+        b = virtual("b", dummy=True)
+        j = occupied("j", dummy=True)
+        indices = (a, b, i, j)
+        amplitude = LEFT_DOUBLES_AMPLITUDE(i, j, a, b)
+        prefactor = ExactScalar(Fraction(1, 2))
+    else:
         raise ValueError("the HJO prototype supports state ranks 0, 1, and 2")
-    b = virtual("b", dummy=True)
-    j = occupied("j", dummy=True)
+
     expression = Expression.from_terms(
-        (
-            Term(
-                Fraction(1, 6),
-                factors=(LEFT_DOUBLES_AMPLITUDE(i, j, a, b),),
-                operators=OperatorWord(
-                    (OneBodyOperator(j, b), OneBodyOperator(i, a))
-                ),
-            ),
-            Term(
-                Fraction(1, 12),
-                factors=(LEFT_DOUBLES_AMPLITUDE(i, j, a, b),),
-                operators=OperatorWord(
-                    (OneBodyOperator(i, b), OneBodyOperator(j, a))
-                ),
-            ),
+        Term(
+            prefactor * term.coefficient,
+            factors=(amplitude,),
+            operators=term.operators,
         )
+        for term in _dual_projector_terms(rank, indices)
     )
-    return CIStateSector(
-        rank,
-        ExactScalar(Fraction(1, 2)),
-        LEFT_DOUBLES_AMPLITUDE,
-        expression,
-    )
+    return CIStateSector(rank, prefactor, amplitude.symbol, expression)
 
 
 @lru_cache(maxsize=3)
@@ -331,38 +308,40 @@ def build_hjo_dual_projector(
             "the HJO prototype supports projector ranks 0, 1, and 2"
         )
 
+    return Expression.from_terms(_dual_projector_terms(rank, indices))
+
+
+def _dual_projector_terms(rank: int, indices: tuple[Index, ...]) -> tuple[Term, ...]:
+    """Return excitation duals before binding coefficients and renaming dummies."""
+
     if rank == 1:
         if len(indices) != 2:
             raise ValueError("a single projector needs (a, i)")
         a, i = indices
-        return Expression.from_terms(
-            (
-                Term(
-                    Fraction(1, 2),
-                    operators=OperatorWord((OneBodyOperator(i, a),)),
-                ),
-            )
+        return (
+            Term(
+                Fraction(1, 2),
+                operators=OperatorWord((OneBodyOperator(i, a),)),
+            ),
         )
 
     if rank == 2:
         if len(indices) != 4:
             raise ValueError("a double projector needs (a, b, i, j)")
         a, b, i, j = indices
-        return Expression.from_terms(
-            (
-                Term(
-                    Fraction(1, 3),
-                    operators=OperatorWord(
-                        (OneBodyOperator(j, b), OneBodyOperator(i, a))
-                    ),
+        return (
+            Term(
+                Fraction(1, 3),
+                operators=OperatorWord(
+                    (OneBodyOperator(j, b), OneBodyOperator(i, a))
                 ),
-                Term(
-                    Fraction(1, 6),
-                    operators=OperatorWord(
-                        (OneBodyOperator(i, b), OneBodyOperator(j, a))
-                    ),
+            ),
+            Term(
+                Fraction(1, 6),
+                operators=OperatorWord(
+                    (OneBodyOperator(i, b), OneBodyOperator(j, a))
                 ),
-            )
+            ),
         )
 
     raise ValueError("the HJO prototype supports projector ranks 0, 1, and 2")
