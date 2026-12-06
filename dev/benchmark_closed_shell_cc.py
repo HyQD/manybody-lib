@@ -14,6 +14,7 @@ import numpy as np
 import opt_einsum
 
 from manybody_lib.coupled_cluster.closed_shell import ccd, ccs, ccsd
+from manybody_lib.coupled_cluster.closed_shell.ccsd import rhs_l_ref, rhs_t_ref
 
 
 _METHODS = {"ccs": (ccs, (0,)), "ccd": (ccd, (1,)), "ccsd": (ccsd, (0, 1))}
@@ -43,13 +44,17 @@ def _inputs(nocc, nvir):
     return f, u, (t1, t2), (l1, l2)
 
 
-def _benchmark(kernel, active, inputs, repeats, warmups):
+def _benchmark(kernel, active, inputs, repeats, warmups, *, reference_ccsd):
     f, u, t, l = inputs
     amplitudes = tuple(t[index] for index in active)
     multipliers = tuple(l[index] for index in active)
+    if reference_ccsd and kernel is ccsd:
+        rhs_t, rhs_l = rhs_t_ref.compute_rhs_t, rhs_l_ref.compute_rhs_l
+    else:
+        rhs_t, rhs_l = kernel.compute_rhs_t, kernel.compute_rhs_l
     calls = (
-        ("rhs_t", partial(kernel.compute_rhs_t, f, u, *amplitudes)),
-        ("rhs_l", partial(kernel.compute_rhs_l, f, u, *amplitudes, *multipliers)),
+        ("rhs_t", partial(rhs_t, f, u, *amplitudes)),
+        ("rhs_l", partial(rhs_l, f, u, *amplitudes, *multipliers)),
         ("one_rdm", partial(kernel.compute_one_rdm, *amplitudes, *multipliers)),
         ("two_rdm", partial(kernel.compute_two_rdm, *amplitudes, *multipliers)),
     )
@@ -77,6 +82,9 @@ def main():
     parser.add_argument("--nocc", type=int, required=True)
     parser.add_argument("--nvir", type=int, required=True)
     parser.add_argument("--method", choices=("all", *_METHODS), default="all")
+    parser.add_argument(
+        "--ccsd-residuals", choices=("optimized", "reference"), default="optimized"
+    )
     parser.add_argument("--warmups", type=int, default=2)
     parser.add_argument("--repeats", type=int, default=7)
     args = parser.parse_args()
@@ -92,6 +100,7 @@ def main():
         "seed": _SEED,
         "warmups": args.warmups,
         "repeats": args.repeats,
+        "ccsd_residuals": args.ccsd_residuals,
         "affinity": affinity,
         "openblas_num_threads": os.environ.get("OPENBLAS_NUM_THREADS"),
         "omp_num_threads": os.environ.get("OMP_NUM_THREADS"),
@@ -103,7 +112,10 @@ def main():
     methods = _METHODS if args.method == "all" else (args.method,)
     for method in methods:
         kernel, active = _METHODS[method]
-        result = _benchmark(kernel, active, inputs, args.repeats, args.warmups)
+        result = _benchmark(
+            kernel, active, inputs, args.repeats, args.warmups,
+            reference_ccsd=args.ccsd_residuals == "reference",
+        )
         print(json.dumps({"method": method, **result}), flush=True)
 
 
