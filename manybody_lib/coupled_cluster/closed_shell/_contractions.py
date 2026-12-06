@@ -32,15 +32,26 @@ def _add_slabs(out, subscripts, operands, scale, slab_size):
         out[slab] += scale * _contract(subscripts, sliced)
 
 
-def add_terms(out, terms, get_operand, *, slab_size=None):
+_LADDER_TRANSPOSE = {"cdij,abcd->abij": False, "cdij,cdab->abij": True}
+
+
+def add_terms(out, terms, get_operand, *, slab_size=None, ladder=None):
     """Accumulate generated contractions into a scalar or a tensor block."""
     if not out.size:
         return
     for numerator, denominator, subscripts, names in terms:
+        scale = numerator / denominator
+        if ladder is not None and len(names) == 2 and names[1] == "u_vvvv":
+            product = ladder.apply(
+                get_operand(names[0]), transpose=_LADDER_TRANSPOSE[subscripts],
+            )
+            if scale != 1:
+                product *= scale
+            out += product
+            continue
         operands = tuple(get_operand(name) for name in names)
         if any(not operand.size for operand in operands):
             continue
-        scale = numerator / denominator
         if slab_size is not None and out.shape[0] > slab_size:
             _add_slabs(out, subscripts, operands, scale, slab_size)
         else:

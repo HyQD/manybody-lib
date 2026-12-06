@@ -6,6 +6,7 @@ import numpy as np
 import pytest
 
 from manybody_lib.coupled_cluster.closed_shell import ccd, ccs, ccsd
+from manybody_lib.coupled_cluster.closed_shell.ccsd import rhs_l_ref, rhs_t_ref
 from manybody_lib.coupled_cluster.spin_orbital import ccd as spin_ccd
 from manybody_lib.coupled_cluster.spin_orbital import ccs as spin_ccs
 from manybody_lib.coupled_cluster.spin_orbital import ccsd as spin_ccsd
@@ -105,6 +106,42 @@ def test_ccsd_rank_reductions():
         )
         np.testing.assert_allclose(kernel.compute_rhs_t(f, u, t), expected_t)
         np.testing.assert_allclose(kernel.compute_rhs_l(f, u, t, l), expected_l)
+
+
+@pytest.mark.parametrize(
+    "nocc, nvir, dtype",
+    ((2, 3, np.complex128), (1, 1, np.complex64), (0, 2, np.float64), (2, 0, np.float64)),
+)
+def test_ccsd_intermediate_residuals_match_expanded_reference(nocc, nvir, dtype):
+    f, u, t1, t2, l1, l2 = _trial(dtype, nvir=nvir, nocc=nocc)
+    args = f, u, t1, t2
+    tol = 100 * np.finfo(dtype).eps
+    for actual, expected in (
+        (ccsd.compute_rhs_t(*args), rhs_t_ref.compute_rhs_t(*args)),
+        (ccsd.compute_rhs_l(*args, l1, l2), rhs_l_ref.compute_rhs_l(*args, l1, l2)),
+    ):
+        for actual_block, expected_block in zip(actual, expected, strict=True):
+            assert actual_block.dtype == expected_block.dtype
+            assert actual_block.shape == expected_block.shape
+            np.testing.assert_allclose(actual_block, expected_block, atol=tol, rtol=tol)
+
+
+def test_ccsd_intermediate_residuals_with_strided_mixed_precision_inputs():
+    f, u, t1, t2, l1, l2 = _trial(np.complex128)
+    f = f.real.astype(np.float32)[::-1, ::-1]
+    u = u[::-1, ::-1, ::-1, ::-1]
+    t1 = t1.real[::-1, ::-1]
+    t2 = t2.astype(np.complex64)[::-1, ::-1, ::-1, ::-1]
+    l1 = l1[::-1, ::-1]
+    l2 = l2.real[::-1, ::-1, ::-1, ::-1]
+    args = f, u, t1, t2
+    for actual, expected in (
+        (ccsd.compute_rhs_t(*args), rhs_t_ref.compute_rhs_t(*args)),
+        (ccsd.compute_rhs_l(*args, l1, l2), rhs_l_ref.compute_rhs_l(*args, l1, l2)),
+    ):
+        for actual_block, expected_block in zip(actual, expected, strict=True):
+            assert actual_block.dtype == expected_block.dtype == np.complex128
+            np.testing.assert_allclose(actual_block, expected_block, atol=1e-12, rtol=1e-12)
 
 
 @pytest.mark.parametrize(

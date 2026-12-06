@@ -16,3 +16,5 @@ All contractions are algebraic for complex inputs.
 The density APIs use creation-first axes and include the spin-summed
 reference contributions by default.
 """
+
+from ._prepared_residual import PreparedResidualIntegrals as PreparedResidualIntegrals

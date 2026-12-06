@@ -59,7 +59,7 @@ def _operand(factor):
     return name, indices
 
 
-def _term_spec(term, output_indices):
+def _term_spec(term, output_indices, operand=_operand):
     if term.operators or term.coefficient.imag:
         raise ValueError("Expected a real-coefficient RCCSD tensor contraction")
     for factor in term.factors:
@@ -71,11 +71,14 @@ def _term_spec(term, output_indices):
                 raise ValueError("Expected a delta between occupied external indices")
         elif not isinstance(factor, Tensor) or factor.conjugated:
             raise ValueError("Expected an unconjugated RCCSD tensor factor")
-    operands = tuple(_operand(factor) for factor in term.factors)
+    operands = tuple(operand(factor) for factor in term.factors)
     indices = dict.fromkeys(index for _, slots in operands for index in slots)
     if not all(index in indices for index in output_indices):
         raise ValueError(f"Missing output index in {term}")
     labels = {index: index.name for index in output_indices}
+    if any(len(label) != 1 or label not in string.ascii_letters for label in labels.values()):
+        output_labels = string.ascii_letters[:len(output_indices)]
+        labels = dict(zip(output_indices, output_labels, strict=True))
     dummies = [index for index in indices if index not in labels]
     available = [char for char in string.ascii_letters if char not in labels.values()]
     labels.update(zip(dummies, available[:len(dummies)], strict=True))
