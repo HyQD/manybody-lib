@@ -1,0 +1,659 @@
+% Shared RCCSD and triples intermediate definitions
+
+\begin{align}
+\widehat P_{ab}\widehat P_{ij}X^{abc}_{ijk} &= X^{bac}_{jik}, \\
+\widehat{\mathcal P}^{ab}_{ij} &= 1+\widehat P_{ab}\widehat P_{ij}, \\
+\widehat{\mathcal P}^{c/ab}_{k/ij} &= 1+\widehat P_{ac}\widehat P_{ik}+\widehat P_{bc}\widehat P_{jk}, \\
+\widehat{\mathcal S}^{abc}_{ijk}X^{abc}_{ijk} &= \sum_{\pi\in S_3}X^{\pi(abc)}_{\pi(ijk)}.
+\end{align}
+
+\begin{align}
+F^{a}_{e} &= -L^{ij}_{eb} t^{ab}_{ij} + \widetilde f^{a}_{e}
+\end{align}
+
+\begin{align}
+F^{m}_{i} &= L^{mj}_{ab} t^{ab}_{ij} + \widetilde f^{m}_{i}
+\end{align}
+
+\begin{align}
+F^{m}_{e} &= \widetilde f^{m}_{e}
+\end{align}
+
+\begin{align}
+W^{mn}_{ij} &= t^{ab}_{ij} \widetilde u^{mn}_{ab} + \widetilde u^{mn}_{ij}
+\end{align}
+
+\begin{align}
+W^{mb}_{ej} &= L^{mi}_{ea} t^{ba}_{ji} - t^{ba}_{ij} \widetilde u^{mi}_{ea} \\
+&\quad {}+ \widetilde u^{mb}_{ej}
+\end{align}
+
+\begin{align}
+W^{mb}_{je} &= -t^{ba}_{ij} \widetilde u^{mi}_{ae} + \widetilde u^{mb}_{je}
+\end{align}
+
+\begin{align}
+W^{ab}_{ei} &= -F^{j}_{e} t^{ab}_{ji} + L^{ja}_{ce} t^{bc}_{ij} \\
+&\quad {}+ t^{ab}_{jk} \widetilde u^{jk}_{ei} - t^{ac}_{ji} \widetilde u^{jb}_{ec} \\
+&\quad -t^{bc}_{ji} \widetilde u^{ja}_{ce} + \widetilde u^{ab}_{ei}
+\end{align}
+
+\begin{align}
+W^{mb}_{ij} &= F^{m}_{a} t^{ba}_{ji} + L^{mk}_{ia} t^{ba}_{jk} \\
+&\quad -t^{ba}_{ki} \widetilde u^{mk}_{aj} - t^{ba}_{kj} \widetilde u^{mk}_{ia} \\
+&\quad {}+ t^{ac}_{ij} \widetilde u^{mb}_{ac} + \widetilde u^{mb}_{ij}
+\end{align}
+
+\begin{align}
+\mathcal W^{mb}_{ej} &= -\frac{1}{2} L^{mi}_{ea} t^{ba}_{ji} + W^{mb}_{ej} \\
+&\quad {}+ \frac{1}{2} t^{ba}_{ij} \widetilde u^{mi}_{ea}
+\end{align}
+
+\begin{align}
+\mathcal W^{mb}_{je} &= -W^{mb}_{je} - \frac{1}{2} t^{ba}_{ij} \widetilde u^{mi}_{ae}
+\end{align}
+
+\begin{align}
+G^{a}_{e} &= -\lambda^{ij}_{ab} t^{eb}_{ij}
+\end{align}
+
+\begin{align}
+G^{m}_{i} &= \lambda^{ij}_{ab} t^{ab}_{mj}
+\end{align}
+
+\begin{align}
+C^{kl}_{ij} &= \lambda^{kl}_{ab} t^{ab}_{ij}
+\end{align}
+
+\begin{align}
+{W_{1}}^{ij}_{ab} &= \widetilde u^{ij}_{ab} - \frac{1}{2} \widetilde u^{ij}_{ba}
+\end{align}
+
+\begin{align}
+{W_{2}}^{ij}_{ka} &= \widetilde u^{ij}_{ka} - \frac{1}{2} \widetilde u^{ij}_{ak}
+\end{align}
+
+\begin{align}
+{W_{3}}^{ai}_{bc} &= \widetilde u^{ia}_{bc} - 2 \widetilde u^{ia}_{cb}
+\end{align}
+
+\begin{align}
+{F_{1}}^{i}_{j} &= \widetilde f^{i}_{j} + 2 t^{ab}_{jk} \widetilde u^{ik}_{ab} \\
+&\quad -t^{ab}_{jk} \widetilde u^{ik}_{ba}
+\end{align}
+
+\begin{align}
+{F_{2}}^{a}_{b} &= \widetilde f^{a}_{b} - 2 t^{ac}_{ij} \widetilde u^{ij}_{bc} \\
+&\quad {}+ t^{ac}_{ij} \widetilde u^{ij}_{cb}
+\end{align}
+
+\begin{align}
+{W_{4}}^{ab}_{cd} &= t^{ab}_{ij} \widetilde u^{ij}_{cd} - \frac{1}{5} t^{ab}_{ij} \widetilde u^{ij}_{dc} \\
+&\quad {}+ \widetilde u^{ab}_{cd} - \frac{1}{5} \widetilde u^{ab}_{dc}
+\end{align}
+
+\begin{align}
+{W_{5}}^{ai}_{jb} &= t^{ac}_{jk} \widetilde u^{ik}_{bc} - \frac{1}{2} t^{ac}_{jk} \widetilde u^{ik}_{cb} \\
+&\quad -\frac{1}{2} t^{ac}_{kj} \widetilde u^{ik}_{bc} + \frac{1}{4} t^{ac}_{kj} \widetilde u^{ik}_{cb} \\
+&\quad -\frac{1}{4} \widetilde u^{ia}_{jb} + \frac{1}{2} \widetilde u^{ia}_{bj}
+\end{align}
+
+\begin{align}
+{W_{6}}^{ij}_{kl} &= t^{ab}_{kl} \widetilde u^{ij}_{ab} - \frac{1}{5} t^{ab}_{kl} \widetilde u^{ij}_{ba} \\
+&\quad {}+ \widetilde u^{ij}_{kl} - \frac{1}{5} \widetilde u^{ij}_{lk}
+\end{align}
+
+\begin{align}
+{W_{7}}^{ai}_{jk} &= \widetilde f^{i}_{b} t^{ab}_{jk} - 5 \widetilde f^{i}_{b} t^{ab}_{kj} \\
+&\quad {}+ 2 t^{ab}_{jl} \widetilde u^{il}_{kb} - t^{ab}_{jl} \widetilde u^{il}_{bk} \\
+&\quad -10 t^{ab}_{kl} \widetilde u^{il}_{jb} + 5 t^{ab}_{kl} \widetilde u^{il}_{bj} \\
+&\quad -t^{ab}_{lj} \widetilde u^{il}_{kb} + 5 t^{ab}_{lj} \widetilde u^{il}_{bk} \\
+&\quad {}+ 5 t^{ab}_{lk} \widetilde u^{il}_{jb} - t^{ab}_{lk} \widetilde u^{il}_{bj} \\
+&\quad -5 t^{bc}_{jk} \widetilde u^{ia}_{bc} + t^{bc}_{jk} \widetilde u^{ia}_{cb} \\
+&\quad -5 \widetilde u^{ia}_{jk} + \widetilde u^{ia}_{kj}
+\end{align}
+
+\begin{align}
+{W_{8}}^{ai}_{jk} &= \widetilde f^{i}_{b} t^{ab}_{jk} + \widetilde f^{i}_{b} t^{ab}_{kj} \\
+&\quad {}+ 2 t^{ab}_{jl} \widetilde u^{il}_{kb} - t^{ab}_{jl} \widetilde u^{il}_{bk} \\
+&\quad {}+ 2 t^{ab}_{kl} \widetilde u^{il}_{jb} - t^{ab}_{kl} \widetilde u^{il}_{bj} \\
+&\quad -t^{ab}_{lj} \widetilde u^{il}_{kb} - t^{ab}_{lj} \widetilde u^{il}_{bk} \\
+&\quad -t^{ab}_{lk} \widetilde u^{il}_{jb} - t^{ab}_{lk} \widetilde u^{il}_{bj} \\
+&\quad {}+ t^{bc}_{jk} \widetilde u^{ia}_{bc} + t^{bc}_{jk} \widetilde u^{ia}_{cb} \\
+&\quad {}+ \widetilde u^{ia}_{jk} + \widetilde u^{ia}_{kj}
+\end{align}
+
+\begin{align}
+{W^{[3]}_{1}}^{abi}_{jcd} &= t^{ab}_{jk} \widetilde u^{ik}_{cd} - 2 t^{ab}_{jk} \widetilde u^{ik}_{dc}
+\end{align}
+
+\begin{align}
+{W^{[3]}_{2}}^{abi}_{jcd} &= t^{ab}_{jk} \widetilde u^{ik}_{cd} - 5 t^{ab}_{jk} \widetilde u^{ik}_{dc}
+\end{align}
+
+\begin{align}
+{W^{[3]}_{3}}^{abi}_{jcd} &= t^{ab}_{jk} \widetilde u^{ik}_{cd} + t^{ab}_{jk} \widetilde u^{ik}_{dc}
+\end{align}
+
+\begin{align}
+{W^{[3]}_{4}}^{aij}_{klm} &= t^{ab}_{kl} \widetilde u^{ij}_{mb} + t^{ab}_{kl} \widetilde u^{ij}_{bm} \\
+&\quad {}+ t^{ab}_{km} \widetilde u^{ij}_{lb} + t^{ab}_{km} \widetilde u^{ij}_{bl} \\
+&\quad {}+ t^{ab}_{mk} \widetilde u^{ij}_{lb} - 5 t^{ab}_{mk} \widetilde u^{ij}_{bl}
+\end{align}
+
+\begin{align}
+{W_{9}}^{ab}_{cd} &= t^{ab}_{ij} \widetilde u^{ij}_{cd} + t^{ab}_{ij} \widetilde u^{ij}_{dc}
+\end{align}
+
+\begin{align}
+{W_{10}}^{ab}_{ic} &= t^{ad}_{ij} \widetilde u^{jb}_{cd} - 2 t^{ad}_{ij} \widetilde u^{jb}_{dc} \\
+&\quad -5 t^{ad}_{ji} \widetilde u^{jb}_{cd} + t^{ad}_{ji} \widetilde u^{jb}_{dc} \\
+&\quad -5 t^{bd}_{ij} \widetilde u^{ja}_{cd} + 10 t^{bd}_{ij} \widetilde u^{ja}_{dc} \\
+&\quad {}+ t^{bd}_{ji} \widetilde u^{ja}_{cd} - 5 t^{bd}_{ji} \widetilde u^{ja}_{dc} \\
+&\quad -\widetilde u^{ab}_{ic} + 5 \widetilde u^{ab}_{ci}
+\end{align}
+
+\begin{align}
+{W^{[3]}_{5}}^{aij}_{klb} &= t^{ac}_{kl} \widetilde u^{ij}_{bc} - 2 t^{ac}_{kl} \widetilde u^{ij}_{cb} \\
+&\quad {}+ t^{ac}_{lk} \widetilde u^{ij}_{bc} - 2 t^{ac}_{lk} \widetilde u^{ij}_{cb}
+\end{align}
+
+\begin{align}
+{W^{[3]}_{6}}^{aij}_{klb} &= t^{ac}_{kl} \widetilde u^{ij}_{bc} - 2 t^{ac}_{kl} \widetilde u^{ij}_{cb} \\
+&\quad -\frac{1}{5} t^{ac}_{lk} \widetilde u^{ij}_{bc} + \frac{2}{5} t^{ac}_{lk} \widetilde u^{ij}_{cb}
+\end{align}
+
+\begin{align}
+{W^{[3]}_{7}}^{aij}_{klb} &= t^{ac}_{kl} \widetilde u^{ij}_{bc} - 5 t^{ac}_{kl} \widetilde u^{ij}_{cb} \\
+&\quad {}+ t^{ac}_{lk} \widetilde u^{ij}_{bc} + t^{ac}_{lk} \widetilde u^{ij}_{cb}
+\end{align}
+
+\begin{align}
+{W^{[3]}_{8}}^{abi}_{jkc} &= t^{ad}_{kj} \widetilde u^{ib}_{cd} - \frac{1}{2} t^{ad}_{kj} \widetilde u^{ib}_{dc}
+\end{align}
+
+\begin{align}
+{W_{11}}^{ai}_{jb} &= t^{ac}_{jk} \widetilde u^{ik}_{bc} - \frac{1}{2} t^{ac}_{jk} \widetilde u^{ik}_{cb} \\
+&\quad -\frac{1}{2} t^{ac}_{kj} \widetilde u^{ik}_{bc} + \frac{1}{10} t^{ac}_{kj} \widetilde u^{ik}_{cb}
+\end{align}
+
+\begin{align}
+{W_{12}}^{ai}_{jb} &= t^{ac}_{jk} \widetilde u^{ik}_{bc} - \frac{1}{2} t^{ac}_{jk} \widetilde u^{ik}_{cb} \\
+&\quad -\frac{1}{2} t^{ac}_{kj} \widetilde u^{ik}_{bc} - \frac{1}{2} t^{ac}_{kj} \widetilde u^{ik}_{cb}
+\end{align}
+
+\begin{align}
+{W_{13}}^{ab}_{ic} &= t^{ad}_{ij} \widetilde u^{jb}_{cd} - 2 t^{ad}_{ij} \widetilde u^{jb}_{dc} \\
+&\quad {}+ t^{ad}_{ji} \widetilde u^{jb}_{cd} + t^{ad}_{ji} \widetilde u^{jb}_{dc} \\
+&\quad {}+ t^{bd}_{ji} \widetilde u^{ja}_{cd} + t^{bd}_{ji} \widetilde u^{ja}_{dc} \\
+&\quad -\widetilde u^{ab}_{ic} - \widetilde u^{ab}_{ci}
+\end{align}
+
+\begin{align}
+{W_{14}}^{ab}_{ic} &= t^{ad}_{ij} \widetilde u^{jb}_{cd} - 2 t^{ad}_{ij} \widetilde u^{jb}_{dc} \\
+&\quad {}+ t^{ad}_{ji} \widetilde u^{jb}_{cd} + t^{ad}_{ji} \widetilde u^{jb}_{dc} \\
+&\quad {}+ t^{bd}_{ij} \widetilde u^{ja}_{cd} - 2 t^{bd}_{ij} \widetilde u^{ja}_{dc} \\
+&\quad {}+ t^{bd}_{ji} \widetilde u^{ja}_{cd} + t^{bd}_{ji} \widetilde u^{ja}_{dc} \\
+&\quad -\widetilde u^{ab}_{ic} - \widetilde u^{ab}_{ci}
+\end{align}
+
+\begin{align}
+{W^{[3]}_{9}}^{aij}_{klb} &= t^{ac}_{kl} \widetilde u^{ij}_{bc} - 2 t^{ac}_{kl} \widetilde u^{ij}_{cb}
+\end{align}
+
+\begin{align}
+{W^{[3]}_{10}}^{aij}_{klb} &= t^{ac}_{kl} \widetilde u^{ij}_{bc} + t^{ac}_{kl} \widetilde u^{ij}_{cb}
+\end{align}
+
+\begin{align}
+{W_{15}}^{ai}_{jb} &= t^{ac}_{jk} \widetilde u^{ik}_{bc} - \frac{1}{2} t^{ac}_{jk} \widetilde u^{ik}_{cb} \\
+&\quad -\frac{1}{2} t^{ac}_{kj} \widetilde u^{ik}_{bc} + \frac{1}{4} t^{ac}_{kj} \widetilde u^{ik}_{cb}
+\end{align}
+
+\begin{align}
+{W_{16}}^{ai}_{jb} &= t^{ac}_{jk} \widetilde u^{ik}_{bc} - \frac{1}{2} t^{ac}_{jk} \widetilde u^{ik}_{cb} \\
+&\quad -\frac{1}{2} t^{ac}_{kj} \widetilde u^{ik}_{bc} + \frac{5}{2} t^{ac}_{kj} \widetilde u^{ik}_{cb}
+\end{align}
+
+\begin{align}
+{W_{17}}^{ij}_{kl} &= t^{ab}_{kl} \widetilde u^{ij}_{ab} + t^{ab}_{kl} \widetilde u^{ij}_{ba}
+\end{align}
+
+\begin{align}
+{W_{18}}^{ij}_{kl} &= \widetilde u^{ij}_{kl} + \widetilde u^{ij}_{lk}
+\end{align}
+
+\begin{align}
+{W_{19}}^{ai}_{jb} &= \widetilde u^{ia}_{jb} - 2 \widetilde u^{ia}_{bj}
+\end{align}
+
+\begin{align}
+{W_{20}}^{ai}_{jb} &= \widetilde u^{ia}_{jb} - 5 \widetilde u^{ia}_{bj}
+\end{align}
+
+\begin{align}
+{W_{21}}^{ai}_{jb} &= \widetilde u^{ia}_{jb} - \frac{1}{5} \widetilde u^{ia}_{bj}
+\end{align}
+
+\begin{align}
+{W_{22}}^{ai}_{jb} &= \widetilde u^{ia}_{jb} + \widetilde u^{ia}_{bj}
+\end{align}
+
+\begin{align}
+{W_{23}}^{ab}_{cd} &= \widetilde u^{ab}_{cd} + \widetilde u^{ab}_{dc}
+\end{align}
+
+\begin{align}
+{D_{1}}^{a}_{b} &= \lambda^{ijk}_{bcd} t^{acd}_{ijk} - \frac{1}{5} \lambda^{ijk}_{bcd} t^{acd}_{ikj} \\
+&\quad -\frac{2}{5} \lambda^{ijk}_{bcd} t^{acd}_{jik} - \frac{2}{5} \lambda^{ijk}_{bcd} t^{acd}_{jki}
+\end{align}
+
+\begin{align}
+{D_{2}}^{i}_{j} &= \lambda^{ikl}_{abc} t^{abc}_{jkl} - \frac{1}{5} \lambda^{ikl}_{abc} t^{abc}_{jlk} \\
+&\quad -\frac{2}{5} \lambda^{ikl}_{abc} t^{abc}_{kjl} - \frac{2}{5} \lambda^{ikl}_{abc} t^{abc}_{klj}
+\end{align}
+
+\begin{align}
+{\Gamma_{1}}^{ia}_{jk} &= \lambda^{il}_{bc} t^{abc}_{kjl} - \frac{1}{2} \lambda^{il}_{bc} t^{abc}_{ljk}
+\end{align}
+
+\begin{align}
+{\Gamma_{2}}^{ia}_{jk} &= \lambda^{il}_{bc} t^{abc}_{kjl}
+\end{align}
+
+\begin{align}
+{\Gamma_{3}}^{ab}_{ci} &= \lambda^{jk}_{cd} t^{abd}_{ijk} - 2 \lambda^{jk}_{cd} t^{abd}_{jik} \\
+&\quad {}+ \lambda^{jk}_{cd} t^{abd}_{jki}
+\end{align}
+
+\begin{align}
+{D_{3}}^{a}_{i} &= \lambda^{jk}_{bc} t^{abc}_{ijk} - \lambda^{jk}_{bc} t^{abc}_{jik}
+\end{align}
+
+\begin{align}
+{\Gamma_{4}}^{ia}_{jk} &= \lambda^{ilm}_{bcd} t^{ab}_{jl} t^{cd}_{km} + \lambda^{ilm}_{bcd} t^{ab}_{jl} t^{cd}_{mk} \\
+&\quad -5 \lambda^{ilm}_{bcd} t^{ab}_{lj} t^{cd}_{km} + \lambda^{ilm}_{bcd} t^{ab}_{lj} t^{cd}_{mk} \\
+&\quad {}+ \lambda^{ilm}_{bcd} t^{ab}_{lm} t^{cd}_{kj} + 10 \lambda^{ilm}_{bcd} t^{ac}_{kl} t^{bd}_{jm} \\
+&\quad -2 \lambda^{ilm}_{bcd} t^{ac}_{kl} t^{bd}_{mj} - 2 \lambda^{ilm}_{bcd} t^{ac}_{km} t^{bd}_{jl} \\
+&\quad -2 \lambda^{ilm}_{bcd} t^{ac}_{km} t^{bd}_{lj} - 5 \lambda^{ilm}_{bcd} t^{ac}_{lk} t^{bd}_{jm} \\
+&\quad {}+ \lambda^{ilm}_{bcd} t^{ac}_{lk} t^{bd}_{mj} + \lambda^{ilm}_{bcd} t^{ac}_{lm} t^{bd}_{jk} \\
+&\quad {}+ \lambda^{ilm}_{bcd} t^{ac}_{mk} t^{bd}_{jl} + \lambda^{ilm}_{bcd} t^{ac}_{mk} t^{bd}_{lj} \\
+&\quad -5 \lambda^{ilm}_{bcd} t^{ac}_{ml} t^{bd}_{jk}
+\end{align}
+
+\begin{align}
+{\Gamma_{5}}^{ia}_{jk} &= \lambda^{ilm}_{bcd} t^{ab}_{jl} t^{cd}_{km} + \lambda^{ilm}_{bcd} t^{ab}_{jl} t^{cd}_{mk} \\
+&\quad -\frac{1}{2} \lambda^{ilm}_{bcd} t^{ab}_{lj} t^{cd}_{km} - \frac{1}{2} \lambda^{ilm}_{bcd} t^{ab}_{lj} t^{cd}_{mk} \\
+&\quad -\frac{1}{2} \lambda^{ilm}_{bcd} t^{ab}_{lm} t^{cd}_{kj} + \frac{5}{2} \lambda^{ilm}_{bcd} t^{ac}_{kl} t^{bd}_{jm} \\
+&\quad -\frac{1}{2} \lambda^{ilm}_{bcd} t^{ac}_{kl} t^{bd}_{mj} - \frac{1}{2} \lambda^{ilm}_{bcd} t^{ac}_{km} t^{bd}_{jl} \\
+&\quad -\frac{1}{2} \lambda^{ilm}_{bcd} t^{ac}_{km} t^{bd}_{lj} - \frac{1}{2} \lambda^{ilm}_{bcd} t^{ac}_{lk} t^{bd}_{jm} \\
+&\quad -\frac{1}{2} \lambda^{ilm}_{bcd} t^{ac}_{lk} t^{bd}_{mj} - \frac{1}{2} \lambda^{ilm}_{bcd} t^{ac}_{lm} t^{bd}_{jk} \\
+&\quad -\frac{1}{2} \lambda^{ilm}_{bcd} t^{ac}_{mk} t^{bd}_{jl} - \frac{1}{2} \lambda^{ilm}_{bcd} t^{ac}_{mk} t^{bd}_{lj} \\
+&\quad -\frac{1}{2} \lambda^{ilm}_{bcd} t^{ac}_{ml} t^{bd}_{jk}
+\end{align}
+
+\begin{align}
+{\Gamma_{6}}^{ij}_{ka} &= \lambda^{ijl}_{abc} t^{bc}_{kl} - \frac{1}{5} \lambda^{ijl}_{abc} t^{bc}_{lk} \\
+&\quad -\frac{1}{5} \lambda^{ijl}_{bac} t^{bc}_{kl} - \frac{1}{5} \lambda^{ijl}_{bac} t^{bc}_{lk} \\
+&\quad -\frac{1}{5} \lambda^{ijl}_{bca} t^{bc}_{kl} - \frac{1}{5} \lambda^{ijl}_{bca} t^{bc}_{lk}
+\end{align}
+
+\begin{align}
+{\Gamma_{7}}^{ij}_{ka} &= \lambda^{ijl}_{abc} t^{bc}_{kl} + \lambda^{ijl}_{abc} t^{bc}_{lk} \\
+&\quad -5 \lambda^{ijl}_{bac} t^{bc}_{kl} + \lambda^{ijl}_{bac} t^{bc}_{lk} \\
+&\quad {}+ \lambda^{ijl}_{bca} t^{bc}_{kl} + \lambda^{ijl}_{bca} t^{bc}_{lk}
+\end{align}
+
+\begin{align}
+{\Gamma_{8}}^{ia}_{bc} &= \lambda^{ijk}_{bcd} t^{ad}_{jk} - \frac{1}{5} \lambda^{ijk}_{bcd} t^{ad}_{kj} \\
+&\quad -\frac{1}{5} \lambda^{ijk}_{dbc} t^{ad}_{kj}
+\end{align}
+
+\begin{align}
+{\Gamma_{9}}^{ia}_{bc} &= \lambda^{ijk}_{bcd} t^{ad}_{jk} + \lambda^{ijk}_{bcd} t^{ad}_{kj} \\
+&\quad {}+ \lambda^{ijk}_{dbc} t^{ad}_{kj}
+\end{align}
+
+\begin{align}
+{\Gamma_{10}}^{ij}_{kl} &= \lambda^{ijm}_{abc} t^{abc}_{klm} + \lambda^{ijm}_{abc} t^{abc}_{kml} \\
+&\quad {}+ \lambda^{ijm}_{abc} t^{abc}_{mlk}
+\end{align}
+
+\begin{align}
+{\Gamma_{11}}^{ij}_{kl} &= \lambda^{ijm}_{abc} t^{abc}_{klm} - \frac{1}{5} \lambda^{ijm}_{abc} t^{abc}_{kml} \\
+&\quad -\frac{1}{5} \lambda^{ijm}_{abc} t^{abc}_{mlk}
+\end{align}
+
+\begin{align}
+{\Gamma_{12}}^{ia}_{jb} &= \lambda^{ikl}_{bcd} t^{acd}_{jkl} - \frac{1}{5} \lambda^{ikl}_{bcd} t^{acd}_{jlk} \\
+&\quad -\frac{2}{5} \lambda^{ikl}_{bcd} t^{acd}_{kjl} - \frac{2}{5} \lambda^{ikl}_{bcd} t^{acd}_{klj} \\
+&\quad -\frac{2}{5} \lambda^{ikl}_{cbd} t^{acd}_{jkl} - \frac{2}{5} \lambda^{ikl}_{cbd} t^{acd}_{jlk} \\
+&\quad {}+ 2 \lambda^{ikl}_{cbd} t^{acd}_{kjl} - \frac{2}{5} \lambda^{ikl}_{cbd} t^{acd}_{klj} \\
+&\quad -\frac{2}{5} \lambda^{ikl}_{cbd} t^{acd}_{ljk} - \frac{2}{5} \lambda^{ikl}_{cbd} t^{acd}_{lkj}
+\end{align}
+
+\begin{align}
+{\Gamma_{13}}^{ia}_{jb} &= \lambda^{ikl}_{bcd} t^{acd}_{jkl} - \frac{1}{5} \lambda^{ikl}_{bcd} t^{acd}_{jlk} \\
+&\quad -\lambda^{ikl}_{bcd} t^{acd}_{kjl} + \frac{1}{5} \lambda^{ikl}_{bcd} t^{acd}_{klj} \\
+&\quad -\frac{2}{5} \lambda^{ikl}_{cbd} t^{acd}_{jkl} - \frac{2}{5} \lambda^{ikl}_{cbd} t^{acd}_{jlk} \\
+&\quad {}+ \frac{1}{5} \lambda^{ikl}_{cbd} t^{acd}_{kjl} + \frac{1}{5} \lambda^{ikl}_{cbd} t^{acd}_{klj} \\
+&\quad {}+ \frac{1}{5} \lambda^{ikl}_{cbd} t^{acd}_{ljk} + \frac{1}{5} \lambda^{ikl}_{cbd} t^{acd}_{lkj}
+\end{align}
+
+\begin{align}
+{\Gamma_{14}}^{ab}_{ci} &= \lambda^{jkl}_{cde} t^{ab}_{jk} t^{de}_{il} - \frac{1}{5} \lambda^{jkl}_{cde} t^{ab}_{jk} t^{de}_{li} \\
+&\quad -\frac{1}{5} \lambda^{jkl}_{cde} t^{ab}_{kj} t^{de}_{il} - \frac{1}{5} \lambda^{jkl}_{cde} t^{ab}_{kj} t^{de}_{li} \\
+&\quad -\frac{1}{5} \lambda^{jkl}_{cde} t^{ab}_{kl} t^{de}_{ij} - \frac{1}{5} \lambda^{jkl}_{cde} t^{ab}_{kl} t^{de}_{ji} \\
+&\quad -\frac{1}{5} \lambda^{jkl}_{cde} t^{ad}_{ij} t^{be}_{kl} - \frac{1}{5} \lambda^{jkl}_{cde} t^{ad}_{ij} t^{be}_{lk} \\
+&\quad {}+ \lambda^{jkl}_{cde} t^{ad}_{ik} t^{be}_{jl} - \frac{1}{5} \lambda^{jkl}_{cde} t^{ad}_{ik} t^{be}_{lj} \\
+&\quad -\frac{1}{5} \lambda^{jkl}_{cde} t^{ad}_{il} t^{be}_{jk} - \frac{1}{5} \lambda^{jkl}_{cde} t^{ad}_{il} t^{be}_{kj} \\
+&\quad {}+ \lambda^{jkl}_{cde} t^{ad}_{ji} t^{be}_{kl} - \frac{1}{5} \lambda^{jkl}_{cde} t^{ad}_{ji} t^{be}_{lk} \\
+&\quad -2 \lambda^{jkl}_{cde} t^{ad}_{jk} t^{be}_{il} + \lambda^{jkl}_{cde} t^{ad}_{jk} t^{be}_{li} \\
+&\quad {}+ \frac{2}{5} \lambda^{jkl}_{cde} t^{ad}_{jl} t^{be}_{ik} - \frac{1}{5} \lambda^{jkl}_{cde} t^{ad}_{jl} t^{be}_{ki} \\
+&\quad -\frac{1}{5} \lambda^{jkl}_{cde} t^{ad}_{ki} t^{be}_{jl} - \frac{1}{5} \lambda^{jkl}_{cde} t^{ad}_{ki} t^{be}_{lj} \\
+&\quad {}+ \frac{2}{5} \lambda^{jkl}_{cde} t^{ad}_{kj} t^{be}_{il} - \frac{1}{5} \lambda^{jkl}_{cde} t^{ad}_{kj} t^{be}_{li} \\
+&\quad {}+ \frac{2}{5} \lambda^{jkl}_{cde} t^{ad}_{kl} t^{be}_{ij} - \frac{1}{5} \lambda^{jkl}_{cde} t^{ad}_{kl} t^{be}_{ji} \\
+&\quad -\frac{1}{5} \lambda^{jkl}_{cde} t^{ad}_{li} t^{be}_{jk} - \frac{1}{5} \lambda^{jkl}_{cde} t^{ad}_{li} t^{be}_{kj} \\
+&\quad {}+ \frac{2}{5} \lambda^{jkl}_{cde} t^{ad}_{lj} t^{be}_{ik} - \frac{1}{5} \lambda^{jkl}_{cde} t^{ad}_{lj} t^{be}_{ki} \\
+&\quad {}+ \frac{2}{5} \lambda^{jkl}_{cde} t^{ad}_{lk} t^{be}_{ij} - \frac{1}{5} \lambda^{jkl}_{cde} t^{ad}_{lk} t^{be}_{ji}
+\end{align}
+
+\begin{align}
+{\Gamma_{15}}^{ij}_{ak} &= \lambda^{ijl}_{abc} t^{bc}_{kl} - \frac{1}{5} \lambda^{ijl}_{abc} t^{bc}_{lk} \\
+&\quad -\frac{1}{5} \lambda^{ijl}_{bac} t^{bc}_{kl} - \frac{1}{5} \lambda^{ijl}_{bac} t^{bc}_{lk} \\
+&\quad -\frac{1}{5} \lambda^{ijl}_{bca} t^{bc}_{kl} - \frac{1}{5} \lambda^{ijl}_{bca} t^{bc}_{lk}
+\end{align}
+
+\begin{align}
+{\Gamma_{16}}^{ia}_{bc} &= \lambda^{ijk}_{bcd} t^{ad}_{jk} - \frac{1}{5} \lambda^{ijk}_{bcd} t^{ad}_{kj} \\
+&\quad -\frac{1}{5} \lambda^{ijk}_{cbd} t^{ad}_{jk} - \frac{1}{5} \lambda^{ijk}_{cbd} t^{ad}_{kj} \\
+&\quad -\frac{1}{5} \lambda^{ijk}_{dbc} t^{ad}_{jk} - \frac{1}{5} \lambda^{ijk}_{dbc} t^{ad}_{kj}
+\end{align}
+
+\begin{align}
+{\Gamma_{17}}^{ai}_{bc} &= \lambda^{ijk}_{bcd} t^{ad}_{jk} + \lambda^{ijk}_{bcd} t^{ad}_{kj} \\
+&\quad -5 \lambda^{ijk}_{cbd} t^{ad}_{jk} + \lambda^{ijk}_{cbd} t^{ad}_{kj} \\
+&\quad {}+ \lambda^{ijk}_{dbc} t^{ad}_{jk} + \lambda^{ijk}_{dbc} t^{ad}_{kj}
+\end{align}
+
+\begin{align}
+{\Gamma_{18}}^{ia}_{bj} &= \lambda^{ikl}_{bcd} t^{acd}_{jkl} - \frac{1}{5} \lambda^{ikl}_{bcd} t^{acd}_{jlk} \\
+&\quad -\lambda^{ikl}_{bcd} t^{acd}_{kjl} + \frac{1}{5} \lambda^{ikl}_{bcd} t^{acd}_{klj} \\
+&\quad -\frac{2}{5} \lambda^{ikl}_{cbd} t^{acd}_{jkl} - \frac{2}{5} \lambda^{ikl}_{cbd} t^{acd}_{jlk} \\
+&\quad {}+ \frac{1}{5} \lambda^{ikl}_{cbd} t^{acd}_{kjl} + \frac{1}{5} \lambda^{ikl}_{cbd} t^{acd}_{klj} \\
+&\quad {}+ \frac{1}{5} \lambda^{ikl}_{cbd} t^{acd}_{ljk} + \frac{1}{5} \lambda^{ikl}_{cbd} t^{acd}_{lkj}
+\end{align}
+
+\begin{align}
+{\Gamma_{19}}^{ai}_{bj} &= \lambda^{ikl}_{bcd} t^{acd}_{jkl} - \frac{1}{5} \lambda^{ikl}_{bcd} t^{acd}_{jlk} \\
+&\quad -\frac{2}{5} \lambda^{ikl}_{bcd} t^{acd}_{kjl} - \frac{2}{5} \lambda^{ikl}_{bcd} t^{acd}_{klj} \\
+&\quad -\frac{2}{5} \lambda^{ikl}_{cbd} t^{acd}_{jkl} - \frac{2}{5} \lambda^{ikl}_{cbd} t^{acd}_{jlk} \\
+&\quad {}+ 2 \lambda^{ikl}_{cbd} t^{acd}_{kjl} - \frac{2}{5} \lambda^{ikl}_{cbd} t^{acd}_{klj} \\
+&\quad -\frac{2}{5} \lambda^{ikl}_{cbd} t^{acd}_{ljk} - \frac{2}{5} \lambda^{ikl}_{cbd} t^{acd}_{lkj}
+\end{align}
+
+\begin{align}
+{\Gamma_{20}}^{ab}_{cd} &= \lambda^{ijk}_{cde} t^{abe}_{ijk} - \frac{1}{5} \lambda^{ijk}_{cde} t^{abe}_{ikj} \\
+&\quad -\frac{1}{5} \lambda^{ijk}_{cde} t^{abe}_{jik} - \frac{1}{5} \lambda^{ijk}_{cde} t^{abe}_{jki} \\
+&\quad -\frac{1}{5} \lambda^{ijk}_{cde} t^{abe}_{kij} - \frac{1}{5} \lambda^{ijk}_{cde} t^{abe}_{kji}
+\end{align}
+
+\begin{align}
+{D_{4}}^{a}_{i} &= \lambda^{jkl}_{bcd} t^{ab}_{jk} t^{cd}_{il} + \lambda^{jkl}_{bcd} t^{ab}_{jk} t^{cd}_{li} \\
+&\quad -5 \lambda^{jkl}_{bcd} t^{ab}_{kj} t^{cd}_{il} + \lambda^{jkl}_{bcd} t^{ab}_{kj} t^{cd}_{li} \\
+&\quad {}+ \lambda^{jkl}_{bcd} t^{ab}_{kl} t^{cd}_{ij} + \lambda^{jkl}_{bcd} t^{ab}_{kl} t^{cd}_{ji}
+\end{align}
+
+\begin{align}
+{\Gamma_{21}}^{ia}_{bc} &= \lambda^{ijk}_{bcd} t^{ad}_{jk} + \lambda^{ijk}_{bcd} t^{ad}_{kj} \\
+&\quad -5 \lambda^{ijk}_{cbd} t^{ad}_{jk} + \lambda^{ijk}_{cbd} t^{ad}_{kj} \\
+&\quad {}+ \lambda^{ijk}_{dbc} t^{ad}_{jk} + \lambda^{ijk}_{dbc} t^{ad}_{kj}
+\end{align}
+
+\begin{align}
+{\Gamma_{22}}^{ij}_{ak} &= \lambda^{ijl}_{abc} t^{bc}_{kl} + \lambda^{ijl}_{abc} t^{bc}_{lk} \\
+&\quad -5 \lambda^{ijl}_{bac} t^{bc}_{kl} + \lambda^{ijl}_{bac} t^{bc}_{lk} \\
+&\quad {}+ \lambda^{ijl}_{bca} t^{bc}_{kl} + \lambda^{ijl}_{bca} t^{bc}_{lk}
+\end{align}
+
+\begin{align}
+{\Gamma^{[3]}_{1}}^{ijk}_{alm} &= \lambda^{ijk}_{abc} t^{bc}_{lm} + \lambda^{ijk}_{bac} t^{bc}_{lm} \\
+&\quad {}+ \lambda^{ijk}_{bca} t^{bc}_{lm}
+\end{align}
+
+\begin{align}
+{\Gamma^{[3]}_{2}}^{ijk}_{alm} &= \lambda^{ijk}_{abc} t^{bc}_{lm} - \frac{1}{5} \lambda^{ijk}_{bac} t^{bc}_{lm} \\
+&\quad -\frac{1}{5} \lambda^{ijk}_{bca} t^{bc}_{lm}
+\end{align}
+
+\begin{align}
+{\Gamma^{[3]}_{3}}^{ija}_{bkc} &= \lambda^{ijl}_{bcd} t^{ad}_{kl} - \frac{1}{5} \lambda^{ijl}_{bcd} t^{ad}_{lk} \\
+&\quad -\frac{1}{5} \lambda^{ijl}_{bdc} t^{ad}_{kl} + \lambda^{ijl}_{bdc} t^{ad}_{lk} \\
+&\quad -\frac{1}{5} \lambda^{ijl}_{cbd} t^{ad}_{kl} - \frac{1}{5} \lambda^{ijl}_{cbd} t^{ad}_{lk} \\
+&\quad -\frac{1}{5} \lambda^{ijl}_{cdb} t^{ad}_{kl} - \frac{1}{5} \lambda^{ijl}_{cdb} t^{ad}_{lk} \\
+&\quad -\frac{1}{5} \lambda^{ijl}_{dbc} t^{ad}_{kl} - \frac{1}{5} \lambda^{ijl}_{dbc} t^{ad}_{lk} \\
+&\quad -\frac{1}{5} \lambda^{ijl}_{dcb} t^{ad}_{kl} - \frac{1}{5} \lambda^{ijl}_{dcb} t^{ad}_{lk}
+\end{align}
+
+\begin{align}
+{\Gamma^{[3]}_{4}}^{ija}_{bkc} &= \lambda^{ijl}_{bcd} t^{ad}_{kl} - \frac{1}{2} \lambda^{ijl}_{bcd} t^{ad}_{lk} \\
+&\quad -\frac{1}{5} \lambda^{ijl}_{bdc} t^{ad}_{kl} + \frac{1}{10} \lambda^{ijl}_{bdc} t^{ad}_{lk} \\
+&\quad -\frac{1}{5} \lambda^{ijl}_{cbd} t^{ad}_{kl} + \frac{1}{10} \lambda^{ijl}_{cbd} t^{ad}_{lk} \\
+&\quad -\frac{1}{5} \lambda^{ijl}_{cdb} t^{ad}_{kl} + \frac{1}{10} \lambda^{ijl}_{cdb} t^{ad}_{lk} \\
+&\quad -\frac{1}{5} \lambda^{ijl}_{dbc} t^{ad}_{kl} + \frac{1}{10} \lambda^{ijl}_{dbc} t^{ad}_{lk} \\
+&\quad -\frac{1}{5} \lambda^{ijl}_{dcb} t^{ad}_{kl} + \frac{1}{10} \lambda^{ijl}_{dcb} t^{ad}_{lk}
+\end{align}
+
+\begin{align}
+{\Gamma^{[3]}_{5}}^{ija}_{bkl} &= \lambda^{ijm}_{bcd} t^{acd}_{lkm} - \frac{1}{5} \lambda^{ijm}_{bcd} t^{acd}_{lmk} \\
+&\quad -\frac{1}{2} \lambda^{ijm}_{bcd} t^{acd}_{mkl} - \frac{1}{5} \lambda^{ijm}_{cbd} t^{acd}_{lkm} \\
+&\quad -\frac{1}{5} \lambda^{ijm}_{cbd} t^{acd}_{lmk} + \frac{1}{10} \lambda^{ijm}_{cbd} t^{acd}_{mkl} \\
+&\quad -\frac{1}{5} \lambda^{ijm}_{cdb} t^{acd}_{lkm} - \frac{1}{5} \lambda^{ijm}_{cdb} t^{acd}_{lmk} \\
+&\quad {}+ \frac{1}{10} \lambda^{ijm}_{cdb} t^{acd}_{mkl}
+\end{align}
+
+\begin{align}
+{\Gamma^{[3]}_{6}}^{ija}_{bkl} &= \lambda^{ijm}_{bcd} t^{acd}_{lkm} - \frac{1}{5} \lambda^{ijm}_{bcd} t^{acd}_{lmk} \\
+&\quad -\frac{1}{5} \lambda^{ijm}_{bcd} t^{acd}_{mkl} - \frac{1}{5} \lambda^{ijm}_{cbd} t^{acd}_{lkm} \\
+&\quad -\frac{1}{5} \lambda^{ijm}_{cbd} t^{acd}_{lmk} - \frac{1}{5} \lambda^{ijm}_{cbd} t^{acd}_{mkl} \\
+&\quad -\frac{1}{5} \lambda^{ijm}_{cdb} t^{acd}_{lkm} - \frac{1}{5} \lambda^{ijm}_{cdb} t^{acd}_{lmk} \\
+&\quad -\frac{1}{5} \lambda^{ijm}_{cdb} t^{acd}_{mkl}
+\end{align}
+
+\begin{align}
+{\Gamma^{[3]}_{7}}^{ijk}_{alm} &= \lambda^{ijk}_{abc} t^{bc}_{lm} - 5 \lambda^{ijk}_{bac} t^{bc}_{lm} \\
+&\quad {}+ \lambda^{ijk}_{bca} t^{bc}_{lm}
+\end{align}
+
+\begin{align}
+{\Gamma^{[3]}_{8}}^{ija}_{bkc} &= \lambda^{ijl}_{bcd} t^{ad}_{kl} + \lambda^{ijl}_{bcd} t^{ad}_{lk} \\
+&\quad {}+ \lambda^{ijl}_{bdc} t^{ad}_{kl} + \lambda^{ijl}_{bdc} t^{ad}_{lk} \\
+&\quad -5 \lambda^{ijl}_{cbd} t^{ad}_{kl} + \lambda^{ijl}_{cbd} t^{ad}_{lk} \\
+&\quad {}+ \lambda^{ijl}_{cdb} t^{ad}_{kl} + \lambda^{ijl}_{cdb} t^{ad}_{lk} \\
+&\quad {}+ \lambda^{ijl}_{dbc} t^{ad}_{kl} - 5 \lambda^{ijl}_{dbc} t^{ad}_{lk} \\
+&\quad {}+ \lambda^{ijl}_{dcb} t^{ad}_{kl} + \lambda^{ijl}_{dcb} t^{ad}_{lk}
+\end{align}
+
+\begin{align}
+{\Gamma^{[3]}_{9}}^{ija}_{bkc} &= \lambda^{ijl}_{bcd} t^{ad}_{kl} - \frac{1}{2} \lambda^{ijl}_{bcd} t^{ad}_{lk} \\
+&\quad {}+ \lambda^{ijl}_{bdc} t^{ad}_{kl} - \frac{1}{2} \lambda^{ijl}_{bdc} t^{ad}_{lk} \\
+&\quad -5 \lambda^{ijl}_{cbd} t^{ad}_{kl} + \frac{5}{2} \lambda^{ijl}_{cbd} t^{ad}_{lk} \\
+&\quad {}+ \lambda^{ijl}_{cdb} t^{ad}_{kl} - \frac{1}{2} \lambda^{ijl}_{cdb} t^{ad}_{lk} \\
+&\quad {}+ \lambda^{ijl}_{dbc} t^{ad}_{kl} - \frac{1}{2} \lambda^{ijl}_{dbc} t^{ad}_{lk} \\
+&\quad {}+ \lambda^{ijl}_{dcb} t^{ad}_{kl} - \frac{1}{2} \lambda^{ijl}_{dcb} t^{ad}_{lk}
+\end{align}
+
+\begin{align}
+{\Gamma^{[3]}_{10}}^{ija}_{bkl} &= \lambda^{ijm}_{bcd} t^{acd}_{lkm} + \lambda^{ijm}_{bcd} t^{acd}_{lmk} \\
+&\quad -\frac{1}{2} \lambda^{ijm}_{bcd} t^{acd}_{mkl} - 5 \lambda^{ijm}_{cbd} t^{acd}_{lkm} \\
+&\quad {}+ \lambda^{ijm}_{cbd} t^{acd}_{lmk} + \frac{5}{2} \lambda^{ijm}_{cbd} t^{acd}_{mkl} \\
+&\quad {}+ \lambda^{ijm}_{cdb} t^{acd}_{lkm} + \lambda^{ijm}_{cdb} t^{acd}_{lmk} \\
+&\quad -\frac{1}{2} \lambda^{ijm}_{cdb} t^{acd}_{mkl}
+\end{align}
+
+\begin{align}
+{\Gamma^{[3]}_{11}}^{ija}_{bkl} &= \lambda^{ijm}_{bcd} t^{acd}_{lkm} + \lambda^{ijm}_{bcd} t^{acd}_{lmk} \\
+&\quad {}+ \lambda^{ijm}_{bcd} t^{acd}_{mkl} - 5 \lambda^{ijm}_{cbd} t^{acd}_{lkm} \\
+&\quad {}+ \lambda^{ijm}_{cbd} t^{acd}_{lmk} + \lambda^{ijm}_{cbd} t^{acd}_{mkl} \\
+&\quad {}+ \lambda^{ijm}_{cdb} t^{acd}_{lkm} + \lambda^{ijm}_{cdb} t^{acd}_{lmk} \\
+&\quad {}+ \lambda^{ijm}_{cdb} t^{acd}_{mkl}
+\end{align}
+
+\begin{align}
+{\Gamma_{23}}^{ij}_{kl} &= \lambda^{ijm}_{abc} t^{abc}_{klm} - \frac{1}{5} \lambda^{ijm}_{abc} t^{abc}_{kml} \\
+&\quad -\frac{1}{5} \lambda^{ijm}_{abc} t^{abc}_{mkl}
+\end{align}
+
+\begin{align}
+{\Gamma_{24}}^{ij}_{kl} &= \lambda^{ijm}_{abc} t^{abc}_{klm} + \lambda^{ijm}_{abc} t^{abc}_{kml} \\
+&\quad {}+ \lambda^{ijm}_{abc} t^{abc}_{mkl}
+\end{align}
+
+\begin{align}
+{\Gamma^{[3]}_{12}}^{ija}_{bck} &= \lambda^{ijl}_{bcd} t^{ad}_{kl} - \frac{1}{2} \lambda^{ijl}_{bcd} t^{ad}_{lk} \\
+&\quad -\frac{1}{5} \lambda^{ijl}_{bdc} t^{ad}_{kl} + \frac{1}{10} \lambda^{ijl}_{bdc} t^{ad}_{lk} \\
+&\quad -\frac{1}{5} \lambda^{ijl}_{cbd} t^{ad}_{kl} + \frac{1}{10} \lambda^{ijl}_{cbd} t^{ad}_{lk} \\
+&\quad -\frac{1}{5} \lambda^{ijl}_{cdb} t^{ad}_{kl} + \frac{1}{10} \lambda^{ijl}_{cdb} t^{ad}_{lk} \\
+&\quad -\frac{1}{5} \lambda^{ijl}_{dbc} t^{ad}_{kl} + \frac{1}{10} \lambda^{ijl}_{dbc} t^{ad}_{lk} \\
+&\quad -\frac{1}{5} \lambda^{ijl}_{dcb} t^{ad}_{kl} + \frac{1}{10} \lambda^{ijl}_{dcb} t^{ad}_{lk}
+\end{align}
+
+\begin{align}
+{\Gamma^{[3]}_{13}}^{iaj}_{bck} &= \lambda^{ijl}_{bcd} t^{ad}_{kl} - \frac{1}{5} \lambda^{ijl}_{bcd} t^{ad}_{lk} \\
+&\quad -\frac{1}{5} \lambda^{ijl}_{bdc} t^{ad}_{kl} + \lambda^{ijl}_{bdc} t^{ad}_{lk} \\
+&\quad -\frac{1}{5} \lambda^{ijl}_{cbd} t^{ad}_{kl} - \frac{1}{5} \lambda^{ijl}_{cbd} t^{ad}_{lk} \\
+&\quad -\frac{1}{5} \lambda^{ijl}_{cdb} t^{ad}_{kl} - \frac{1}{5} \lambda^{ijl}_{cdb} t^{ad}_{lk} \\
+&\quad -\frac{1}{5} \lambda^{ijl}_{dbc} t^{ad}_{kl} - \frac{1}{5} \lambda^{ijl}_{dbc} t^{ad}_{lk} \\
+&\quad -\frac{1}{5} \lambda^{ijl}_{dcb} t^{ad}_{kl} - \frac{1}{5} \lambda^{ijl}_{dcb} t^{ad}_{lk}
+\end{align}
+
+\begin{align}
+{\Gamma^{[3]}_{14}}^{iab}_{cde} &= \lambda^{ijk}_{cde} t^{ab}_{jk} - \frac{1}{5} \lambda^{ijk}_{cde} t^{ab}_{kj} \\
+&\quad -\frac{1}{5} \lambda^{ijk}_{dce} t^{ab}_{jk} - \frac{1}{5} \lambda^{ijk}_{dce} t^{ab}_{kj} \\
+&\quad -\frac{1}{5} \lambda^{ijk}_{ecd} t^{ab}_{jk} - \frac{1}{5} \lambda^{ijk}_{ecd} t^{ab}_{kj}
+\end{align}
+
+\begin{align}
+{\Gamma^{[3]}_{15}}^{iab}_{cdj} &= \lambda^{ikl}_{cde} t^{abe}_{jkl} - \frac{1}{5} \lambda^{ikl}_{cde} t^{abe}_{jlk} \\
+&\quad -2 \lambda^{ikl}_{cde} t^{abe}_{kjl} + \lambda^{ikl}_{cde} t^{abe}_{klj} \\
+&\quad {}+ \frac{2}{5} \lambda^{ikl}_{cde} t^{abe}_{ljk} - \frac{1}{5} \lambda^{ikl}_{cde} t^{abe}_{lkj} \\
+&\quad -\frac{1}{5} \lambda^{ikl}_{dce} t^{abe}_{jkl} - \frac{1}{5} \lambda^{ikl}_{dce} t^{abe}_{jlk} \\
+&\quad {}+ \frac{2}{5} \lambda^{ikl}_{dce} t^{abe}_{kjl} - \frac{1}{5} \lambda^{ikl}_{dce} t^{abe}_{klj} \\
+&\quad {}+ \frac{2}{5} \lambda^{ikl}_{dce} t^{abe}_{ljk} - \frac{1}{5} \lambda^{ikl}_{dce} t^{abe}_{lkj} \\
+&\quad -\frac{1}{5} \lambda^{ikl}_{ecd} t^{abe}_{jkl} - \frac{1}{5} \lambda^{ikl}_{ecd} t^{abe}_{jlk} \\
+&\quad {}+ \frac{2}{5} \lambda^{ikl}_{ecd} t^{abe}_{kjl} - \frac{1}{5} \lambda^{ikl}_{ecd} t^{abe}_{klj} \\
+&\quad {}+ \frac{2}{5} \lambda^{ikl}_{ecd} t^{abe}_{ljk} - \frac{1}{5} \lambda^{ikl}_{ecd} t^{abe}_{lkj}
+\end{align}
+
+\begin{align}
+{\Gamma_{25}}^{ia}_{bj} &= \lambda^{ikl}_{bcd} t^{acd}_{jkl} - \frac{1}{5} \lambda^{ikl}_{bcd} t^{acd}_{jlk} \\
+&\quad -\frac{2}{5} \lambda^{ikl}_{bcd} t^{acd}_{kjl} - \frac{2}{5} \lambda^{ikl}_{bcd} t^{acd}_{klj} \\
+&\quad -\frac{2}{5} \lambda^{ikl}_{cbd} t^{acd}_{jkl} - \frac{2}{5} \lambda^{ikl}_{cbd} t^{acd}_{jlk} \\
+&\quad {}+ 2 \lambda^{ikl}_{cbd} t^{acd}_{kjl} - \frac{2}{5} \lambda^{ikl}_{cbd} t^{acd}_{klj} \\
+&\quad -\frac{2}{5} \lambda^{ikl}_{cbd} t^{acd}_{ljk} - \frac{2}{5} \lambda^{ikl}_{cbd} t^{acd}_{lkj}
+\end{align}
+
+\begin{align}
+{\Gamma^{[3]}_{16}}^{ija}_{bck} &= \lambda^{ijl}_{bcd} t^{ad}_{kl} - \frac{1}{2} \lambda^{ijl}_{bcd} t^{ad}_{lk} \\
+&\quad {}+ \lambda^{ijl}_{bdc} t^{ad}_{kl} - \frac{1}{2} \lambda^{ijl}_{bdc} t^{ad}_{lk} \\
+&\quad -5 \lambda^{ijl}_{cbd} t^{ad}_{kl} + \frac{5}{2} \lambda^{ijl}_{cbd} t^{ad}_{lk} \\
+&\quad {}+ \lambda^{ijl}_{cdb} t^{ad}_{kl} - \frac{1}{2} \lambda^{ijl}_{cdb} t^{ad}_{lk} \\
+&\quad {}+ \lambda^{ijl}_{dbc} t^{ad}_{kl} - \frac{1}{2} \lambda^{ijl}_{dbc} t^{ad}_{lk} \\
+&\quad {}+ \lambda^{ijl}_{dcb} t^{ad}_{kl} - \frac{1}{2} \lambda^{ijl}_{dcb} t^{ad}_{lk}
+\end{align}
+
+\begin{align}
+{\Gamma^{[3]}_{17}}^{iaj}_{bck} &= \lambda^{ijl}_{bcd} t^{ad}_{kl} + \lambda^{ijl}_{bcd} t^{ad}_{lk} \\
+&\quad {}+ \lambda^{ijl}_{bdc} t^{ad}_{kl} + \lambda^{ijl}_{bdc} t^{ad}_{lk} \\
+&\quad -5 \lambda^{ijl}_{cbd} t^{ad}_{kl} + \lambda^{ijl}_{cbd} t^{ad}_{lk} \\
+&\quad {}+ \lambda^{ijl}_{cdb} t^{ad}_{kl} - 5 \lambda^{ijl}_{cdb} t^{ad}_{lk} \\
+&\quad {}+ \lambda^{ijl}_{dbc} t^{ad}_{kl} + \lambda^{ijl}_{dbc} t^{ad}_{lk} \\
+&\quad {}+ \lambda^{ijl}_{dcb} t^{ad}_{kl} + \lambda^{ijl}_{dcb} t^{ad}_{lk}
+\end{align}
+
+\begin{align}
+{\Gamma^{[3]}_{18}}^{iab}_{cde} &= \lambda^{ijk}_{cde} t^{ab}_{jk} + \lambda^{ijk}_{cde} t^{ab}_{kj} \\
+&\quad -5 \lambda^{ijk}_{dce} t^{ab}_{jk} + \lambda^{ijk}_{dce} t^{ab}_{kj} \\
+&\quad {}+ \lambda^{ijk}_{ecd} t^{ab}_{jk} + \lambda^{ijk}_{ecd} t^{ab}_{kj}
+\end{align}
+
+\begin{align}
+{\Gamma^{[3]}_{19}}^{iab}_{cdj} &= \lambda^{ikl}_{cde} t^{abe}_{jkl} + \lambda^{ikl}_{cde} t^{abe}_{jlk} \\
+&\quad -2 \lambda^{ikl}_{cde} t^{abe}_{kjl} + \lambda^{ikl}_{cde} t^{abe}_{klj} \\
+&\quad -2 \lambda^{ikl}_{cde} t^{abe}_{ljk} + \lambda^{ikl}_{cde} t^{abe}_{lkj} \\
+&\quad -5 \lambda^{ikl}_{dce} t^{abe}_{jkl} + \lambda^{ikl}_{dce} t^{abe}_{jlk} \\
+&\quad {}+ 10 \lambda^{ikl}_{dce} t^{abe}_{kjl} - 5 \lambda^{ikl}_{dce} t^{abe}_{klj} \\
+&\quad -2 \lambda^{ikl}_{dce} t^{abe}_{ljk} + \lambda^{ikl}_{dce} t^{abe}_{lkj} \\
+&\quad {}+ \lambda^{ikl}_{ecd} t^{abe}_{jkl} + \lambda^{ikl}_{ecd} t^{abe}_{jlk} \\
+&\quad -2 \lambda^{ikl}_{ecd} t^{abe}_{kjl} + \lambda^{ikl}_{ecd} t^{abe}_{klj} \\
+&\quad -2 \lambda^{ikl}_{ecd} t^{abe}_{ljk} + \lambda^{ikl}_{ecd} t^{abe}_{lkj}
+\end{align}
+
+\begin{align}
+{\Gamma^{[3]}_{20}}^{ijk}_{alm} &= \lambda^{ijk}_{bca} t^{bc}_{lm}
+\end{align}
+
+\begin{align}
+{\Gamma^{[3]}_{21}}^{ija}_{bck} &= \lambda^{ijl}_{bcd} t^{ad}_{kl} - \frac{1}{2} \lambda^{ijl}_{bcd} t^{ad}_{lk} \\
+&\quad -\frac{1}{5} \lambda^{ijl}_{cbd} t^{ad}_{kl} + \frac{1}{10} \lambda^{ijl}_{cbd} t^{ad}_{lk}
+\end{align}
+
+\begin{align}
+{\Gamma^{[3]}_{22}}^{iab}_{cde} &= \lambda^{ijk}_{ecd} t^{ab}_{jk} - \frac{1}{5} \lambda^{ijk}_{ecd} t^{ab}_{kj}
+\end{align}
+
+\begin{align}
+{\Gamma^{[3]}_{23}}^{ijk}_{alm} &= \lambda^{ijk}_{abc} t^{bc}_{lm}
+\end{align}
+
+\begin{align}
+{\Gamma^{[3]}_{24}}^{ija}_{bck} &= \lambda^{ijl}_{bcd} t^{ad}_{kl} - \frac{1}{2} \lambda^{ijl}_{bcd} t^{ad}_{lk} \\
+&\quad -\frac{1}{5} \lambda^{ijl}_{bdc} t^{ad}_{kl} + \frac{1}{10} \lambda^{ijl}_{bdc} t^{ad}_{lk} \\
+&\quad -\frac{1}{5} \lambda^{ijl}_{cdb} t^{ad}_{kl} + \frac{1}{10} \lambda^{ijl}_{cdb} t^{ad}_{lk}
+\end{align}
+
+\begin{align}
+{\Gamma^{[3]}_{25}}^{ija}_{bck} &= \lambda^{ijl}_{bcd} t^{ad}_{kl} - \frac{1}{5} \lambda^{ijl}_{bcd} t^{ad}_{lk} \\
+&\quad -\frac{1}{5} \lambda^{ijl}_{bdc} t^{ad}_{kl} + \lambda^{ijl}_{bdc} t^{ad}_{lk} \\
+&\quad -\frac{1}{5} \lambda^{ijl}_{cdb} t^{ad}_{kl} - \frac{1}{5} \lambda^{ijl}_{cdb} t^{ad}_{lk}
+\end{align}
+
+\begin{align}
+{\Gamma^{[3]}_{26}}^{ija}_{bck} &= \lambda^{ijl}_{bdc} t^{ad}_{kl} - \frac{1}{2} \lambda^{ijl}_{bdc} t^{ad}_{lk} \\
+&\quad {}+ \lambda^{ijl}_{cdb} t^{ad}_{kl} - \frac{1}{2} \lambda^{ijl}_{cdb} t^{ad}_{lk}
+\end{align}
+
+\begin{align}
+{\Gamma_{26}}^{ij}_{ak} &= \lambda^{ijl}_{abc} t^{bc}_{kl} - \frac{1}{5} \lambda^{ijl}_{abc} t^{bc}_{lk} \\
+&\quad -\frac{1}{5} \lambda^{ijl}_{bca} t^{bc}_{kl} - \frac{1}{5} \lambda^{ijl}_{bca} t^{bc}_{lk}
+\end{align}
+
+\begin{align}
+{\Gamma^{[3]}_{27}}^{ija}_{bck} &= \lambda^{ijl}_{bcd} t^{ad}_{kl} - \frac{1}{2} \lambda^{ijl}_{bcd} t^{ad}_{lk} \\
+&\quad {}+ \lambda^{ijl}_{bdc} t^{ad}_{kl} - \frac{1}{2} \lambda^{ijl}_{bdc} t^{ad}_{lk} \\
+&\quad {}+ \lambda^{ijl}_{cdb} t^{ad}_{kl} - \frac{1}{2} \lambda^{ijl}_{cdb} t^{ad}_{lk}
+\end{align}
+
+\begin{align}
+{\Gamma^{[3]}_{28}}^{ija}_{bck} &= \lambda^{ijl}_{bcd} t^{ad}_{kl} + \lambda^{ijl}_{bcd} t^{ad}_{lk} \\
+&\quad {}+ \lambda^{ijl}_{bdc} t^{ad}_{kl} + \lambda^{ijl}_{bdc} t^{ad}_{lk} \\
+&\quad {}+ \lambda^{ijl}_{cdb} t^{ad}_{kl} + \lambda^{ijl}_{cdb} t^{ad}_{lk}
+\end{align}
+
+\begin{align}
+{\Gamma_{27}}^{ij}_{ak} &= \lambda^{ijl}_{abc} t^{bc}_{kl} + \lambda^{ijl}_{abc} t^{bc}_{lk}
+\end{align}
+
+\begin{align}
+{\Gamma_{28}}^{ij}_{ak} &= \lambda^{ijl}_{abc} t^{bc}_{kl} - \frac{1}{5} \lambda^{ijl}_{abc} t^{bc}_{lk} \\
+&\quad -\frac{1}{5} \lambda^{ijl}_{bca} t^{bc}_{lk}
+\end{align}
+
+\begin{align}
+{\Gamma_{29}}^{ij}_{ak} &= \lambda^{ijl}_{abc} t^{bc}_{kl} + \lambda^{ijl}_{abc} t^{bc}_{lk} \\
+&\quad {}+ \lambda^{ijl}_{bca} t^{bc}_{lk}
+\end{align}
+
+\begin{align}
+{\Gamma^{[3]}_{29}}^{iab}_{cde} &= \lambda^{ijk}_{dce} t^{ab}_{jk} + \lambda^{ijk}_{dce} t^{ab}_{kj}
+\end{align}

@@ -98,16 +98,19 @@ class ResidualContractions:
                 shape = tuple(self._sizes[space] for space in spaces)
                 self._operands[name] = self.evaluate(terms, shape)
 
+    def _accumulate(self, result, terms):
+        add_terms(result, terms, self._operand, ladder=self._ladder)
+
     def evaluate(self, terms, shape, *, pair_terms=()):
         """Accumulate a polynomial and its optional simultaneous pair sum."""
         if self._prepared is not None and "ovvv_packed" in self._prepared._blocks:
             terms = _use_packed_ovvv(terms)
             pair_terms = _use_packed_ovvv(pair_terms)
         result = np.zeros(shape, dtype=self._dtype)
-        add_terms(result, terms, self._operand, ladder=self._ladder)
+        self._accumulate(result, terms)
         if pair_terms and result.size:
             pair = np.zeros_like(result)
-            add_terms(pair, pair_terms, self._operand, ladder=self._ladder)
+            self._accumulate(pair, pair_terms)
             result += pair
             result += pair.transpose(1, 0, 3, 2)
         return result[()] if shape == () else result

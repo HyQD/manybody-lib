@@ -1,0 +1,135 @@
+{
+  "environment": {
+    "platform": "Linux",
+    "python": "3.14.7",
+    "conda_environment": "scipy-1.18.0"
+  },
+  "notes": [
+    "The methods ran in separate Python processes. In these initial generator runs the left timing includes a repeated right pass because the two calls used different cache keys. The generator now shares the cached right equations.",
+    "Wall times exclude rendering. Peak RSS is cumulative within a method process, in KiB.",
+    "Other validation processes ran concurrently and no CPU affinity was set.",
+    "Sample counts record module presence anywhere on the stack and overlap between modules.",
+    "The cached-right left times were measured separately in the symbolic commutator audit, before the independent projections."
+  ],
+  "generation": [
+    {
+      "method": "ccsdt",
+      "sections": [
+        {
+          "side": "right",
+          "wall_seconds": 175.0595654869976,
+          "peak_rss_kib": 154916,
+          "term_counts": {
+            "energy": 6,
+            "singles": 30,
+            "doubles": 130,
+            "triples": 2736
+          }
+        },
+        {
+          "side": "left",
+          "wall_seconds": 220.26683747700008,
+          "peak_rss_kib": 161424,
+          "term_counts": {
+            "lagrangian": 599,
+            "singles": 467,
+            "doubles": 1068,
+            "triples": 1449
+          }
+        }
+      ],
+      "measurement": "Wall time excludes LaTeX rendering. Peak RSS is cumulative for this process. When both sides are selected, they run in order and the left derivation may reuse the right equations."
+    },
+    {
+      "method": "ccdt",
+      "sections": [
+        {
+          "side": "right",
+          "wall_seconds": 127.93493035699794,
+          "peak_rss_kib": 131924,
+          "term_counts": {
+            "energy": 3,
+            "doubles": 47,
+            "triples": 1188
+          }
+        },
+        {
+          "side": "left",
+          "wall_seconds": 146.7258013039973,
+          "peak_rss_kib": 134648,
+          "term_counts": {
+            "lagrangian": 245,
+            "doubles": 534,
+            "triples": 765
+          }
+        }
+      ],
+      "measurement": "Wall time excludes LaTeX rendering. Peak RSS is cumulative for this process. When both sides are selected, they run in order and the left derivation may reuse the right equations."
+    }
+  ],
+  "right_derivation_sampling": {
+    "method": "ccdt",
+    "side": "right",
+    "cpu_sample_interval_seconds": 0.05,
+    "module_stack_samples": {
+      "total": 2614,
+      "rccsdt.py": 2614,
+      "expressions.py": 2579,
+      "canonicalize.py": 2564,
+      "reference.py": 2181,
+      "indices.py": 376,
+      "matthews.py": 331,
+      "commutators.py": 174,
+      "tensors.py": 134,
+      "scalars.py": 125,
+      "coupled_cluster.py": 93,
+      "operators.py": 53,
+      "bch.py": 41,
+      "presentation.py": 1
+    },
+    "wall_seconds": 130.73467922899727,
+    "peak_rss_kib": 129636,
+    "stages": {
+      "retained_bch": {
+        "wall_seconds": 2.6357079739973415,
+        "lower_rank_terms": 246,
+        "terms_linear_in_t3": 192
+      },
+      "rank_three_projection": {
+        "wall_seconds": 120.07774482500099,
+        "operator_terms": 224,
+        "resolved_scalar_terms": 1188
+      }
+    }
+  },
+  "cached_right_left_derivation_wall_seconds": {
+    "ccsdt": 73.244,
+    "ccdt": 45.525
+  },
+  "independent_commutator_audit": {
+    "ccsdt": {
+      "singles": {
+        "wall_seconds": 124.069,
+        "difference_terms": 0
+      },
+      "doubles": {
+        "wall_seconds": 218.22,
+        "difference_terms": 0
+      },
+      "triples": {
+        "wall_seconds": 190.374,
+        "difference_terms": 0
+      }
+    },
+    "ccdt": {
+      "doubles": {
+        "wall_seconds": 97.208,
+        "difference_terms": 0
+      },
+      "triples": {
+        "wall_seconds": 50.737,
+        "difference_terms": 0
+      }
+    }
+  }
+}

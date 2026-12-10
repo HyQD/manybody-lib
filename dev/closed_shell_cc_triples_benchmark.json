@@ -1,0 +1,4600 @@
+{
+  "large-ccdt-4p": [
+    {
+      "event": "setup",
+      "method": "ccdt",
+      "backend": "factored",
+      "nocc": 5,
+      "nvir": 24,
+      "workload": "complex",
+      "schedule": "fixed",
+      "repeats": 3,
+      "warmup": 1,
+      "seed": 20261210,
+      "profile": false,
+      "verify": false,
+      "sections": [
+        "pair"
+      ],
+      "cpu_affinity": [
+        1,
+        2,
+        4,
+        6
+      ],
+      "energy_preference": {
+        "1": "balance_performance",
+        "2": "balance_performance",
+        "4": "balance_performance",
+        "6": "balance_performance"
+      },
+      "numpy": "2.5.2",
+      "opt_einsum": "3.4.0",
+      "python": "3.14.7",
+      "blas_pools": [
+        {
+          "user_api": "blas",
+          "internal_api": "openblas",
+          "num_threads": 4,
+          "prefix": "libopenblas",
+          "filepath": "/home/haakon/miniconda3/envs/scipy-1.18.0/lib/libopenblasp-r0.3.34.so",
+          "version": "0.3.34",
+          "threading_layer": "pthreads",
+          "architecture": "Haswell"
+        }
+      ]
+    },
+    {
+      "event": "input_integrals",
+      "samples_s": [
+        0.05537391899997601
+      ],
+      "snapshots": 1,
+      "bytes": 11329952,
+      "rss_baseline_kib": 64260,
+      "rss_peak_kib": 76660
+    },
+    {
+      "event": "amplitudes",
+      "triples_array_bytes": 27648000,
+      "all_amplitude_bytes": 55756800
+    },
+    {
+      "event": "timing",
+      "section": "pair",
+      "median_s": 14.743585645999701,
+      "samples_s": [
+        19.655398415998206,
+        14.603391898002883,
+        14.743585645999701
+      ],
+      "process_cpu_samples_s": [
+        57.14351950199999,
+        54.17418449200002,
+        54.62236687699999
+      ],
+      "rss_baseline_kib": 206664,
+      "rss_peak_kib": 730528,
+      "rss_peak_growth_kib": 523864,
+      "path_cache_hits": 1842,
+      "path_cache_misses": 0,
+      "right_within_pair_samples_s": [
+        8.256705731000693,
+        4.347102667001309,
+        4.281373921003251
+      ],
+      "right_within_pair_median_s": 4.347102667001309,
+      "left_within_pair_samples_s": [
+        11.39667166199797,
+        10.254188970000541,
+        10.460272801996325
+      ],
+      "left_within_pair_median_s": 10.460272801996325
+    }
+  ],
+  "large-ccsdt-4p": [
+    {
+      "event": "setup",
+      "method": "ccsdt",
+      "backend": "factored",
+      "nocc": 5,
+      "nvir": 24,
+      "workload": "complex",
+      "schedule": "fixed",
+      "repeats": 3,
+      "warmup": 1,
+      "seed": 20261210,
+      "profile": false,
+      "verify": false,
+      "sections": [
+        "pair"
+      ],
+      "cpu_affinity": [
+        1,
+        2,
+        4,
+        6
+      ],
+      "energy_preference": {
+        "1": "balance_performance",
+        "2": "balance_performance",
+        "4": "balance_performance",
+        "6": "balance_performance"
+      },
+      "numpy": "2.5.2",
+      "opt_einsum": "3.4.0",
+      "python": "3.14.7",
+      "blas_pools": [
+        {
+          "user_api": "blas",
+          "internal_api": "openblas",
+          "num_threads": 4,
+          "prefix": "libopenblas",
+          "filepath": "/home/haakon/miniconda3/envs/scipy-1.18.0/lib/libopenblasp-r0.3.34.so",
+          "version": "0.3.34",
+          "threading_layer": "pthreads",
+          "architecture": "Haswell"
+        }
+      ]
+    },
+    {
+      "event": "input_integrals",
+      "samples_s": [
+        0.03219255099975271
+      ],
+      "snapshots": 1,
+      "bytes": 11329952,
+      "rss_baseline_kib": 64492,
+      "rss_peak_kib": 76848
+    },
+    {
+      "event": "amplitudes",
+      "triples_array_bytes": 27648000,
+      "all_amplitude_bytes": 55760640
+    },
+    {
+      "event": "timing",
+      "section": "pair",
+      "median_s": 18.7975360729979,
+      "samples_s": [
+        18.7975360729979,
+        18.89897411900165,
+        18.49231533800048
+      ],
+      "process_cpu_samples_s": [
+        70.65089684499999,
+        68.85700108200001,
+        70.01596397
+      ],
+      "rss_baseline_kib": 220320,
+      "rss_peak_kib": 776828,
+      "rss_peak_growth_kib": 556508,
+      "path_cache_hits": 3051,
+      "path_cache_misses": 0,
+      "right_within_pair_samples_s": [
+        5.488151555000513,
+        5.811652912998397,
+        5.718692128000839
+      ],
+      "right_within_pair_median_s": 5.718692128000839,
+      "left_within_pair_samples_s": [
+        13.305241068999749,
+        13.081849133996002,
+        12.769049196002015
+      ],
+      "left_within_pair_median_s": 13.081849133996002
+    }
+  ],
+  "medium-ccdt-1p": [
+    {
+      "event": "setup",
+      "method": "ccdt",
+      "backend": "factored",
+      "nocc": 5,
+      "nvir": 19,
+      "workload": "complex",
+      "schedule": "fixed",
+      "repeats": 3,
+      "warmup": 1,
+      "seed": 20261210,
+      "profile": true,
+      "verify": false,
+      "sections": [
+        "right",
+        "left",
+        "pair",
+        "one-rdm"
+      ],
+      "cpu_affinity": [
+        2
+      ],
+      "energy_preference": {
+        "2": "balance_performance"
+      },
+      "numpy": "2.5.2",
+      "opt_einsum": "3.4.0",
+      "python": "3.14.7",
+      "blas_pools": [
+        {
+          "user_api": "blas",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libopenblas",
+          "filepath": "/home/haakon/miniconda3/envs/scipy-1.18.0/lib/libopenblasp-r0.3.34.so",
+          "version": "0.3.34",
+          "threading_layer": "pthreads",
+          "architecture": "Haswell"
+        }
+      ]
+    },
+    {
+      "event": "input_integrals",
+      "samples_s": [
+        0.015855393998208456
+      ],
+      "snapshots": 1,
+      "bytes": 5317632,
+      "rss_baseline_kib": 64608,
+      "rss_peak_kib": 70716
+    },
+    {
+      "event": "amplitudes",
+      "triples_array_bytes": 13718000,
+      "all_amplitude_bytes": 27724800
+    },
+    {
+      "event": "timing",
+      "section": "right",
+      "median_s": 2.3003780459985137,
+      "samples_s": [
+        2.3003780459985137,
+        2.2742545989967766,
+        2.505734095997468
+      ],
+      "process_cpu_samples_s": [
+        2.3002724870000004,
+        2.2742307979999996,
+        2.505680075000001
+      ],
+      "rss_baseline_kib": 133568,
+      "rss_peak_kib": 214408,
+      "rss_peak_growth_kib": 80840,
+      "path_cache_hits": 753,
+      "path_cache_misses": 0
+    },
+    {
+      "event": "phases",
+      "section": "right",
+      "rows": [
+        {
+          "phase": "intermediates",
+          "seconds": 0.12253045399847906,
+          "calls": 1
+        },
+        {
+          "phase": "ladder_dot",
+          "seconds": 0.25601676201767987,
+          "calls": 25
+        },
+        {
+          "phase": "ladder_tensordot",
+          "seconds": 0.2919732159934938,
+          "calls": 25
+        },
+        {
+          "phase": "four_virtual_ladder_and_dressing",
+          "seconds": 0.3090265930077294,
+          "calls": 5
+        },
+        {
+          "phase": "triple_column_permutations",
+          "seconds": 0.019622222003818024,
+          "calls": 2
+        },
+        {
+          "phase": "ladder_packing_and_dispatch",
+          "seconds": 0.03595645397581393,
+          "calls": 1
+        }
+      ]
+    },
+    {
+      "event": "contractions",
+      "section": "right",
+      "rows": [
+        {
+          "subscripts": "bcdief,aefjkd->abcijk",
+          "seconds": 0.08480812000198057,
+          "calls": 1
+        },
+        {
+          "subscripts": "bcdekf,aefijd->abcijk",
+          "seconds": 0.08470559900160879,
+          "calls": 1
+        },
+        {
+          "subscripts": "bcdkef,aefijd->abcijk",
+          "seconds": 0.08455858200613875,
+          "calls": 1
+        },
+        {
+          "subscripts": "bcdeif,aefjkd->abcijk",
+          "seconds": 0.0843707349995384,
+          "calls": 1
+        },
+        {
+          "subscripts": "bcdefi,aefjkd->abcijk",
+          "seconds": 0.08316530999582028,
+          "calls": 1
+        },
+        {
+          "subscripts": "bcdefk,aefijd->abcijk",
+          "seconds": 0.08249997700477252,
+          "calls": 1
+        },
+        {
+          "subscripts": "cdekij,abde->abcijk",
+          "seconds": 0.07430689899774734,
+          "calls": 5
+        },
+        {
+          "subscripts": "adejik,bcde->abcijk",
+          "seconds": 0.07302192899078364,
+          "calls": 5
+        },
+        {
+          "subscripts": "cdekij,abed->abcijk",
+          "seconds": 0.0725866320062778,
+          "calls": 5
+        },
+        {
+          "subscripts": "adejik,bced->abcijk",
+          "seconds": 0.07181996299914317,
+          "calls": 5
+        }
+      ]
+    },
+    {
+      "event": "timing",
+      "section": "left",
+      "median_s": 9.342997595995257,
+      "samples_s": [
+        5.052636991000327,
+        9.342997595995257,
+        10.996798494998075
+      ],
+      "process_cpu_samples_s": [
+        4.6262899829999995,
+        4.689041007,
+        5.1941378119999975
+      ],
+      "rss_baseline_kib": 108584,
+      "rss_peak_kib": 363564,
+      "rss_peak_growth_kib": 254980,
+      "path_cache_hits": 1059,
+      "path_cache_misses": 0
+    },
+    {
+      "event": "phases",
+      "section": "left",
+      "rows": [
+        {
+          "phase": "intermediates",
+          "seconds": 5.038269979995675,
+          "calls": 1
+        },
+        {
+          "phase": "ladder_dot",
+          "seconds": 0.7191268790193135,
+          "calls": 25
+        },
+        {
+          "phase": "ladder_tensordot",
+          "seconds": 0.7794547929806868,
+          "calls": 25
+        },
+        {
+          "phase": "four_virtual_ladder_and_dressing",
+          "seconds": 0.8204359180017491,
+          "calls": 5
+        },
+        {
+          "phase": "triple_column_permutations",
+          "seconds": 0.0383335850056028,
+          "calls": 2
+        },
+        {
+          "phase": "ladder_packing_and_dispatch",
+          "seconds": 0.06032791396137327,
+          "calls": 1
+        }
+      ]
+    },
+    {
+      "event": "contractions",
+      "section": "left",
+      "rows": [
+        {
+          "subscripts": "bdeijk,deac->abcijk",
+          "seconds": 0.249786207008583,
+          "calls": 5
+        },
+        {
+          "subscripts": "abcdef,gabfhi->cdeghi",
+          "seconds": 0.21201783000287833,
+          "calls": 1
+        },
+        {
+          "subscripts": "abcdef,gabhfi->cdeghi",
+          "seconds": 0.21035827999730827,
+          "calls": 1
+        },
+        {
+          "subscripts": "abcdef,gbcfhi->adeghi",
+          "seconds": 0.19375038699945435,
+          "calls": 1
+        },
+        {
+          "subscripts": "bdeijk,deca->abcijk",
+          "seconds": 0.1857088859906071,
+          "calls": 5
+        },
+        {
+          "subscripts": "decijk,deba->abcijk",
+          "seconds": 0.18113171499135206,
+          "calls": 5
+        },
+        {
+          "subscripts": "abcdef,cghedf,ijhg->abij",
+          "seconds": 0.17478750799637055,
+          "calls": 1
+        },
+        {
+          "subscripts": "abcdef,gabhif->cdeghi",
+          "seconds": 0.17304246499406872,
+          "calls": 1
+        },
+        {
+          "subscripts": "decijk,deab->abcijk",
+          "seconds": 0.17148617500060936,
+          "calls": 5
+        },
+        {
+          "subscripts": "abcdef,gachif->bdeghi",
+          "seconds": 0.16692774499824736,
+          "calls": 1
+        }
+      ]
+    },
+    {
+      "event": "timing",
+      "section": "pair",
+      "median_s": 17.96321067200188,
+      "samples_s": [
+        15.159530179997091,
+        19.083672915003262,
+        17.96321067200188
+      ],
+      "process_cpu_samples_s": [
+        6.945695026000003,
+        6.957629705000002,
+        7.073803388000002
+      ],
+      "rss_baseline_kib": 108592,
+      "rss_peak_kib": 377008,
+      "rss_peak_growth_kib": 268416,
+      "path_cache_hits": 1812,
+      "path_cache_misses": 0,
+      "right_within_pair_samples_s": [
+        4.649242710998806,
+        4.846415439998964,
+        5.172659780997492
+      ],
+      "right_within_pair_median_s": 4.846415439998964,
+      "left_within_pair_samples_s": [
+        10.505550511006732,
+        14.22894280699984,
+        12.788650151000184
+      ],
+      "left_within_pair_median_s": 12.788650151000184
+    },
+    {
+      "event": "phases",
+      "section": "pair",
+      "rows": [
+        {
+          "phase": "intermediates",
+          "seconds": 6.773106571999961,
+          "calls": 2
+        },
+        {
+          "phase": "ladder_dot",
+          "seconds": 1.005195953999646,
+          "calls": 50
+        },
+        {
+          "phase": "ladder_tensordot",
+          "seconds": 1.1014555910078343,
+          "calls": 50
+        },
+        {
+          "phase": "four_virtual_ladder_and_dressing",
+          "seconds": 1.1837783639930421,
+          "calls": 10
+        },
+        {
+          "phase": "triple_column_permutations",
+          "seconds": 0.09252483300952008,
+          "calls": 4
+        },
+        {
+          "phase": "ladder_packing_and_dispatch",
+          "seconds": 0.09625963700818829,
+          "calls": 1
+        }
+      ]
+    },
+    {
+      "event": "contractions",
+      "section": "pair",
+      "rows": [
+        {
+          "subscripts": "abcdef,gachif->bdeghi",
+          "seconds": 0.2812953640022897,
+          "calls": 1
+        },
+        {
+          "subscripts": "abcdef,gacfhi->bdeghi",
+          "seconds": 0.2368971270043403,
+          "calls": 1
+        },
+        {
+          "subscripts": "abcdef,gbchfi->adeghi",
+          "seconds": 0.23355497299780836,
+          "calls": 1
+        },
+        {
+          "subscripts": "abcdef,gbcfhi->adeghi",
+          "seconds": 0.23090924799907953,
+          "calls": 1
+        },
+        {
+          "subscripts": "abcdef,gabhif->cdeghi",
+          "seconds": 0.22368472700327402,
+          "calls": 1
+        },
+        {
+          "subscripts": "abcdef,gabfhi->cdeghi",
+          "seconds": 0.2235718470037682,
+          "calls": 1
+        },
+        {
+          "subscripts": "bcdief,aefjkd->abcijk",
+          "seconds": 0.21900120300415438,
+          "calls": 1
+        },
+        {
+          "subscripts": "abcdef,gbchif->adeghi",
+          "seconds": 0.21286246499948902,
+          "calls": 1
+        },
+        {
+          "subscripts": "bcdekf,aefijd->abcijk",
+          "seconds": 0.20986058799462626,
+          "calls": 1
+        },
+        {
+          "subscripts": "bcdefk,aefijd->abcijk",
+          "seconds": 0.20896089299640153,
+          "calls": 1
+        }
+      ]
+    },
+    {
+      "event": "timing",
+      "section": "one-rdm",
+      "median_s": 0.19183410700497916,
+      "samples_s": [
+        0.20137538900598884,
+        0.19183410700497916,
+        0.1829352119966643
+      ],
+      "process_cpu_samples_s": [
+        0.09838343199999144,
+        0.09451667099999383,
+        0.09206320699999537
+      ],
+      "rss_baseline_kib": 121920,
+      "rss_peak_kib": 135152,
+      "rss_peak_growth_kib": 13232,
+      "path_cache_hits": 57,
+      "path_cache_misses": 0
+    }
+  ],
+  "medium-ccdt-2p": [
+    {
+      "event": "setup",
+      "method": "ccdt",
+      "backend": "factored",
+      "nocc": 5,
+      "nvir": 19,
+      "workload": "complex",
+      "schedule": "fixed",
+      "repeats": 3,
+      "warmup": 1,
+      "seed": 20261210,
+      "profile": false,
+      "verify": false,
+      "sections": [
+        "pair"
+      ],
+      "cpu_affinity": [
+        2,
+        4
+      ],
+      "energy_preference": {
+        "2": "balance_performance",
+        "4": "balance_performance"
+      },
+      "numpy": "2.5.2",
+      "opt_einsum": "3.4.0",
+      "python": "3.14.7",
+      "blas_pools": [
+        {
+          "user_api": "blas",
+          "internal_api": "openblas",
+          "num_threads": 2,
+          "prefix": "libopenblas",
+          "filepath": "/home/haakon/miniconda3/envs/scipy-1.18.0/lib/libopenblasp-r0.3.34.so",
+          "version": "0.3.34",
+          "threading_layer": "pthreads",
+          "architecture": "Haswell"
+        }
+      ]
+    },
+    {
+      "event": "input_integrals",
+      "samples_s": [
+        0.018188355999882333
+      ],
+      "snapshots": 1,
+      "bytes": 5317632,
+      "rss_baseline_kib": 64224,
+      "rss_peak_kib": 70132
+    },
+    {
+      "event": "amplitudes",
+      "triples_array_bytes": 13718000,
+      "all_amplitude_bytes": 27724800
+    },
+    {
+      "event": "timing",
+      "section": "pair",
+      "median_s": 17.517034001000866,
+      "samples_s": [
+        17.517034001000866,
+        15.947146673999669,
+        19.995218288000615
+      ],
+      "process_cpu_samples_s": [
+        16.552703412,
+        15.160549660000001,
+        20.571807987
+      ],
+      "rss_baseline_kib": 135396,
+      "rss_peak_kib": 403760,
+      "rss_peak_growth_kib": 268364,
+      "path_cache_hits": 1812,
+      "path_cache_misses": 0,
+      "right_within_pair_samples_s": [
+        4.842099320005218,
+        4.585556035999616,
+        6.104070084998966
+      ],
+      "right_within_pair_median_s": 4.842099320005218,
+      "left_within_pair_samples_s": [
+        12.669714222000039,
+        11.356830596996588,
+        13.886904621002031
+      ],
+      "left_within_pair_median_s": 12.669714222000039
+    }
+  ],
+  "medium-ccdt-4p": [
+    {
+      "event": "setup",
+      "method": "ccdt",
+      "backend": "factored",
+      "nocc": 5,
+      "nvir": 19,
+      "workload": "complex",
+      "schedule": "fixed",
+      "repeats": 3,
+      "warmup": 1,
+      "seed": 20261210,
+      "profile": false,
+      "verify": false,
+      "sections": [
+        "pair"
+      ],
+      "cpu_affinity": [
+        1,
+        2,
+        4,
+        6
+      ],
+      "energy_preference": {
+        "1": "balance_performance",
+        "2": "balance_performance",
+        "4": "balance_performance",
+        "6": "balance_performance"
+      },
+      "numpy": "2.5.2",
+      "opt_einsum": "3.4.0",
+      "python": "3.14.7",
+      "blas_pools": [
+        {
+          "user_api": "blas",
+          "internal_api": "openblas",
+          "num_threads": 4,
+          "prefix": "libopenblas",
+          "filepath": "/home/haakon/miniconda3/envs/scipy-1.18.0/lib/libopenblasp-r0.3.34.so",
+          "version": "0.3.34",
+          "threading_layer": "pthreads",
+          "architecture": "Haswell"
+        }
+      ]
+    },
+    {
+      "event": "input_integrals",
+      "samples_s": [
+        0.022435490995121654
+      ],
+      "snapshots": 1,
+      "bytes": 5317632,
+      "rss_baseline_kib": 64368,
+      "rss_peak_kib": 70248
+    },
+    {
+      "event": "amplitudes",
+      "triples_array_bytes": 13718000,
+      "all_amplitude_bytes": 27724800
+    },
+    {
+      "event": "timing",
+      "section": "pair",
+      "median_s": 18.96095668400085,
+      "samples_s": [
+        14.490987413002586,
+        19.07644527999946,
+        18.96095668400085
+      ],
+      "process_cpu_samples_s": [
+        32.248184675,
+        40.281751508,
+        44.70503144999999
+      ],
+      "rss_baseline_kib": 136024,
+      "rss_peak_kib": 404468,
+      "rss_peak_growth_kib": 268444,
+      "path_cache_hits": 1812,
+      "path_cache_misses": 0,
+      "right_within_pair_samples_s": [
+        3.255326876998879,
+        6.767600913000933,
+        5.9368407529982505
+      ],
+      "right_within_pair_median_s": 5.9368407529982505,
+      "left_within_pair_samples_s": [
+        11.229527983996377,
+        12.306053346001136,
+        13.01606476100278
+      ],
+      "left_within_pair_median_s": 12.306053346001136
+    }
+  ],
+  "medium-ccdt-changing": [
+    {
+      "event": "setup",
+      "method": "ccdt",
+      "backend": "factored",
+      "nocc": 5,
+      "nvir": 19,
+      "workload": "complex",
+      "schedule": "changing",
+      "repeats": 3,
+      "warmup": 1,
+      "seed": 20261210,
+      "profile": true,
+      "verify": false,
+      "sections": [
+        "pair"
+      ],
+      "cpu_affinity": [
+        2
+      ],
+      "energy_preference": {
+        "2": "balance_performance"
+      },
+      "numpy": "2.5.2",
+      "opt_einsum": "3.4.0",
+      "python": "3.14.7",
+      "blas_pools": [
+        {
+          "user_api": "blas",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libopenblas",
+          "filepath": "/home/haakon/miniconda3/envs/scipy-1.18.0/lib/libopenblasp-r0.3.34.so",
+          "version": "0.3.34",
+          "threading_layer": "pthreads",
+          "architecture": "Haswell"
+        }
+      ]
+    },
+    {
+      "event": "input_integrals",
+      "samples_s": [
+        0.022638378002739046,
+        0.022876158000144642
+      ],
+      "snapshots": 2,
+      "bytes": 10635264,
+      "rss_baseline_kib": 64388,
+      "rss_peak_kib": 75512
+    },
+    {
+      "event": "amplitudes",
+      "triples_array_bytes": 13718000,
+      "all_amplitude_bytes": 55449600
+    },
+    {
+      "event": "timing",
+      "section": "pair",
+      "median_s": 16.423418545004097,
+      "samples_s": [
+        16.423418545004097,
+        14.0072885519985,
+        17.346944053999323
+      ],
+      "process_cpu_samples_s": [
+        9.438543884000001,
+        9.31049337,
+        8.534510367000003
+      ],
+      "rss_baseline_kib": 141068,
+      "rss_peak_kib": 409380,
+      "rss_peak_growth_kib": 268312,
+      "path_cache_hits": 1812,
+      "path_cache_misses": 0,
+      "right_within_pair_samples_s": [
+        5.179039080998336,
+        2.8342991799945594,
+        5.549319876998197
+      ],
+      "right_within_pair_median_s": 5.179039080998336,
+      "left_within_pair_samples_s": [
+        11.242347286002769,
+        11.165060446001007,
+        11.79335072300455
+      ],
+      "left_within_pair_median_s": 11.242347286002769
+    },
+    {
+      "event": "phases",
+      "section": "pair",
+      "rows": [
+        {
+          "phase": "intermediates",
+          "seconds": 6.18267459100025,
+          "calls": 2
+        },
+        {
+          "phase": "ladder_dot",
+          "seconds": 1.153946960985195,
+          "calls": 50
+        },
+        {
+          "phase": "ladder_tensordot",
+          "seconds": 1.2675635929917917,
+          "calls": 50
+        },
+        {
+          "phase": "four_virtual_ladder_and_dressing",
+          "seconds": 1.3316716349945636,
+          "calls": 10
+        },
+        {
+          "phase": "triple_column_permutations",
+          "seconds": 0.09439777200168464,
+          "calls": 4
+        },
+        {
+          "phase": "ladder_packing_and_dispatch",
+          "seconds": 0.11361663200659677,
+          "calls": 1
+        }
+      ]
+    },
+    {
+      "event": "contractions",
+      "section": "pair",
+      "rows": [
+        {
+          "subscripts": "abcdef,gachfi->bdeghi",
+          "seconds": 0.22528095499728806,
+          "calls": 1
+        },
+        {
+          "subscripts": "cdekij,abed->abcijk",
+          "seconds": 0.22212560000480153,
+          "calls": 5
+        },
+        {
+          "subscripts": "abcdef,gbchif->adeghi",
+          "seconds": 0.2210675340029411,
+          "calls": 1
+        },
+        {
+          "subscripts": "cdekij,abde->abcijk",
+          "seconds": 0.22071132501150714,
+          "calls": 5
+        },
+        {
+          "subscripts": "bcdief,aefjkd->abcijk",
+          "seconds": 0.2174824450048618,
+          "calls": 1
+        },
+        {
+          "subscripts": "abcdef,gacfhi->bdeghi",
+          "seconds": 0.20684685699961847,
+          "calls": 1
+        },
+        {
+          "subscripts": "abcdef,cghedf,ijgh->abij",
+          "seconds": 0.2058123599999817,
+          "calls": 1
+        },
+        {
+          "subscripts": "bcdekf,aefijd->abcijk",
+          "seconds": 0.20029941800021334,
+          "calls": 1
+        },
+        {
+          "subscripts": "bcdefk,aefijd->abcijk",
+          "seconds": 0.19776007100153947,
+          "calls": 1
+        },
+        {
+          "subscripts": "bcdeif,aefjkd->abcijk",
+          "seconds": 0.19646329300303478,
+          "calls": 1
+        }
+      ]
+    }
+  ],
+  "medium-ccdt-expanded": [
+    {
+      "event": "setup",
+      "method": "ccdt",
+      "backend": "expanded",
+      "nocc": 5,
+      "nvir": 19,
+      "workload": "complex",
+      "schedule": "fixed",
+      "repeats": 1,
+      "warmup": 0,
+      "seed": 20261210,
+      "profile": false,
+      "verify": false,
+      "sections": [
+        "pair"
+      ],
+      "cpu_affinity": [
+        2
+      ],
+      "energy_preference": {
+        "2": "balance_performance"
+      },
+      "numpy": "2.5.2",
+      "opt_einsum": "3.4.0",
+      "python": "3.14.7",
+      "blas_pools": [
+        {
+          "user_api": "blas",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libopenblas",
+          "filepath": "/home/haakon/miniconda3/envs/scipy-1.18.0/lib/libopenblasp-r0.3.34.so",
+          "version": "0.3.34",
+          "threading_layer": "pthreads",
+          "architecture": "Haswell"
+        }
+      ]
+    },
+    {
+      "event": "input_integrals",
+      "samples_s": [
+        0.016700095002306625
+      ],
+      "snapshots": 1,
+      "bytes": 5317632,
+      "rss_baseline_kib": 64680,
+      "rss_peak_kib": 70656
+    },
+    {
+      "event": "amplitudes",
+      "triples_array_bytes": 13718000,
+      "all_amplitude_bytes": 27724800
+    },
+    {
+      "event": "timing",
+      "section": "pair",
+      "median_s": 48.649880274999305,
+      "samples_s": [
+        48.649880274999305
+      ],
+      "process_cpu_samples_s": [
+        48.648030106
+      ],
+      "rss_baseline_kib": 131100,
+      "rss_peak_kib": 174980,
+      "rss_peak_growth_kib": 43880,
+      "path_cache_hits": 0,
+      "path_cache_misses": 2534,
+      "right_within_pair_samples_s": [
+        24.327111143997172
+      ],
+      "right_within_pair_median_s": 24.327111143997172,
+      "left_within_pair_samples_s": [
+        24.322763818003295
+      ],
+      "left_within_pair_median_s": 24.322763818003295
+    }
+  ],
+  "medium-ccdt-real": [
+    {
+      "event": "setup",
+      "method": "ccdt",
+      "backend": "factored",
+      "nocc": 5,
+      "nvir": 19,
+      "workload": "real-integrals",
+      "schedule": "fixed",
+      "repeats": 3,
+      "warmup": 1,
+      "seed": 20261210,
+      "profile": false,
+      "verify": false,
+      "sections": [
+        "pair"
+      ],
+      "cpu_affinity": [
+        2
+      ],
+      "energy_preference": {
+        "2": "balance_performance"
+      },
+      "numpy": "2.5.2",
+      "opt_einsum": "3.4.0",
+      "python": "3.14.7",
+      "blas_pools": [
+        {
+          "user_api": "blas",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libopenblas",
+          "filepath": "/home/haakon/miniconda3/envs/scipy-1.18.0/lib/libopenblasp-r0.3.34.so",
+          "version": "0.3.34",
+          "threading_layer": "pthreads",
+          "architecture": "Haswell"
+        }
+      ]
+    },
+    {
+      "event": "input_integrals",
+      "samples_s": [
+        0.011383482000383083
+      ],
+      "snapshots": 1,
+      "bytes": 2658816,
+      "rss_baseline_kib": 64112,
+      "rss_peak_kib": 68148
+    },
+    {
+      "event": "amplitudes",
+      "triples_array_bytes": 13718000,
+      "all_amplitude_bytes": 27724800
+    },
+    {
+      "event": "timing",
+      "section": "pair",
+      "median_s": 14.81216467199556,
+      "samples_s": [
+        18.284094788999937,
+        14.81216467199556,
+        12.539098689994717
+      ],
+      "process_cpu_samples_s": [
+        8.364597342000001,
+        8.239010937,
+        9.398236776999997
+      ],
+      "rss_baseline_kib": 106296,
+      "rss_peak_kib": 371220,
+      "rss_peak_growth_kib": 264924,
+      "path_cache_hits": 1812,
+      "path_cache_misses": 0,
+      "right_within_pair_samples_s": [
+        5.660732883996388,
+        4.998147374004475,
+        3.680740607000189
+      ],
+      "right_within_pair_median_s": 4.998147374004475,
+      "left_within_pair_samples_s": [
+        12.619750506004493,
+        9.811868004995631,
+        8.855988106995937
+      ],
+      "left_within_pair_median_s": 9.811868004995631
+    }
+  ],
+  "medium-ccsdt-1p": [
+    {
+      "event": "setup",
+      "method": "ccsdt",
+      "backend": "factored",
+      "nocc": 5,
+      "nvir": 19,
+      "workload": "complex",
+      "schedule": "fixed",
+      "repeats": 3,
+      "warmup": 1,
+      "seed": 20261210,
+      "profile": true,
+      "verify": false,
+      "sections": [
+        "right",
+        "left",
+        "pair",
+        "one-rdm"
+      ],
+      "cpu_affinity": [
+        2
+      ],
+      "energy_preference": {
+        "2": "balance_performance"
+      },
+      "numpy": "2.5.2",
+      "opt_einsum": "3.4.0",
+      "python": "3.14.7",
+      "blas_pools": [
+        {
+          "user_api": "blas",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libopenblas",
+          "filepath": "/home/haakon/miniconda3/envs/scipy-1.18.0/lib/libopenblasp-r0.3.34.so",
+          "version": "0.3.34",
+          "threading_layer": "pthreads",
+          "architecture": "Haswell"
+        }
+      ]
+    },
+    {
+      "event": "input_integrals",
+      "samples_s": [
+        0.01299113999994006
+      ],
+      "snapshots": 1,
+      "bytes": 5317632,
+      "rss_baseline_kib": 64900,
+      "rss_peak_kib": 70880
+    },
+    {
+      "event": "amplitudes",
+      "triples_array_bytes": 13718000,
+      "all_amplitude_bytes": 27727840
+    },
+    {
+      "event": "timing",
+      "section": "right",
+      "median_s": 2.508265919997939,
+      "samples_s": [
+        2.5133403680010815,
+        2.5074114840026596,
+        2.508265919997939
+      ],
+      "process_cpu_samples_s": [
+        2.512865029,
+        2.507406860999999,
+        2.5082374069999993
+      ],
+      "rss_baseline_kib": 166056,
+      "rss_peak_kib": 250492,
+      "rss_peak_growth_kib": 84436,
+      "path_cache_hits": 1119,
+      "path_cache_misses": 0
+    },
+    {
+      "event": "phases",
+      "section": "right",
+      "rows": [
+        {
+          "phase": "ladder_dot",
+          "seconds": 0.19509380003000842,
+          "calls": 45
+        },
+        {
+          "phase": "ladder_tensordot",
+          "seconds": 0.22583212800236652,
+          "calls": 45
+        },
+        {
+          "phase": "four_virtual_ladder_and_dressing",
+          "seconds": 0.2412830320026842,
+          "calls": 8
+        },
+        {
+          "phase": "intermediates",
+          "seconds": 0.09038266699644737,
+          "calls": 1
+        },
+        {
+          "phase": "triple_column_permutations",
+          "seconds": 0.017543367997859605,
+          "calls": 2
+        },
+        {
+          "phase": "ladder_packing_and_dispatch",
+          "seconds": 0.030738327972358093,
+          "calls": 1
+        }
+      ]
+    },
+    {
+      "event": "contractions",
+      "section": "right",
+      "rows": [
+        {
+          "subscripts": "bcdekf,aefijd->abcijk",
+          "seconds": 0.06649272600043332,
+          "calls": 1
+        },
+        {
+          "subscripts": "bcdief,aefjkd->abcijk",
+          "seconds": 0.06626596600108314,
+          "calls": 1
+        },
+        {
+          "subscripts": "bcdeif,aefjkd->abcijk",
+          "seconds": 0.0661260319975554,
+          "calls": 1
+        },
+        {
+          "subscripts": "bcdkef,aefijd->abcijk",
+          "seconds": 0.06584925900097005,
+          "calls": 1
+        },
+        {
+          "subscripts": "bcdefi,aefjkd->abcijk",
+          "seconds": 0.06521683000028133,
+          "calls": 1
+        },
+        {
+          "subscripts": "bcdefk,aefijd->abcijk",
+          "seconds": 0.06486577799660154,
+          "calls": 1
+        },
+        {
+          "subscripts": "adejik,bced->abcijk",
+          "seconds": 0.05693040000187466,
+          "calls": 5
+        },
+        {
+          "subscripts": "adejik,bcde->abcijk",
+          "seconds": 0.056917040012194775,
+          "calls": 5
+        },
+        {
+          "subscripts": "cdekij,abde->abcijk",
+          "seconds": 0.055478119997133035,
+          "calls": 5
+        },
+        {
+          "subscripts": "cdekij,abed->abcijk",
+          "seconds": 0.055328448994259816,
+          "calls": 5
+        }
+      ]
+    },
+    {
+      "event": "timing",
+      "section": "left",
+      "median_s": 6.4414011249973555,
+      "samples_s": [
+        5.681611328000145,
+        6.4414011249973555,
+        7.21428603700042
+      ],
+      "process_cpu_samples_s": [
+        5.681468039000002,
+        6.441363678000002,
+        7.2142164609999995
+      ],
+      "rss_baseline_kib": 141624,
+      "rss_peak_kib": 382484,
+      "rss_peak_growth_kib": 240860,
+      "path_cache_hits": 1881,
+      "path_cache_misses": 0
+    },
+    {
+      "event": "phases",
+      "section": "left",
+      "rows": [
+        {
+          "phase": "ladder_dot",
+          "seconds": 0.25640910497895675,
+          "calls": 45
+        },
+        {
+          "phase": "ladder_tensordot",
+          "seconds": 0.2791873719834257,
+          "calls": 45
+        },
+        {
+          "phase": "four_virtual_ladder_and_dressing",
+          "seconds": 0.2938316420040792,
+          "calls": 9
+        },
+        {
+          "phase": "intermediates",
+          "seconds": 3.462131437001517,
+          "calls": 1
+        },
+        {
+          "phase": "triple_column_permutations",
+          "seconds": 0.019693829999596346,
+          "calls": 2
+        },
+        {
+          "phase": "ladder_packing_and_dispatch",
+          "seconds": 0.022778267004468944,
+          "calls": 1
+        }
+      ]
+    },
+    {
+      "event": "contractions",
+      "section": "left",
+      "rows": [
+        {
+          "subscripts": "abcdef,gachif->bdeghi",
+          "seconds": 0.08311820900416933,
+          "calls": 1
+        },
+        {
+          "subscripts": "abcdef,gbcfhi->adeghi",
+          "seconds": 0.08218720000149915,
+          "calls": 1
+        },
+        {
+          "subscripts": "abcdef,gacfhi->bdeghi",
+          "seconds": 0.08151088400336448,
+          "calls": 1
+        },
+        {
+          "subscripts": "abcdef,gabhif->cdeghi",
+          "seconds": 0.08144359900325071,
+          "calls": 1
+        },
+        {
+          "subscripts": "abcdef,gbchfi->adeghi",
+          "seconds": 0.08143706300324993,
+          "calls": 1
+        },
+        {
+          "subscripts": "abcdef,gabhfi->cdeghi",
+          "seconds": 0.08142323699576082,
+          "calls": 1
+        },
+        {
+          "subscripts": "abcdef,gachfi->bdeghi",
+          "seconds": 0.0812954200009699,
+          "calls": 1
+        },
+        {
+          "subscripts": "abcdef,gabfhi->cdeghi",
+          "seconds": 0.08123783700284548,
+          "calls": 1
+        },
+        {
+          "subscripts": "abcdef,gbchif->adeghi",
+          "seconds": 0.07818636199954199,
+          "calls": 1
+        },
+        {
+          "subscripts": "bdeijk,deca->abcijk",
+          "seconds": 0.0726104429922998,
+          "calls": 5
+        }
+      ]
+    },
+    {
+      "event": "timing",
+      "section": "pair",
+      "median_s": 8.527733677001379,
+      "samples_s": [
+        8.527733677001379,
+        8.216715018999821,
+        8.918815347002237
+      ],
+      "process_cpu_samples_s": [
+        8.527454515999999,
+        8.216646278999995,
+        8.918504008
+      ],
+      "rss_baseline_kib": 141720,
+      "rss_peak_kib": 389612,
+      "rss_peak_growth_kib": 247892,
+      "path_cache_hits": 3000,
+      "path_cache_misses": 0,
+      "right_within_pair_samples_s": [
+        2.915836363004928,
+        2.5412842130026547,
+        2.642305708999629
+      ],
+      "right_within_pair_median_s": 2.642305708999629,
+      "left_within_pair_samples_s": [
+        5.611489942995831,
+        5.674940527002036,
+        6.275816308996582
+      ],
+      "left_within_pair_median_s": 5.674940527002036
+    },
+    {
+      "event": "phases",
+      "section": "pair",
+      "rows": [
+        {
+          "phase": "ladder_dot",
+          "seconds": 0.48904426099034026,
+          "calls": 90
+        },
+        {
+          "phase": "ladder_tensordot",
+          "seconds": 0.5444554470595904,
+          "calls": 90
+        },
+        {
+          "phase": "four_virtual_ladder_and_dressing",
+          "seconds": 0.5758074409750407,
+          "calls": 17
+        },
+        {
+          "phase": "intermediates",
+          "seconds": 3.4723277699959,
+          "calls": 2
+        },
+        {
+          "phase": "triple_column_permutations",
+          "seconds": 0.037149732997932006,
+          "calls": 4
+        },
+        {
+          "phase": "ladder_packing_and_dispatch",
+          "seconds": 0.05541118606925011,
+          "calls": 1
+        }
+      ]
+    },
+    {
+      "event": "contractions",
+      "section": "pair",
+      "rows": [
+        {
+          "subscripts": "bcdkef,aefijd->abcijk",
+          "seconds": 0.09418898200237891,
+          "calls": 1
+        },
+        {
+          "subscripts": "bcdeif,aefjkd->abcijk",
+          "seconds": 0.09347765800339403,
+          "calls": 1
+        },
+        {
+          "subscripts": "bcdekf,aefijd->abcijk",
+          "seconds": 0.09030450999853201,
+          "calls": 1
+        },
+        {
+          "subscripts": "bcdefi,aefjkd->abcijk",
+          "seconds": 0.08697441699769115,
+          "calls": 1
+        },
+        {
+          "subscripts": "bcdefk,aefijd->abcijk",
+          "seconds": 0.0861814560048515,
+          "calls": 1
+        },
+        {
+          "subscripts": "bcdief,aefjkd->abcijk",
+          "seconds": 0.08461538400297286,
+          "calls": 1
+        },
+        {
+          "subscripts": "abcdef,gbchif->adeghi",
+          "seconds": 0.0802298359994893,
+          "calls": 1
+        },
+        {
+          "subscripts": "abcdef,gbchfi->adeghi",
+          "seconds": 0.08022002899815561,
+          "calls": 1
+        },
+        {
+          "subscripts": "abcdef,gabhif->cdeghi",
+          "seconds": 0.07924615899537457,
+          "calls": 1
+        },
+        {
+          "subscripts": "abcdef,gabhfi->cdeghi",
+          "seconds": 0.07920459000160918,
+          "calls": 1
+        }
+      ]
+    },
+    {
+      "event": "timing",
+      "section": "one-rdm",
+      "median_s": 0.11805889700190164,
+      "samples_s": [
+        0.11758306499541504,
+        0.11805889700190164,
+        0.11813995100237662
+      ],
+      "process_cpu_samples_s": [
+        0.11758773900000108,
+        0.11806387400000062,
+        0.11814198100000795
+      ],
+      "rss_baseline_kib": 141860,
+      "rss_peak_kib": 141860,
+      "rss_peak_growth_kib": 0,
+      "path_cache_hits": 108,
+      "path_cache_misses": 0
+    }
+  ],
+  "medium-ccsdt-2p": [
+    {
+      "event": "setup",
+      "method": "ccsdt",
+      "backend": "factored",
+      "nocc": 5,
+      "nvir": 19,
+      "workload": "complex",
+      "schedule": "fixed",
+      "repeats": 3,
+      "warmup": 1,
+      "seed": 20261210,
+      "profile": false,
+      "verify": false,
+      "sections": [
+        "pair"
+      ],
+      "cpu_affinity": [
+        2,
+        4
+      ],
+      "energy_preference": {
+        "2": "balance_performance",
+        "4": "balance_performance"
+      },
+      "numpy": "2.5.2",
+      "opt_einsum": "3.4.0",
+      "python": "3.14.7",
+      "blas_pools": [
+        {
+          "user_api": "blas",
+          "internal_api": "openblas",
+          "num_threads": 2,
+          "prefix": "libopenblas",
+          "filepath": "/home/haakon/miniconda3/envs/scipy-1.18.0/lib/libopenblasp-r0.3.34.so",
+          "version": "0.3.34",
+          "threading_layer": "pthreads",
+          "architecture": "Haswell"
+        }
+      ]
+    },
+    {
+      "event": "input_integrals",
+      "samples_s": [
+        0.015062931001011748
+      ],
+      "snapshots": 1,
+      "bytes": 5317632,
+      "rss_baseline_kib": 64896,
+      "rss_peak_kib": 70808
+    },
+    {
+      "event": "amplitudes",
+      "triples_array_bytes": 13718000,
+      "all_amplitude_bytes": 27727840
+    },
+    {
+      "event": "timing",
+      "section": "pair",
+      "median_s": 13.873958794996724,
+      "samples_s": [
+        6.467250422996585,
+        13.873958794996724,
+        16.415024952999374
+      ],
+      "process_cpu_samples_s": [
+        12.820308755,
+        19.130237789,
+        20.597140924
+      ],
+      "rss_baseline_kib": 175812,
+      "rss_peak_kib": 423656,
+      "rss_peak_growth_kib": 247844,
+      "path_cache_hits": 3000,
+      "path_cache_misses": 0,
+      "right_within_pair_samples_s": [
+        1.9108669569977792,
+        3.56789530399692,
+        3.3879294950020267
+      ],
+      "right_within_pair_median_s": 3.3879294950020267,
+      "left_within_pair_samples_s": [
+        4.556106181000359,
+        10.305683856000542,
+        13.026833235002414
+      ],
+      "left_within_pair_median_s": 10.305683856000542
+    }
+  ],
+  "medium-ccsdt-4p": [
+    {
+      "event": "setup",
+      "method": "ccsdt",
+      "backend": "factored",
+      "nocc": 5,
+      "nvir": 19,
+      "workload": "complex",
+      "schedule": "fixed",
+      "repeats": 3,
+      "warmup": 1,
+      "seed": 20261210,
+      "profile": false,
+      "verify": false,
+      "sections": [
+        "pair"
+      ],
+      "cpu_affinity": [
+        1,
+        2,
+        4,
+        6
+      ],
+      "energy_preference": {
+        "1": "balance_performance",
+        "2": "balance_performance",
+        "4": "balance_performance",
+        "6": "balance_performance"
+      },
+      "numpy": "2.5.2",
+      "opt_einsum": "3.4.0",
+      "python": "3.14.7",
+      "blas_pools": [
+        {
+          "user_api": "blas",
+          "internal_api": "openblas",
+          "num_threads": 4,
+          "prefix": "libopenblas",
+          "filepath": "/home/haakon/miniconda3/envs/scipy-1.18.0/lib/libopenblasp-r0.3.34.so",
+          "version": "0.3.34",
+          "threading_layer": "pthreads",
+          "architecture": "Haswell"
+        }
+      ]
+    },
+    {
+      "event": "input_integrals",
+      "samples_s": [
+        0.024380527996981982
+      ],
+      "snapshots": 1,
+      "bytes": 5317632,
+      "rss_baseline_kib": 64508,
+      "rss_peak_kib": 70492
+    },
+    {
+      "event": "amplitudes",
+      "triples_array_bytes": 13718000,
+      "all_amplitude_bytes": 27727840
+    },
+    {
+      "event": "timing",
+      "section": "pair",
+      "median_s": 19.532988819999446,
+      "samples_s": [
+        19.532988819999446,
+        26.041208568000002,
+        18.82368544000201
+      ],
+      "process_cpu_samples_s": [
+        46.32402995299999,
+        57.47124601899999,
+        44.62103952200002
+      ],
+      "rss_baseline_kib": 146204,
+      "rss_peak_kib": 422568,
+      "rss_peak_growth_kib": 276364,
+      "path_cache_hits": 3000,
+      "path_cache_misses": 0,
+      "right_within_pair_samples_s": [
+        5.071174921999045,
+        4.947686749997956,
+        6.922530017996905
+      ],
+      "right_within_pair_median_s": 5.071174921999045,
+      "left_within_pair_samples_s": [
+        14.459348976997717,
+        21.08877092500188,
+        11.897880298005475
+      ],
+      "left_within_pair_median_s": 14.459348976997717
+    }
+  ],
+  "medium-ccsdt-changing": [
+    {
+      "event": "setup",
+      "method": "ccsdt",
+      "backend": "factored",
+      "nocc": 5,
+      "nvir": 19,
+      "workload": "complex",
+      "schedule": "changing",
+      "repeats": 3,
+      "warmup": 1,
+      "seed": 20261210,
+      "profile": true,
+      "verify": false,
+      "sections": [
+        "pair"
+      ],
+      "cpu_affinity": [
+        2
+      ],
+      "energy_preference": {
+        "2": "balance_performance"
+      },
+      "numpy": "2.5.2",
+      "opt_einsum": "3.4.0",
+      "python": "3.14.7",
+      "blas_pools": [
+        {
+          "user_api": "blas",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libopenblas",
+          "filepath": "/home/haakon/miniconda3/envs/scipy-1.18.0/lib/libopenblasp-r0.3.34.so",
+          "version": "0.3.34",
+          "threading_layer": "pthreads",
+          "architecture": "Haswell"
+        }
+      ]
+    },
+    {
+      "event": "input_integrals",
+      "samples_s": [
+        0.043300022996845655,
+        0.04063269100151956
+      ],
+      "snapshots": 2,
+      "bytes": 10635264,
+      "rss_baseline_kib": 63644,
+      "rss_peak_kib": 74752
+    },
+    {
+      "event": "amplitudes",
+      "triples_array_bytes": 13718000,
+      "all_amplitude_bytes": 55455680
+    },
+    {
+      "event": "timing",
+      "section": "pair",
+      "median_s": 14.656922990994644,
+      "samples_s": [
+        19.733070132999273,
+        14.656922990994644,
+        12.045856386997912
+      ],
+      "process_cpu_samples_s": [
+        12.745175656999999,
+        10.521060971,
+        10.063855954000005
+      ],
+      "rss_baseline_kib": 147504,
+      "rss_peak_kib": 423828,
+      "rss_peak_growth_kib": 276324,
+      "path_cache_hits": 3000,
+      "path_cache_misses": 0,
+      "right_within_pair_samples_s": [
+        6.7438145259948215,
+        5.3963610749997315,
+        5.218500832997961
+      ],
+      "right_within_pair_median_s": 5.3963610749997315,
+      "left_within_pair_samples_s": [
+        12.984090106001531,
+        9.256701757003611,
+        6.825710267999966
+      ],
+      "left_within_pair_median_s": 9.256701757003611
+    },
+    {
+      "event": "phases",
+      "section": "pair",
+      "rows": [
+        {
+          "phase": "ladder_dot",
+          "seconds": 0.5254253650127794,
+          "calls": 90
+        },
+        {
+          "phase": "ladder_tensordot",
+          "seconds": 0.5838994749865378,
+          "calls": 90
+        },
+        {
+          "phase": "four_virtual_ladder_and_dressing",
+          "seconds": 0.6167023340094602,
+          "calls": 17
+        },
+        {
+          "phase": "intermediates",
+          "seconds": 3.768232797003293,
+          "calls": 2
+        },
+        {
+          "phase": "triple_column_permutations",
+          "seconds": 0.04212269299750915,
+          "calls": 4
+        },
+        {
+          "phase": "ladder_packing_and_dispatch",
+          "seconds": 0.05847410997375846,
+          "calls": 1
+        }
+      ]
+    },
+    {
+      "event": "contractions",
+      "section": "pair",
+      "rows": [
+        {
+          "subscripts": "abcdef,gacfhi->bdeghi",
+          "seconds": 0.09904059800464893,
+          "calls": 1
+        },
+        {
+          "subscripts": "abcdef,gbchfi->adeghi",
+          "seconds": 0.09637199999997392,
+          "calls": 1
+        },
+        {
+          "subscripts": "abcdef,gachfi->bdeghi",
+          "seconds": 0.09624856099981116,
+          "calls": 1
+        },
+        {
+          "subscripts": "abcdef,gachif->bdeghi",
+          "seconds": 0.09620192200236488,
+          "calls": 1
+        },
+        {
+          "subscripts": "abcdef,gabhfi->cdeghi",
+          "seconds": 0.09560445500392234,
+          "calls": 1
+        },
+        {
+          "subscripts": "abcdef,gbcfhi->adeghi",
+          "seconds": 0.09547512199787889,
+          "calls": 1
+        },
+        {
+          "subscripts": "abcdef,gabhif->cdeghi",
+          "seconds": 0.09532454800501,
+          "calls": 1
+        },
+        {
+          "subscripts": "abcdef,gabfhi->cdeghi",
+          "seconds": 0.0940123029940878,
+          "calls": 1
+        },
+        {
+          "subscripts": "bcdefk,aefijd->abcijk",
+          "seconds": 0.0912231830006931,
+          "calls": 1
+        },
+        {
+          "subscripts": "bcdkef,aefijd->abcijk",
+          "seconds": 0.09042252999643097,
+          "calls": 1
+        }
+      ]
+    }
+  ],
+  "medium-ccsdt-expanded": [
+    {
+      "event": "setup",
+      "method": "ccsdt",
+      "backend": "expanded",
+      "nocc": 5,
+      "nvir": 19,
+      "workload": "complex",
+      "schedule": "fixed",
+      "repeats": 1,
+      "warmup": 0,
+      "seed": 20261210,
+      "profile": false,
+      "verify": false,
+      "sections": [
+        "pair"
+      ],
+      "cpu_affinity": [
+        2
+      ],
+      "energy_preference": {
+        "2": "balance_performance"
+      },
+      "numpy": "2.5.2",
+      "opt_einsum": "3.4.0",
+      "python": "3.14.7",
+      "blas_pools": [
+        {
+          "user_api": "blas",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libopenblas",
+          "filepath": "/home/haakon/miniconda3/envs/scipy-1.18.0/lib/libopenblasp-r0.3.34.so",
+          "version": "0.3.34",
+          "threading_layer": "pthreads",
+          "architecture": "Haswell"
+        }
+      ]
+    },
+    {
+      "event": "input_integrals",
+      "samples_s": [
+        0.017857238999567926
+      ],
+      "snapshots": 1,
+      "bytes": 5317632,
+      "rss_baseline_kib": 63880,
+      "rss_peak_kib": 69936
+    },
+    {
+      "event": "amplitudes",
+      "triples_array_bytes": 13718000,
+      "all_amplitude_bytes": 27727840
+    },
+    {
+      "event": "timing",
+      "section": "pair",
+      "median_s": 99.56330160400103,
+      "samples_s": [
+        99.56330160400103
+      ],
+      "process_cpu_samples_s": [
+        99.559803871
+      ],
+      "rss_baseline_kib": 172732,
+      "rss_peak_kib": 187060,
+      "rss_peak_growth_kib": 14328,
+      "path_cache_hits": 0,
+      "path_cache_misses": 5880,
+      "right_within_pair_samples_s": [
+        53.8128311190012
+      ],
+      "right_within_pair_median_s": 53.8128311190012,
+      "left_within_pair_samples_s": [
+        45.750464240998554
+      ],
+      "left_within_pair_median_s": 45.750464240998554
+    }
+  ],
+  "medium-ccsdt-real": [
+    {
+      "event": "setup",
+      "method": "ccsdt",
+      "backend": "factored",
+      "nocc": 5,
+      "nvir": 19,
+      "workload": "real-integrals",
+      "schedule": "fixed",
+      "repeats": 3,
+      "warmup": 1,
+      "seed": 20261210,
+      "profile": false,
+      "verify": false,
+      "sections": [
+        "pair"
+      ],
+      "cpu_affinity": [
+        2
+      ],
+      "energy_preference": {
+        "2": "balance_performance"
+      },
+      "numpy": "2.5.2",
+      "opt_einsum": "3.4.0",
+      "python": "3.14.7",
+      "blas_pools": [
+        {
+          "user_api": "blas",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libopenblas",
+          "filepath": "/home/haakon/miniconda3/envs/scipy-1.18.0/lib/libopenblasp-r0.3.34.so",
+          "version": "0.3.34",
+          "threading_layer": "pthreads",
+          "architecture": "Haswell"
+        }
+      ]
+    },
+    {
+      "event": "input_integrals",
+      "samples_s": [
+        0.005044655001256615
+      ],
+      "snapshots": 1,
+      "bytes": 2658816,
+      "rss_baseline_kib": 64024,
+      "rss_peak_kib": 68008
+    },
+    {
+      "event": "amplitudes",
+      "triples_array_bytes": 13718000,
+      "all_amplitude_bytes": 27727840
+    },
+    {
+      "event": "timing",
+      "section": "pair",
+      "median_s": 9.678597591999278,
+      "samples_s": [
+        9.616827019002812,
+        9.678597591999278,
+        10.22712258699903
+      ],
+      "process_cpu_samples_s": [
+        9.616764249000001,
+        9.677581797999999,
+        10.226954418999998
+      ],
+      "rss_baseline_kib": 121088,
+      "rss_peak_kib": 397412,
+      "rss_peak_growth_kib": 276324,
+      "path_cache_hits": 3000,
+      "path_cache_misses": 0,
+      "right_within_pair_samples_s": [
+        3.2532256539998343,
+        2.569873249005468,
+        3.147330772000714
+      ],
+      "right_within_pair_median_s": 3.147330772000714,
+      "left_within_pair_samples_s": [
+        6.362416938005481,
+        7.107395647995872,
+        7.078414650997729
+      ],
+      "left_within_pair_median_s": 7.078414650997729
+    }
+  ],
+  "small-ccdt-expanded": [
+    {
+      "event": "setup",
+      "method": "ccdt",
+      "backend": "expanded",
+      "nocc": 3,
+      "nvir": 4,
+      "workload": "complex",
+      "schedule": "fixed",
+      "repeats": 5,
+      "warmup": 1,
+      "seed": 20261210,
+      "profile": false,
+      "verify": false,
+      "sections": [
+        "right",
+        "left",
+        "pair"
+      ],
+      "cpu_affinity": [
+        2
+      ],
+      "energy_preference": {
+        "2": "balance_performance"
+      },
+      "numpy": "2.5.2",
+      "opt_einsum": "3.4.0",
+      "python": "3.14.7",
+      "blas_pools": [
+        {
+          "user_api": "blas",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libopenblas",
+          "filepath": "/home/haakon/miniconda3/envs/scipy-1.18.0/lib/libopenblasp-r0.3.34.so",
+          "version": "0.3.34",
+          "threading_layer": "pthreads",
+          "architecture": "Haswell"
+        }
+      ]
+    },
+    {
+      "event": "input_integrals",
+      "samples_s": [
+        0.00035954800114268437
+      ],
+      "snapshots": 1,
+      "bytes": 39200,
+      "rss_baseline_kib": 64700,
+      "rss_peak_kib": 65008
+    },
+    {
+      "event": "amplitudes",
+      "triples_array_bytes": 27648,
+      "all_amplitude_bytes": 59904
+    },
+    {
+      "event": "timing",
+      "section": "right",
+      "median_s": 0.04739980799786281,
+      "samples_s": [
+        0.05342904200369958,
+        0.04754066200257512,
+        0.04644501599977957,
+        0.04739980799786281,
+        0.04650872600177536
+      ],
+      "process_cpu_samples_s": [
+        0.05343457800000001,
+        0.047545591,
+        0.04644903299999992,
+        0.047404632,
+        0.04651138799999999
+      ],
+      "rss_baseline_kib": 85964,
+      "rss_peak_kib": 85964,
+      "rss_peak_growth_kib": 0,
+      "path_cache_hits": 6175,
+      "path_cache_misses": 0
+    },
+    {
+      "event": "timing",
+      "section": "left",
+      "median_s": 0.04932700700010173,
+      "samples_s": [
+        0.049171936996572185,
+        0.04985810700600268,
+        0.04932700700010173,
+        0.049081386998295784,
+        0.05039272500289371
+      ],
+      "process_cpu_samples_s": [
+        0.049176018999999904,
+        0.0498632670000001,
+        0.04933108200000014,
+        0.04908467400000016,
+        0.05039021300000002
+      ],
+      "rss_baseline_kib": 73264,
+      "rss_peak_kib": 73268,
+      "rss_peak_growth_kib": 4,
+      "path_cache_hits": 6495,
+      "path_cache_misses": 0
+    },
+    {
+      "event": "timing",
+      "section": "pair",
+      "median_s": 0.3765618760007783,
+      "samples_s": [
+        0.3907817610015627,
+        0.3441451030012104,
+        0.3765618760007783,
+        0.3482262629986508,
+        0.39000879599916516
+      ],
+      "process_cpu_samples_s": [
+        0.3907862740000001,
+        0.34414078000000003,
+        0.376556087,
+        0.3482293030000001,
+        0.38999746300000027
+      ],
+      "rss_baseline_kib": 76584,
+      "rss_peak_kib": 88228,
+      "rss_peak_growth_kib": 11644,
+      "path_cache_hits": 0,
+      "path_cache_misses": 12670,
+      "right_within_pair_samples_s": [
+        0.17478169500100194,
+        0.16532868300419068,
+        0.19829241700062994,
+        0.16575095600273926,
+        0.20779473099537427
+      ],
+      "right_within_pair_median_s": 0.17478169500100194,
+      "left_within_pair_samples_s": [
+        0.21599675199831836,
+        0.17881397699966328,
+        0.17824288900010288,
+        0.18245399599982193,
+        0.18219251700065797
+      ],
+      "left_within_pair_median_s": 0.18219251700065797
+    }
+  ],
+  "small-ccdt-factored": [
+    {
+      "event": "setup",
+      "method": "ccdt",
+      "backend": "factored",
+      "nocc": 3,
+      "nvir": 4,
+      "workload": "complex",
+      "schedule": "fixed",
+      "repeats": 5,
+      "warmup": 1,
+      "seed": 20261210,
+      "profile": false,
+      "verify": false,
+      "sections": [
+        "right",
+        "left",
+        "pair",
+        "one-rdm",
+        "two-rdm"
+      ],
+      "cpu_affinity": [
+        2
+      ],
+      "energy_preference": {
+        "2": "balance_performance"
+      },
+      "numpy": "2.5.2",
+      "opt_einsum": "3.4.0",
+      "python": "3.14.7",
+      "blas_pools": [
+        {
+          "user_api": "blas",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libopenblas",
+          "filepath": "/home/haakon/miniconda3/envs/scipy-1.18.0/lib/libopenblasp-r0.3.34.so",
+          "version": "0.3.34",
+          "threading_layer": "pthreads",
+          "architecture": "Haswell"
+        }
+      ]
+    },
+    {
+      "event": "input_integrals",
+      "samples_s": [
+        0.00036650500260293484
+      ],
+      "snapshots": 1,
+      "bytes": 39200,
+      "rss_baseline_kib": 64772,
+      "rss_peak_kib": 65080
+    },
+    {
+      "event": "amplitudes",
+      "triples_array_bytes": 27648,
+      "all_amplitude_bytes": 59904
+    },
+    {
+      "event": "timing",
+      "section": "right",
+      "median_s": 0.006581702997209504,
+      "samples_s": [
+        0.006837670000095386,
+        0.006811031998950057,
+        0.006581702997209504,
+        0.006528275000164285,
+        0.0064628300024196506
+      ],
+      "process_cpu_samples_s": [
+        0.006843612999999971,
+        0.006814081999999999,
+        0.006583551000000021,
+        0.006530235999999967,
+        0.006464603999999985
+      ],
+      "rss_baseline_kib": 85980,
+      "rss_peak_kib": 85988,
+      "rss_peak_growth_kib": 8,
+      "path_cache_hits": 1155,
+      "path_cache_misses": 0
+    },
+    {
+      "event": "timing",
+      "section": "left",
+      "median_s": 0.01234896700043464,
+      "samples_s": [
+        0.012274681001144927,
+        0.012356913000985514,
+        0.01234896700043464,
+        0.012094468998839147,
+        0.012512986999354325
+      ],
+      "process_cpu_samples_s": [
+        0.012278202000000016,
+        0.012360139999999964,
+        0.012351187999999957,
+        0.012096961000000017,
+        0.012515522999999973
+      ],
+      "rss_baseline_kib": 86048,
+      "rss_peak_kib": 86472,
+      "rss_peak_growth_kib": 424,
+      "path_cache_hits": 1665,
+      "path_cache_misses": 0
+    },
+    {
+      "event": "timing",
+      "section": "pair",
+      "median_s": 0.019104781000351068,
+      "samples_s": [
+        0.019265593000454828,
+        0.019104781000351068,
+        0.018582907992822584,
+        0.018942326001706533,
+        0.01933747900329763
+      ],
+      "process_cpu_samples_s": [
+        0.019268814000000023,
+        0.01910730999999999,
+        0.018584771,
+        0.018944556,
+        0.01934095800000002
+      ],
+      "rss_baseline_kib": 86056,
+      "rss_peak_kib": 86504,
+      "rss_peak_growth_kib": 448,
+      "path_cache_hits": 2820,
+      "path_cache_misses": 0,
+      "right_within_pair_samples_s": [
+        0.006749104002665263,
+        0.006623786001000553,
+        0.006646043002547231,
+        0.006603207002626732,
+        0.006611225995584391
+      ],
+      "right_within_pair_median_s": 0.006623786001000553,
+      "left_within_pair_samples_s": [
+        0.012468707995139994,
+        0.012427196001226548,
+        0.011893590999534354,
+        0.012292300998524297,
+        0.012680148000072222
+      ],
+      "left_within_pair_median_s": 0.012427196001226548
+    },
+    {
+      "event": "timing",
+      "section": "one-rdm",
+      "median_s": 0.0005669680031132884,
+      "samples_s": [
+        0.0007069660059642047,
+        0.0005889930034754798,
+        0.0005669680031132884,
+        0.0005576739931711927,
+        0.0005579349963227287
+      ],
+      "process_cpu_samples_s": [
+        0.0007094920000000338,
+        0.0005899889999999575,
+        0.0005677630000000544,
+        0.0005583700000000302,
+        0.0005586760000000357
+      ],
+      "rss_baseline_kib": 86056,
+      "rss_peak_kib": 86056,
+      "rss_peak_growth_kib": 0,
+      "path_cache_hits": 95,
+      "path_cache_misses": 0
+    },
+    {
+      "event": "timing",
+      "section": "two-rdm",
+      "median_s": 0.015996780995919835,
+      "samples_s": [
+        0.015996780995919835,
+        0.015868004993535578,
+        0.015908866000245325,
+        0.01622937899810495,
+        0.01634723100141855
+      ],
+      "process_cpu_samples_s": [
+        0.01600098399999994,
+        0.015871771000000034,
+        0.015911903000000005,
+        0.016234483000000077,
+        0.016350191000000014
+      ],
+      "rss_baseline_kib": 86064,
+      "rss_peak_kib": 86072,
+      "rss_peak_growth_kib": 8,
+      "path_cache_hits": 1900,
+      "path_cache_misses": 0
+    }
+  ],
+  "small-ccsdt-expanded": [
+    {
+      "event": "setup",
+      "method": "ccsdt",
+      "backend": "expanded",
+      "nocc": 3,
+      "nvir": 4,
+      "workload": "complex",
+      "schedule": "fixed",
+      "repeats": 5,
+      "warmup": 1,
+      "seed": 20261210,
+      "profile": false,
+      "verify": false,
+      "sections": [
+        "right",
+        "left",
+        "pair"
+      ],
+      "cpu_affinity": [
+        2
+      ],
+      "energy_preference": {
+        "2": "balance_performance"
+      },
+      "numpy": "2.5.2",
+      "opt_einsum": "3.4.0",
+      "python": "3.14.7",
+      "blas_pools": [
+        {
+          "user_api": "blas",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libopenblas",
+          "filepath": "/home/haakon/miniconda3/envs/scipy-1.18.0/lib/libopenblasp-r0.3.34.so",
+          "version": "0.3.34",
+          "threading_layer": "pthreads",
+          "architecture": "Haswell"
+        }
+      ]
+    },
+    {
+      "event": "input_integrals",
+      "samples_s": [
+        0.000291962998744566
+      ],
+      "snapshots": 1,
+      "bytes": 39200,
+      "rss_baseline_kib": 64708,
+      "rss_peak_kib": 65032
+    },
+    {
+      "event": "amplitudes",
+      "triples_array_bytes": 27648,
+      "all_amplitude_bytes": 60288
+    },
+    {
+      "event": "timing",
+      "section": "right",
+      "median_s": 0.42383245000382885,
+      "samples_s": [
+        0.4184725859959144,
+        0.42974143299943535,
+        0.38606129399704514,
+        0.42383245000382885,
+        0.43550066799798515
+      ],
+      "process_cpu_samples_s": [
+        0.41847748000000007,
+        0.42973832,
+        0.386064336,
+        0.4238312620000002,
+        0.4354999310000003
+      ],
+      "rss_baseline_kib": 82904,
+      "rss_peak_kib": 102432,
+      "rss_peak_growth_kib": 19528,
+      "path_cache_hits": 0,
+      "path_cache_misses": 14480
+    },
+    {
+      "event": "timing",
+      "section": "left",
+      "median_s": 0.46402809400024125,
+      "samples_s": [
+        0.4298180580008193,
+        0.46624943200004054,
+        0.46324907000234816,
+        0.46402809400024125,
+        0.46572404699691106
+      ],
+      "process_cpu_samples_s": [
+        0.42981589,
+        0.4662524399999999,
+        0.4632476739999998,
+        0.4640315499999996,
+        0.465723369
+      ],
+      "rss_baseline_kib": 96980,
+      "rss_peak_kib": 102752,
+      "rss_peak_growth_kib": 5772,
+      "path_cache_hits": 0,
+      "path_cache_misses": 14920
+    },
+    {
+      "event": "timing",
+      "section": "pair",
+      "median_s": 0.8976068170013605,
+      "samples_s": [
+        0.9078626040063682,
+        0.8662165519999689,
+        0.8976068170013605,
+        0.8997254390051239,
+        0.8643938930035802
+      ],
+      "process_cpu_samples_s": [
+        0.9078545870000001,
+        0.8662206020000003,
+        0.8974159860000004,
+        0.8996184100000004,
+        0.8643850310000012
+      ],
+      "rss_baseline_kib": 101244,
+      "rss_peak_kib": 103324,
+      "rss_peak_growth_kib": 2080,
+      "path_cache_hits": 0,
+      "path_cache_misses": 29400,
+      "right_within_pair_samples_s": [
+        0.4353328440047335,
+        0.4353574979977566,
+        0.42870723200030625,
+        0.42648512100277003,
+        0.398796030000085
+      ],
+      "right_within_pair_median_s": 0.42870723200030625,
+      "left_within_pair_samples_s": [
+        0.47252618199854624,
+        0.4308563169979607,
+        0.4688736370007973,
+        0.47323745799803874,
+        0.4655956499991589
+      ],
+      "left_within_pair_median_s": 0.4688736370007973
+    }
+  ],
+  "small-ccsdt-factored": [
+    {
+      "event": "setup",
+      "method": "ccsdt",
+      "backend": "factored",
+      "nocc": 3,
+      "nvir": 4,
+      "workload": "complex",
+      "schedule": "fixed",
+      "repeats": 5,
+      "warmup": 1,
+      "seed": 20261210,
+      "profile": false,
+      "verify": false,
+      "sections": [
+        "right",
+        "left",
+        "pair",
+        "one-rdm",
+        "two-rdm"
+      ],
+      "cpu_affinity": [
+        2
+      ],
+      "energy_preference": {
+        "2": "balance_performance"
+      },
+      "numpy": "2.5.2",
+      "opt_einsum": "3.4.0",
+      "python": "3.14.7",
+      "blas_pools": [
+        {
+          "user_api": "blas",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libopenblas",
+          "filepath": "/home/haakon/miniconda3/envs/scipy-1.18.0/lib/libopenblasp-r0.3.34.so",
+          "version": "0.3.34",
+          "threading_layer": "pthreads",
+          "architecture": "Haswell"
+        }
+      ]
+    },
+    {
+      "event": "input_integrals",
+      "samples_s": [
+        0.00033209599496331066
+      ],
+      "snapshots": 1,
+      "bytes": 39200,
+      "rss_baseline_kib": 64624,
+      "rss_peak_kib": 64944
+    },
+    {
+      "event": "amplitudes",
+      "triples_array_bytes": 27648,
+      "all_amplitude_bytes": 60288
+    },
+    {
+      "event": "timing",
+      "section": "right",
+      "median_s": 0.007584751998365391,
+      "samples_s": [
+        0.008008689001144376,
+        0.007679850001295563,
+        0.007584751998365391,
+        0.007476548998965882,
+        0.007582378995721228
+      ],
+      "process_cpu_samples_s": [
+        0.008013009999999987,
+        0.007682480999999963,
+        0.007586641000000005,
+        0.0074783950000000265,
+        0.0075840130000000006
+      ],
+      "rss_baseline_kib": 127816,
+      "rss_peak_kib": 127872,
+      "rss_peak_growth_kib": 56,
+      "path_cache_hits": 1705,
+      "path_cache_misses": 0
+    },
+    {
+      "event": "timing",
+      "section": "left",
+      "median_s": 0.01570523400005186,
+      "samples_s": [
+        0.01612101299542701,
+        0.01570523400005186,
+        0.015478142995561939,
+        0.015966746999765746,
+        0.01560125299874926
+      ],
+      "process_cpu_samples_s": [
+        0.01612465299999999,
+        0.015706927999999953,
+        0.01548018499999998,
+        0.01596957099999996,
+        0.015603596999999969
+      ],
+      "rss_baseline_kib": 128044,
+      "rss_peak_kib": 128436,
+      "rss_peak_growth_kib": 392,
+      "path_cache_hits": 2955,
+      "path_cache_misses": 0
+    },
+    {
+      "event": "timing",
+      "section": "pair",
+      "median_s": 0.023536007000075188,
+      "samples_s": [
+        0.023536007000075188,
+        0.023361109997495078,
+        0.023887190996902063,
+        0.023433465998095926,
+        0.023616439997567795
+      ],
+      "process_cpu_samples_s": [
+        0.023539806000000052,
+        0.023363248000000003,
+        0.02388943600000004,
+        0.023435514999999962,
+        0.023618675000000033
+      ],
+      "rss_baseline_kib": 128056,
+      "rss_peak_kib": 128484,
+      "rss_peak_growth_kib": 428,
+      "path_cache_hits": 4660,
+      "path_cache_misses": 0,
+      "right_within_pair_samples_s": [
+        0.007546380002168007,
+        0.007464463997166604,
+        0.0077123139999457635,
+        0.00751840700104367,
+        0.007666530000278726
+      ],
+      "right_within_pair_median_s": 0.007546380002168007,
+      "left_within_pair_samples_s": [
+        0.015955907001625746,
+        0.0158637760032434,
+        0.016139270999701694,
+        0.015907563996734098,
+        0.015913688999717124
+      ],
+      "left_within_pair_median_s": 0.015913688999717124
+    },
+    {
+      "event": "timing",
+      "section": "one-rdm",
+      "median_s": 0.0008961870044004172,
+      "samples_s": [
+        0.0009470649965805933,
+        0.0008432899994659238,
+        0.0008961870044004172,
+        0.000909358001081273,
+        0.0008694779971847311
+      ],
+      "process_cpu_samples_s": [
+        0.0009486690000000131,
+        0.0008439540000000356,
+        0.0008972360000000235,
+        0.0009103529999999749,
+        0.0008703590000000982
+      ],
+      "rss_baseline_kib": 128060,
+      "rss_peak_kib": 128100,
+      "rss_peak_growth_kib": 40,
+      "path_cache_hits": 180,
+      "path_cache_misses": 0
+    },
+    {
+      "event": "timing",
+      "section": "two-rdm",
+      "median_s": 0.031584750999172684,
+      "samples_s": [
+        0.031863034004345536,
+        0.03141405199858127,
+        0.031584750999172684,
+        0.03159385899925837,
+        0.031411252995894756
+      ],
+      "process_cpu_samples_s": [
+        0.03186657000000004,
+        0.03141747799999994,
+        0.031587264000000004,
+        0.03159558800000006,
+        0.03141381200000004
+      ],
+      "rss_baseline_kib": 128172,
+      "rss_peak_kib": 128172,
+      "rss_peak_growth_kib": 0,
+      "path_cache_hits": 4595,
+      "path_cache_misses": 0
+    }
+  ],
+  "lambda-factorization-5x19-ccsdt-before": [
+    {
+      "event": "setup",
+      "method": "ccsdt",
+      "backend": "factored",
+      "nocc": 5,
+      "nvir": 19,
+      "workload": "complex",
+      "schedule": "fixed",
+      "repeats": 3,
+      "warmup": 1,
+      "seed": 20261210,
+      "profile": true,
+      "verify": false,
+      "sections": [
+        "left"
+      ],
+      "cpu_affinity": [
+        7
+      ],
+      "energy_preference": {
+        "7": "performance"
+      },
+      "numpy": "2.5.2",
+      "opt_einsum": "3.4.0",
+      "python": "3.14.7",
+      "blas_pools": [
+        {
+          "user_api": "blas",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libopenblas",
+          "filepath": "/home/haakon/miniconda3/envs/scipy-1.18.0/lib/libopenblasp-r0.3.34.so",
+          "version": "0.3.34",
+          "threading_layer": "pthreads",
+          "architecture": "Haswell"
+        }
+      ]
+    },
+    {
+      "event": "input_integrals",
+      "samples_s": [
+        0.010684185996069573
+      ],
+      "snapshots": 1,
+      "bytes": 5317632,
+      "rss_baseline_kib": 64276,
+      "rss_peak_kib": 70256
+    },
+    {
+      "event": "amplitudes",
+      "triples_array_bytes": 13718000,
+      "all_amplitude_bytes": 27727840
+    },
+    {
+      "event": "timing",
+      "section": "left",
+      "median_s": 4.577295930997934,
+      "samples_s": [
+        4.577295930997934,
+        4.726223420002498,
+        4.560657866000838
+      ],
+      "process_cpu_samples_s": [
+        4.576632441999999,
+        4.7255796740000005,
+        4.559754688
+      ],
+      "rss_baseline_kib": 150984,
+      "rss_peak_kib": 391924,
+      "rss_peak_growth_kib": 240940,
+      "path_cache_hits": 1881,
+      "path_cache_misses": 0
+    },
+    {
+      "event": "phases",
+      "section": "left",
+      "rows": [
+        {
+          "phase": "ladder_dot",
+          "seconds": 0.15760394199605798,
+          "calls": 45
+        },
+        {
+          "phase": "ladder_tensordot",
+          "seconds": 0.17399234999902546,
+          "calls": 45
+        },
+        {
+          "phase": "four_virtual_ladder_and_dressing",
+          "seconds": 0.18361781098792562,
+          "calls": 9
+        },
+        {
+          "phase": "intermediates",
+          "seconds": 2.322963434002304,
+          "calls": 1
+        },
+        {
+          "phase": "triple_column_permutations",
+          "seconds": 0.014305536002211738,
+          "calls": 2
+        },
+        {
+          "phase": "ladder_packing_and_dispatch",
+          "seconds": 0.01638840800296748,
+          "calls": 1
+        }
+      ]
+    },
+    {
+      "event": "contractions",
+      "section": "left",
+      "rows": [
+        {
+          "subscripts": "abcdef,gachif->bdeghi",
+          "seconds": 0.0534437300011632,
+          "calls": 1
+        },
+        {
+          "subscripts": "abcdef,gabhif->cdeghi",
+          "seconds": 0.05334896099520847,
+          "calls": 1
+        },
+        {
+          "subscripts": "abcdef,gachfi->bdeghi",
+          "seconds": 0.05323110899917083,
+          "calls": 1
+        },
+        {
+          "subscripts": "abcdef,gabfhi->cdeghi",
+          "seconds": 0.05320876000041608,
+          "calls": 1
+        },
+        {
+          "subscripts": "abcdef,gbchfi->adeghi",
+          "seconds": 0.05320769699756056,
+          "calls": 1
+        },
+        {
+          "subscripts": "abcdef,gabhfi->cdeghi",
+          "seconds": 0.053152462001889944,
+          "calls": 1
+        },
+        {
+          "subscripts": "abcdef,gacfhi->bdeghi",
+          "seconds": 0.05314421599905472,
+          "calls": 1
+        },
+        {
+          "subscripts": "abcdef,gbcfhi->adeghi",
+          "seconds": 0.05280864000087604,
+          "calls": 1
+        },
+        {
+          "subscripts": "abcdef,gbchif->adeghi",
+          "seconds": 0.05086121199565241,
+          "calls": 1
+        },
+        {
+          "subscripts": "bdeijk,deca->abcijk",
+          "seconds": 0.04633718400145881,
+          "calls": 5
+        }
+      ]
+    }
+  ],
+  "lambda-factorization-5x19-ccsdt-after": [
+    {
+      "event": "setup",
+      "method": "ccsdt",
+      "backend": "factored",
+      "nocc": 5,
+      "nvir": 19,
+      "workload": "complex",
+      "schedule": "fixed",
+      "repeats": 3,
+      "warmup": 1,
+      "seed": 20261210,
+      "profile": true,
+      "verify": false,
+      "sections": [
+        "left"
+      ],
+      "cpu_affinity": [
+        7
+      ],
+      "energy_preference": {
+        "7": "performance"
+      },
+      "numpy": "2.5.2",
+      "opt_einsum": "3.4.0",
+      "python": "3.14.7",
+      "blas_pools": [
+        {
+          "user_api": "blas",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libopenblas",
+          "filepath": "/home/haakon/miniconda3/envs/scipy-1.18.0/lib/libopenblasp-r0.3.34.so",
+          "version": "0.3.34",
+          "threading_layer": "pthreads",
+          "architecture": "Haswell"
+        }
+      ]
+    },
+    {
+      "event": "input_integrals",
+      "samples_s": [
+        0.010928149997198489
+      ],
+      "snapshots": 1,
+      "bytes": 5317632,
+      "rss_baseline_kib": 65140,
+      "rss_peak_kib": 71196
+    },
+    {
+      "event": "amplitudes",
+      "triples_array_bytes": 13718000,
+      "all_amplitude_bytes": 27727840
+    },
+    {
+      "event": "timing",
+      "section": "left",
+      "median_s": 2.4751568239953485,
+      "samples_s": [
+        2.4751568239953485,
+        2.476320221001515,
+        2.4732528230015305
+      ],
+      "process_cpu_samples_s": [
+        2.4750150549999996,
+        2.476238617,
+        2.472743907
+      ],
+      "rss_baseline_kib": 122792,
+      "rss_peak_kib": 394880,
+      "rss_peak_growth_kib": 272088,
+      "path_cache_hits": 1191,
+      "path_cache_misses": 0
+    },
+    {
+      "event": "phases",
+      "section": "left",
+      "rows": [
+        {
+          "phase": "weighted_amplitude_products",
+          "seconds": 0.5879493139946135,
+          "calls": 1
+        },
+        {
+          "phase": "ladder_dot",
+          "seconds": 0.08071619697875576,
+          "calls": 35
+        },
+        {
+          "phase": "ladder_tensordot",
+          "seconds": 0.08929060700756963,
+          "calls": 35
+        },
+        {
+          "phase": "four_virtual_ladder_and_dressing",
+          "seconds": 0.10203985400585225,
+          "calls": 7
+        },
+        {
+          "phase": "intermediates",
+          "seconds": 1.4551896010016208,
+          "calls": 1
+        },
+        {
+          "phase": "shared_virtual_density",
+          "seconds": 0.04853754500072682,
+          "calls": 1
+        },
+        {
+          "phase": "triple_column_permutations",
+          "seconds": 0.014294529995822813,
+          "calls": 2
+        },
+        {
+          "phase": "ladder_packing_and_dispatch",
+          "seconds": 0.008574410028813872,
+          "calls": 1
+        }
+      ]
+    },
+    {
+      "event": "contractions",
+      "section": "left",
+      "rows": [
+        {
+          "subscripts": "abcghi,ghidef->abcdef",
+          "seconds": 0.24917873099911958,
+          "calls": 5
+        },
+        {
+          "subscripts": "abefgh,efghcd->abcd",
+          "seconds": 0.07994584500556812,
+          "calls": 8
+        },
+        {
+          "subscripts": "abcdef,bcgh->adefgh",
+          "seconds": 0.05217406499286881,
+          "calls": 6
+        },
+        {
+          "subscripts": "abcdef,abgh->cdefgh",
+          "seconds": 0.043384590004279744,
+          "calls": 6
+        },
+        {
+          "subscripts": "abcefg,efgd->abcd",
+          "seconds": 0.030685247002111282,
+          "calls": 10
+        },
+        {
+          "subscripts": "abcdef,gbfh->acdegh",
+          "seconds": 0.029763884995190892,
+          "calls": 2
+        },
+        {
+          "subscripts": "abcdef,gchf->abdegh",
+          "seconds": 0.029513294000935275,
+          "calls": 2
+        },
+        {
+          "subscripts": "abcdef,gcfh->abdegh",
+          "seconds": 0.028369813997414894,
+          "calls": 2
+        },
+        {
+          "subscripts": "abcdef,gbhf->acdegh",
+          "seconds": 0.02771722799661802,
+          "calls": 2
+        },
+        {
+          "subscripts": "ijdabe,kecd->abcijk",
+          "seconds": 0.0274981909969938,
+          "calls": 2
+        }
+      ]
+    }
+  ],
+  "lambda-factorization-5x19-ccdt-before": [
+    {
+      "event": "setup",
+      "method": "ccdt",
+      "backend": "factored",
+      "nocc": 5,
+      "nvir": 19,
+      "workload": "complex",
+      "schedule": "fixed",
+      "repeats": 3,
+      "warmup": 1,
+      "seed": 20261210,
+      "profile": true,
+      "verify": false,
+      "sections": [
+        "left"
+      ],
+      "cpu_affinity": [
+        7
+      ],
+      "energy_preference": {
+        "7": "performance"
+      },
+      "numpy": "2.5.2",
+      "opt_einsum": "3.4.0",
+      "python": "3.14.7",
+      "blas_pools": [
+        {
+          "user_api": "blas",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libopenblas",
+          "filepath": "/home/haakon/miniconda3/envs/scipy-1.18.0/lib/libopenblasp-r0.3.34.so",
+          "version": "0.3.34",
+          "threading_layer": "pthreads",
+          "architecture": "Haswell"
+        }
+      ]
+    },
+    {
+      "event": "input_integrals",
+      "samples_s": [
+        0.011077839997597039
+      ],
+      "snapshots": 1,
+      "bytes": 5317632,
+      "rss_baseline_kib": 64300,
+      "rss_peak_kib": 70280
+    },
+    {
+      "event": "amplitudes",
+      "triples_array_bytes": 13718000,
+      "all_amplitude_bytes": 27724800
+    },
+    {
+      "event": "timing",
+      "section": "left",
+      "median_s": 3.478237050003372,
+      "samples_s": [
+        3.478237050003372,
+        3.414724608002871,
+        3.481764992000535
+      ],
+      "process_cpu_samples_s": [
+        3.477687711,
+        3.414225158999999,
+        3.4812145329999993
+      ],
+      "rss_baseline_kib": 133720,
+      "rss_peak_kib": 385180,
+      "rss_peak_growth_kib": 251460,
+      "path_cache_hits": 1059,
+      "path_cache_misses": 0
+    },
+    {
+      "event": "phases",
+      "section": "left",
+      "rows": [
+        {
+          "phase": "intermediates",
+          "seconds": 1.647954011001275,
+          "calls": 1
+        },
+        {
+          "phase": "ladder_dot",
+          "seconds": 0.15796449797198875,
+          "calls": 25
+        },
+        {
+          "phase": "ladder_tensordot",
+          "seconds": 0.17272081099508796,
+          "calls": 25
+        },
+        {
+          "phase": "four_virtual_ladder_and_dressing",
+          "seconds": 0.18269703500845935,
+          "calls": 5
+        },
+        {
+          "phase": "triple_column_permutations",
+          "seconds": 0.014371403995028231,
+          "calls": 2
+        },
+        {
+          "phase": "ladder_packing_and_dispatch",
+          "seconds": 0.01475631302309921,
+          "calls": 1
+        }
+      ]
+    },
+    {
+      "event": "contractions",
+      "section": "left",
+      "rows": [
+        {
+          "subscripts": "abcdef,gbchfi->adeghi",
+          "seconds": 0.05507021100493148,
+          "calls": 1
+        },
+        {
+          "subscripts": "abcdef,gacfhi->bdeghi",
+          "seconds": 0.05487446000188356,
+          "calls": 1
+        },
+        {
+          "subscripts": "abcdef,gabhfi->cdeghi",
+          "seconds": 0.054596547000983264,
+          "calls": 1
+        },
+        {
+          "subscripts": "abcdef,gachif->bdeghi",
+          "seconds": 0.05435278300137725,
+          "calls": 1
+        },
+        {
+          "subscripts": "abcdef,gbchif->adeghi",
+          "seconds": 0.05335210100020049,
+          "calls": 1
+        },
+        {
+          "subscripts": "abcdef,gachfi->bdeghi",
+          "seconds": 0.052923808005289175,
+          "calls": 1
+        },
+        {
+          "subscripts": "abcdef,gabhif->cdeghi",
+          "seconds": 0.05263407099846518,
+          "calls": 1
+        },
+        {
+          "subscripts": "abcdef,gabfhi->cdeghi",
+          "seconds": 0.05244420400413219,
+          "calls": 1
+        },
+        {
+          "subscripts": "abcdef,gbcfhi->adeghi",
+          "seconds": 0.05196004000026733,
+          "calls": 1
+        },
+        {
+          "subscripts": "bdeijk,deac->abcijk",
+          "seconds": 0.046375296005862765,
+          "calls": 5
+        }
+      ]
+    }
+  ],
+  "lambda-factorization-5x19-ccdt-after": [
+    {
+      "event": "setup",
+      "method": "ccdt",
+      "backend": "factored",
+      "nocc": 5,
+      "nvir": 19,
+      "workload": "complex",
+      "schedule": "fixed",
+      "repeats": 3,
+      "warmup": 1,
+      "seed": 20261210,
+      "profile": true,
+      "verify": false,
+      "sections": [
+        "left"
+      ],
+      "cpu_affinity": [
+        7
+      ],
+      "energy_preference": {
+        "7": "performance"
+      },
+      "numpy": "2.5.2",
+      "opt_einsum": "3.4.0",
+      "python": "3.14.7",
+      "blas_pools": [
+        {
+          "user_api": "blas",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libopenblas",
+          "filepath": "/home/haakon/miniconda3/envs/scipy-1.18.0/lib/libopenblasp-r0.3.34.so",
+          "version": "0.3.34",
+          "threading_layer": "pthreads",
+          "architecture": "Haswell"
+        }
+      ]
+    },
+    {
+      "event": "input_integrals",
+      "samples_s": [
+        0.011210414995730389
+      ],
+      "snapshots": 1,
+      "bytes": 5317632,
+      "rss_baseline_kib": 65192,
+      "rss_peak_kib": 71172
+    },
+    {
+      "event": "amplitudes",
+      "triples_array_bytes": 13718000,
+      "all_amplitude_bytes": 27724800
+    },
+    {
+      "event": "timing",
+      "section": "left",
+      "median_s": 2.042734875998576,
+      "samples_s": [
+        2.046068755997112,
+        2.042624584006262,
+        2.042734875998576
+      ],
+      "process_cpu_samples_s": [
+        2.045921062,
+        2.042550112,
+        2.042647515999999
+      ],
+      "rss_baseline_kib": 133864,
+      "rss_peak_kib": 388408,
+      "rss_peak_growth_kib": 254544,
+      "path_cache_hits": 519,
+      "path_cache_misses": 0
+    },
+    {
+      "event": "phases",
+      "section": "left",
+      "rows": [
+        {
+          "phase": "weighted_amplitude_products",
+          "seconds": 0.5717842470039614,
+          "calls": 1
+        },
+        {
+          "phase": "intermediates",
+          "seconds": 1.1684693310016883,
+          "calls": 1
+        },
+        {
+          "phase": "ladder_dot",
+          "seconds": 0.08034629700705409,
+          "calls": 15
+        },
+        {
+          "phase": "ladder_tensordot",
+          "seconds": 0.08840582099946914,
+          "calls": 15
+        },
+        {
+          "phase": "four_virtual_ladder_and_dressing",
+          "seconds": 0.09817398599261651,
+          "calls": 3
+        },
+        {
+          "phase": "shared_virtual_density",
+          "seconds": 0.0476432540017413,
+          "calls": 1
+        },
+        {
+          "phase": "triple_column_permutations",
+          "seconds": 0.0155693480046466,
+          "calls": 2
+        },
+        {
+          "phase": "ladder_packing_and_dispatch",
+          "seconds": 0.008059523992415052,
+          "calls": 1
+        }
+      ]
+    },
+    {
+      "event": "contractions",
+      "section": "left",
+      "rows": [
+        {
+          "subscripts": "abcghi,ghidef->abcdef",
+          "seconds": 0.24880051099898992,
+          "calls": 5
+        },
+        {
+          "subscripts": "abefgh,efghcd->abcd",
+          "seconds": 0.08281004901073175,
+          "calls": 7
+        },
+        {
+          "subscripts": "abcdef,bcgh->adefgh",
+          "seconds": 0.05266492199734785,
+          "calls": 6
+        },
+        {
+          "subscripts": "abcdef,abgh->cdefgh",
+          "seconds": 0.043600183991657104,
+          "calls": 6
+        },
+        {
+          "subscripts": "abcefg,efgd->abcd",
+          "seconds": 0.029901835005148314,
+          "calls": 10
+        },
+        {
+          "subscripts": "abcdef,gbfh->acdegh",
+          "seconds": 0.028764661998138763,
+          "calls": 2
+        },
+        {
+          "subscripts": "abcdef,gchf->abdegh",
+          "seconds": 0.028663125995080918,
+          "calls": 2
+        },
+        {
+          "subscripts": "abcdef,gcfh->abdegh",
+          "seconds": 0.028616318995773327,
+          "calls": 2
+        },
+        {
+          "subscripts": "abcdef,gbhf->acdegh",
+          "seconds": 0.027874811996298376,
+          "calls": 2
+        },
+        {
+          "subscripts": "ijdabe,kecd->abcijk",
+          "seconds": 0.027487610997923184,
+          "calls": 2
+        }
+      ]
+    }
+  ],
+  "prepared-lambda-ccsdt-5x19-1p": [
+    {
+      "event": "setup",
+      "method": "ccsdt",
+      "backend": "factored",
+      "nocc": 5,
+      "nvir": 19,
+      "workload": "complex",
+      "schedule": "fixed",
+      "repeats": 3,
+      "warmup": 1,
+      "seed": 20261210,
+      "max_cache_bytes": 16777216,
+      "profile": false,
+      "verify": false,
+      "sections": [
+        "left",
+        "prepare",
+        "prepared_left",
+        "lambda_action",
+        "pair",
+        "shared_pair"
+      ],
+      "cpu_affinity": [
+        7
+      ],
+      "energy_preference": {
+        "7": "performance"
+      },
+      "numpy": "2.5.2",
+      "opt_einsum": "3.4.0",
+      "python": "3.14.7",
+      "blas_pools": [
+        {
+          "user_api": "blas",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libopenblas",
+          "filepath": "/home/haakon/miniconda3/envs/scipy-1.18.0/lib/libopenblasp-r0.3.34.so",
+          "version": "0.3.34",
+          "threading_layer": "pthreads",
+          "architecture": "Haswell"
+        }
+      ]
+    },
+    {
+      "event": "input_integrals",
+      "samples_s": [
+        0.010714437004935462
+      ],
+      "snapshots": 1,
+      "bytes": 5317632,
+      "rss_baseline_kib": 65768,
+      "rss_peak_kib": 71768
+    },
+    {
+      "event": "amplitudes",
+      "triples_array_bytes": 13718000,
+      "lambda_snapshots": 2,
+      "all_amplitude_bytes": 41591760
+    },
+    {
+      "event": "timing",
+      "section": "left",
+      "median_s": 2.472119134006789,
+      "samples_s": [
+        2.4653190260069096,
+        2.476267313999415,
+        2.472119134006789
+      ],
+      "process_cpu_samples_s": [
+        2.465211136,
+        2.475909991,
+        2.471790533
+      ],
+      "rss_baseline_kib": 191432,
+      "rss_peak_kib": 463396,
+      "rss_peak_growth_kib": 271964,
+      "path_cache_hits": 1191,
+      "path_cache_misses": 0
+    },
+    {
+      "event": "timing",
+      "section": "prepare",
+      "median_s": 0.02096971499850042,
+      "samples_s": [
+        0.02091035999910673,
+        0.021652976000041235,
+        0.02096971499850042
+      ],
+      "process_cpu_samples_s": [
+        0.020917657000000034,
+        0.021655073999999885,
+        0.020972212000000212
+      ],
+      "rss_baseline_kib": 191440,
+      "rss_peak_kib": 218020,
+      "rss_peak_growth_kib": 26580,
+      "path_cache_hits": 294,
+      "path_cache_misses": 0
+    },
+    {
+      "event": "timing",
+      "section": "prepared_left",
+      "median_s": 2.45845709599962,
+      "samples_s": [
+        2.5135141070059035,
+        2.4540940489969216,
+        2.45845709599962
+      ],
+      "process_cpu_samples_s": [
+        2.513011338,
+        2.453802436,
+        2.4581770449999993
+      ],
+      "rss_baseline_kib": 204836,
+      "rss_peak_kib": 477348,
+      "rss_peak_growth_kib": 272512,
+      "path_cache_hits": 897,
+      "path_cache_misses": 0
+    },
+    {
+      "event": "timing",
+      "section": "lambda_action",
+      "median_s": 2.4701377490055165,
+      "samples_s": [
+        2.4529520709984354,
+        2.549283268999716,
+        2.4701377490055165
+      ],
+      "process_cpu_samples_s": [
+        2.452645195999999,
+        2.548818937,
+        2.469725666000002
+      ],
+      "rss_baseline_kib": 204836,
+      "rss_peak_kib": 477348,
+      "rss_peak_growth_kib": 272512,
+      "path_cache_hits": 897,
+      "path_cache_misses": 0
+    },
+    {
+      "event": "timing",
+      "section": "pair",
+      "median_s": 4.5659105720042135,
+      "samples_s": [
+        4.5659105720042135,
+        4.552750021000975,
+        4.669214595000085
+      ],
+      "process_cpu_samples_s": [
+        4.564937358999998,
+        4.552010883999998,
+        4.668371061000002
+      ],
+      "rss_baseline_kib": 191464,
+      "rss_peak_kib": 476988,
+      "rss_peak_growth_kib": 285524,
+      "path_cache_hits": 2310,
+      "path_cache_misses": 0,
+      "right_within_pair_samples_s": [
+        2.1386184849980054,
+        2.1256779489995097,
+        2.1478160030019353
+      ],
+      "right_within_pair_median_s": 2.1386184849980054,
+      "left_within_pair_samples_s": [
+        2.424582517996896,
+        2.4242189029973815,
+        2.51803791099519
+      ],
+      "left_within_pair_median_s": 2.424582517996896
+    },
+    {
+      "event": "timing",
+      "section": "shared_pair",
+      "median_s": 4.757854848001443,
+      "samples_s": [
+        4.790030021998973,
+        4.757854848001443,
+        4.734003860001394
+      ],
+      "process_cpu_samples_s": [
+        4.789312291000002,
+        4.756951649999998,
+        4.733063578999996
+      ],
+      "rss_baseline_kib": 191464,
+      "rss_peak_kib": 477884,
+      "rss_peak_growth_kib": 286420,
+      "path_cache_hits": 2070,
+      "path_cache_misses": 0
+    }
+  ],
+  "prepared-lambda-ccdt-5x19-1p": [
+    {
+      "event": "setup",
+      "method": "ccdt",
+      "backend": "factored",
+      "nocc": 5,
+      "nvir": 19,
+      "workload": "complex",
+      "schedule": "fixed",
+      "repeats": 3,
+      "warmup": 1,
+      "seed": 20261210,
+      "max_cache_bytes": 16777216,
+      "profile": false,
+      "verify": false,
+      "sections": [
+        "left",
+        "prepare",
+        "prepared_left",
+        "lambda_action",
+        "pair",
+        "shared_pair"
+      ],
+      "cpu_affinity": [
+        7
+      ],
+      "energy_preference": {
+        "7": "performance"
+      },
+      "numpy": "2.5.2",
+      "opt_einsum": "3.4.0",
+      "python": "3.14.7",
+      "blas_pools": [
+        {
+          "user_api": "blas",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libopenblas",
+          "filepath": "/home/haakon/miniconda3/envs/scipy-1.18.0/lib/libopenblasp-r0.3.34.so",
+          "version": "0.3.34",
+          "threading_layer": "pthreads",
+          "architecture": "Haswell"
+        }
+      ]
+    },
+    {
+      "event": "input_integrals",
+      "samples_s": [
+        0.010431376998894848
+      ],
+      "snapshots": 1,
+      "bytes": 5317632,
+      "rss_baseline_kib": 65700,
+      "rss_peak_kib": 71604
+    },
+    {
+      "event": "amplitudes",
+      "triples_array_bytes": 13718000,
+      "lambda_snapshots": 2,
+      "all_amplitude_bytes": 41587200
+    },
+    {
+      "event": "timing",
+      "section": "left",
+      "median_s": 2.1189928890016745,
+      "samples_s": [
+        2.1168363409960875,
+        2.1189928890016745,
+        2.1504710640001576
+      ],
+      "process_cpu_samples_s": [
+        2.1165395790000003,
+        2.1186643320000007,
+        2.150122606
+      ],
+      "rss_baseline_kib": 147268,
+      "rss_peak_kib": 401684,
+      "rss_peak_growth_kib": 254416,
+      "path_cache_hits": 519,
+      "path_cache_misses": 0
+    },
+    {
+      "event": "timing",
+      "section": "prepare",
+      "median_s": 0.013848841001163237,
+      "samples_s": [
+        0.014074513004743494,
+        0.013848841001163237,
+        0.01375788300356362
+      ],
+      "process_cpu_samples_s": [
+        0.014077933000001153,
+        0.013851211999998725,
+        0.013760125999999318
+      ],
+      "rss_baseline_kib": 147272,
+      "rss_peak_kib": 173792,
+      "rss_peak_growth_kib": 26520,
+      "path_cache_hits": 42,
+      "path_cache_misses": 0
+    },
+    {
+      "event": "timing",
+      "section": "prepared_left",
+      "median_s": 2.1111384499963606,
+      "samples_s": [
+        2.1111384499963606,
+        2.1260721040016506,
+        2.100475130006089
+      ],
+      "process_cpu_samples_s": [
+        2.110765399,
+        2.125696605,
+        2.1001980199999988
+      ],
+      "rss_baseline_kib": 160672,
+      "rss_peak_kib": 416024,
+      "rss_peak_growth_kib": 255352,
+      "path_cache_hits": 477,
+      "path_cache_misses": 0
+    },
+    {
+      "event": "timing",
+      "section": "lambda_action",
+      "median_s": 2.116423637002299,
+      "samples_s": [
+        2.1213003609955194,
+        2.116423637002299,
+        2.110497439003666
+      ],
+      "process_cpu_samples_s": [
+        2.12092629,
+        2.1161465639999975,
+        2.11019357
+      ],
+      "rss_baseline_kib": 160672,
+      "rss_peak_kib": 416024,
+      "rss_peak_growth_kib": 255352,
+      "path_cache_hits": 477,
+      "path_cache_misses": 0
+    },
+    {
+      "event": "timing",
+      "section": "pair",
+      "median_s": 3.698722990004171,
+      "samples_s": [
+        3.7685664929958875,
+        3.6589759459966444,
+        3.698722990004171
+      ],
+      "process_cpu_samples_s": [
+        3.767319651000001,
+        3.6582218440000034,
+        3.6981827579999944
+      ],
+      "rss_baseline_kib": 147288,
+      "rss_peak_kib": 428404,
+      "rss_peak_growth_kib": 281116,
+      "path_cache_hits": 1272,
+      "path_cache_misses": 0,
+      "right_within_pair_samples_s": [
+        1.6727302110011806,
+        1.5974703909960226,
+        1.6208147819997976
+      ],
+      "right_within_pair_median_s": 1.6208147819997976,
+      "left_within_pair_samples_s": [
+        2.093072477997339,
+        2.05910931800463,
+        2.0747102349996567
+      ],
+      "left_within_pair_median_s": 2.0747102349996567
+    },
+    {
+      "event": "timing",
+      "section": "shared_pair",
+      "median_s": 3.6950111819969607,
+      "samples_s": [
+        3.6950111819969607,
+        3.6734235620024265,
+        3.7070551489960053
+      ],
+      "process_cpu_samples_s": [
+        3.694317780999995,
+        3.6727977239999987,
+        3.7062424860000007
+      ],
+      "rss_baseline_kib": 147292,
+      "rss_peak_kib": 425640,
+      "rss_peak_growth_kib": 278348,
+      "path_cache_hits": 1233,
+      "path_cache_misses": 0
+    }
+  ],
+  "prepared-lambda-ccsdt-pair-interleaved-5x19-1p": [
+    {
+      "event": "paired_repeat",
+      "mode": "shared",
+      "index": 0,
+      "seconds": 4.535552687004383
+    },
+    {
+      "event": "paired_repeat",
+      "mode": "separate",
+      "index": 0,
+      "seconds": 4.547335995004687
+    },
+    {
+      "event": "paired_repeat",
+      "mode": "separate",
+      "index": 1,
+      "seconds": 4.5359553810048965
+    },
+    {
+      "event": "paired_repeat",
+      "mode": "shared",
+      "index": 1,
+      "seconds": 4.544426332999137
+    },
+    {
+      "event": "paired_repeat",
+      "mode": "shared",
+      "index": 2,
+      "seconds": 4.555358833000355
+    },
+    {
+      "event": "paired_repeat",
+      "mode": "separate",
+      "index": 2,
+      "seconds": 4.632158984997659
+    },
+    {
+      "event": "paired_repeat",
+      "mode": "separate",
+      "index": 3,
+      "seconds": 4.727869906993874
+    },
+    {
+      "event": "paired_repeat",
+      "mode": "shared",
+      "index": 3,
+      "seconds": 4.714980003001983
+    }
+  ],
+  "matched-vice-cc-rccsdt-5x19-1p": [
+    {
+      "numpy": "2.5.2",
+      "pools": [
+        {
+          "user_api": "blas",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libopenblas",
+          "filepath": "/home/haakon/miniconda3/envs/scipy-1.18.0/lib/libopenblasp-r0.3.34.so",
+          "version": "0.3.34",
+          "threading_layer": "pthreads",
+          "architecture": "Haswell"
+        },
+        {
+          "user_api": "openmp",
+          "internal_api": "openmp",
+          "num_threads": 1,
+          "prefix": "libgomp",
+          "filepath": "/home/haakon/miniconda3/envs/scipy-1.18.0/lib/libgomp.so.1.0.0",
+          "version": null
+        }
+      ],
+      "affinity": [
+        7
+      ],
+      "energy_preference": {
+        "7": "performance"
+      },
+      "nocc": 5,
+      "nvir": 19,
+      "seed": 20261210,
+      "repeats": 5
+    },
+    {
+      "method": "manybody-lib",
+      "rep": "warmup",
+      "right": 2.1001079460038454,
+      "left": 2.4558532939990982,
+      "pair": 4.555961240002944,
+      "wall": 4.555965264000406
+    },
+    {
+      "method": "VICE",
+      "rep": "warmup",
+      "right": 1.2792466009996133,
+      "left": 1.480854506000469,
+      "pair": 2.7601011070000823,
+      "dress": 0.005956337001407519,
+      "right_dressed": 1.2552528320011334,
+      "right_metric": 0.018037431997072417,
+      "wall": 2.760111396004504
+    },
+    {
+      "verified": "T",
+      "max_abs_errors": [
+        3.752780664831301e-16,
+        2.3714374201337736e-16,
+        1.4719616800160392e-16
+      ]
+    },
+    {
+      "verified": "Lambda",
+      "max_abs_errors": [
+        3.4141896532565014e-16,
+        3.9739936517281115e-16,
+        1.8041124150158794e-16
+      ]
+    },
+    {
+      "method": "manybody-lib",
+      "rep": 0,
+      "right": 1.877789495003526,
+      "left": 2.3916064239965635,
+      "pair": 4.26939591900009,
+      "wall": 4.269400844001211
+    },
+    {
+      "method": "VICE",
+      "rep": 0,
+      "right": 1.2825342110008933,
+      "left": 1.5285155550009222,
+      "pair": 2.8110497660018154,
+      "dress": 0.005739154999901075,
+      "right_dressed": 1.2586735660006525,
+      "right_metric": 0.01812149000033969,
+      "wall": 2.8110584060050314
+    },
+    {
+      "method": "VICE",
+      "rep": 1,
+      "right": 1.2991337920029764,
+      "left": 1.4796684749962878,
+      "pair": 2.7788022669992642,
+      "dress": 0.0059325980037101544,
+      "right_dressed": 1.2751470540024457,
+      "right_metric": 0.018054139996820595,
+      "wall": 2.7788098839955637
+    },
+    {
+      "method": "manybody-lib",
+      "rep": 1,
+      "right": 1.8894500250025885,
+      "left": 2.403848032001406,
+      "pair": 4.2932980570039945,
+      "wall": 4.2933015519956825
+    },
+    {
+      "method": "manybody-lib",
+      "rep": 2,
+      "right": 1.967725310001697,
+      "left": 2.4516936680010986,
+      "pair": 4.4194189780027955,
+      "wall": 4.419423030005419
+    },
+    {
+      "method": "VICE",
+      "rep": 2,
+      "right": 1.293529951995879,
+      "left": 1.4747778169985395,
+      "pair": 2.7683077689944184,
+      "dress": 0.005784720997326076,
+      "right_dressed": 1.2689339799981099,
+      "right_metric": 0.018811251000443008,
+      "wall": 2.7683156709972536
+    },
+    {
+      "method": "VICE",
+      "rep": 3,
+      "right": 1.2789355709974188,
+      "left": 1.4713263580051716,
+      "pair": 2.7502619290025905,
+      "dress": 0.005481230997247621,
+      "right_dressed": 1.254597131999617,
+      "right_metric": 0.018857208000554238,
+      "wall": 2.7502701289995457
+    },
+    {
+      "method": "manybody-lib",
+      "rep": 3,
+      "right": 1.9054029830003856,
+      "left": 2.388781009998638,
+      "pair": 4.294183992999024,
+      "wall": 4.294187003004481
+    },
+    {
+      "method": "manybody-lib",
+      "rep": 4,
+      "right": 1.8991317020045244,
+      "left": 2.4056497429992305,
+      "pair": 4.304781445003755,
+      "wall": 4.304785687003459
+    },
+    {
+      "method": "VICE",
+      "rep": 4,
+      "right": 1.2696652120066574,
+      "left": 1.4737493249995168,
+      "pair": 2.743414537006174,
+      "dress": 0.005667643003107514,
+      "right_dressed": 1.2458730950020254,
+      "right_metric": 0.018124474001524504,
+      "wall": 2.7434230799990473
+    },
+    {
+      "median": "manybody-lib",
+      "right": 1.8991317020045244,
+      "left": 2.403848032001406,
+      "pair": 4.294183992999024,
+      "wall": 4.294187003004481
+    },
+    {
+      "median": "VICE",
+      "right": 1.2825342110008933,
+      "left": 1.4747778169985395,
+      "pair": 2.7683077689944184,
+      "dress": 0.005739154999901075,
+      "right_dressed": 1.2586735660006525,
+      "right_metric": 0.018124474001524504,
+      "wall": 2.7683156709972536
+    },
+    {
+      "cpu_activity": "cpu0",
+      "busy_pct": 3.5142242409753766
+    },
+    {
+      "cpu_activity": "cpu1",
+      "busy_pct": 1.3411764705882352
+    },
+    {
+      "cpu_activity": "cpu2",
+      "busy_pct": 3.2242769084874348
+    },
+    {
+      "cpu_activity": "cpu3",
+      "busy_pct": 2.439596528266479
+    },
+    {
+      "cpu_activity": "cpu4",
+      "busy_pct": 5.894886363636363
+    },
+    {
+      "cpu_activity": "cpu5",
+      "busy_pct": 0.5383895131086143
+    },
+    {
+      "cpu_activity": "cpu6",
+      "busy_pct": 0.303951367781155
+    },
+    {
+      "cpu_activity": "cpu7",
+      "busy_pct": 100.0
+    },
+    {
+      "cpu_activity": "cpu8",
+      "busy_pct": 3.881439661256175
+    },
+    {
+      "cpu_activity": "cpu9",
+      "busy_pct": 4.109910756223579
+    },
+    {
+      "cpu_activity": "cpu10",
+      "busy_pct": 3.4369114877589455
+    },
+    {
+      "cpu_activity": "cpu11",
+      "busy_pct": 2.741973283337239
+    }
+  ],
+  "matched-vice-cc-rccsdt-5x19-2p": [
+    {
+      "numpy": "2.5.2",
+      "pools": [
+        {
+          "user_api": "blas",
+          "internal_api": "openblas",
+          "num_threads": 2,
+          "prefix": "libopenblas",
+          "filepath": "/home/haakon/miniconda3/envs/scipy-1.18.0/lib/libopenblasp-r0.3.34.so",
+          "version": "0.3.34",
+          "threading_layer": "pthreads",
+          "architecture": "Haswell"
+        },
+        {
+          "user_api": "openmp",
+          "internal_api": "openmp",
+          "num_threads": 2,
+          "prefix": "libgomp",
+          "filepath": "/home/haakon/miniconda3/envs/scipy-1.18.0/lib/libgomp.so.1.0.0",
+          "version": null
+        }
+      ],
+      "affinity": [
+        4,
+        7
+      ],
+      "energy_preference": {
+        "4": "performance",
+        "7": "performance"
+      },
+      "nocc": 5,
+      "nvir": 19,
+      "seed": 20261210,
+      "repeats": 5
+    },
+    {
+      "method": "manybody-lib",
+      "rep": "warmup",
+      "right": 1.5020509749956545,
+      "left": 2.1194255619993783,
+      "pair": 3.621476536995033,
+      "wall": 3.6214810680030496
+    },
+    {
+      "method": "VICE",
+      "rep": "warmup",
+      "right": 1.1851812879976933,
+      "left": 1.3057559640001273,
+      "pair": 2.4909372519978206,
+      "dress": 0.0041426479947404005,
+      "right_dressed": 1.163085078005679,
+      "right_metric": 0.017953561997273937,
+      "wall": 2.4909480870046536
+    },
+    {
+      "verified": "T",
+      "max_abs_errors": [
+        3.7238012298709097e-16,
+        2.242025235105681e-16,
+        1.6262049547602305e-16
+      ]
+    },
+    {
+      "verified": "Lambda",
+      "max_abs_errors": [
+        3.252409909520461e-16,
+        3.895680680159941e-16,
+        1.6711069443220836e-16
+      ]
+    },
+    {
+      "method": "manybody-lib",
+      "rep": 0,
+      "right": 1.2581663009987096,
+      "left": 1.9973231420008233,
+      "pair": 3.255489442999533,
+      "wall": 3.2554943520008237
+    },
+    {
+      "method": "VICE",
+      "rep": 0,
+      "right": 1.205621978995623,
+      "left": 1.3346702740018372,
+      "pair": 2.5402922529974603,
+      "dress": 0.0034786979958880693,
+      "right_dressed": 1.1832509939995361,
+      "right_metric": 0.01889228700019885,
+      "wall": 2.5403026480053086
+    },
+    {
+      "method": "VICE",
+      "rep": 1,
+      "right": 1.2494916540017584,
+      "left": 1.4078148949993192,
+      "pair": 2.6573065490010777,
+      "dress": 0.003682167000079062,
+      "right_dressed": 1.2267417320035747,
+      "right_metric": 0.019067754998104647,
+      "wall": 2.6573155480000423
+    },
+    {
+      "method": "manybody-lib",
+      "rep": 1,
+      "right": 1.4372911730024498,
+      "left": 2.196150777999719,
+      "pair": 3.633441951002169,
+      "wall": 3.633446459993138
+    },
+    {
+      "method": "manybody-lib",
+      "rep": 2,
+      "right": 1.4411347519999254,
+      "left": 2.187824931999785,
+      "pair": 3.6289596839997103,
+      "wall": 3.6289643499985687
+    },
+    {
+      "method": "VICE",
+      "rep": 2,
+      "right": 1.2912514340059715,
+      "left": 1.4189900059936917,
+      "pair": 2.7102414399996633,
+      "dress": 0.003941627001040615,
+      "right_dressed": 1.2680744610042893,
+      "right_metric": 0.019235346000641584,
+      "wall": 2.7102511470002355
+    },
+    {
+      "method": "VICE",
+      "rep": 3,
+      "right": 1.2868263259952073,
+      "left": 1.4330617770028766,
+      "pair": 2.719888102998084,
+      "dress": 0.0038080969970906153,
+      "right_dressed": 1.2636649429987301,
+      "right_metric": 0.01935328599938657,
+      "wall": 2.7198990559991216
+    },
+    {
+      "method": "manybody-lib",
+      "rep": 3,
+      "right": 1.418686806995538,
+      "left": 2.1904504010017263,
+      "pair": 3.6091372079972643,
+      "wall": 3.609141169996292
+    },
+    {
+      "method": "manybody-lib",
+      "rep": 4,
+      "right": 1.4205772150016855,
+      "left": 2.193231178993301,
+      "pair": 3.6138083939949865,
+      "wall": 3.6138131160041667
+    },
+    {
+      "method": "VICE",
+      "rep": 4,
+      "right": 1.2913695789975463,
+      "left": 1.413158809999004,
+      "pair": 2.7045283889965503,
+      "dress": 0.003893435001373291,
+      "right_dressed": 1.2681132969955797,
+      "right_metric": 0.01936284700059332,
+      "wall": 2.7045368410035735
+    },
+    {
+      "median": "manybody-lib",
+      "right": 1.4205772150016855,
+      "left": 2.1904504010017263,
+      "pair": 3.6138083939949865,
+      "wall": 3.6138131160041667
+    },
+    {
+      "median": "VICE",
+      "right": 1.2868263259952073,
+      "left": 1.413158809999004,
+      "pair": 2.7045283889965503,
+      "dress": 0.0038080969970906153,
+      "right_dressed": 1.2636649429987301,
+      "right_metric": 0.019235346000641584,
+      "wall": 2.7045368410035735
+    },
+    {
+      "cpu_activity": "cpu0",
+      "busy_pct": 4.825291181364393
+    },
+    {
+      "cpu_activity": "cpu1",
+      "busy_pct": 0.7816711590296496
+    },
+    {
+      "cpu_activity": "cpu2",
+      "busy_pct": 3.6422941016580594
+    },
+    {
+      "cpu_activity": "cpu3",
+      "busy_pct": 0.7537012113055181
+    },
+    {
+      "cpu_activity": "cpu4",
+      "busy_pct": 91.55913978494624
+    },
+    {
+      "cpu_activity": "cpu5",
+      "busy_pct": 0.32249395323837676
+    },
+    {
+      "cpu_activity": "cpu6",
+      "busy_pct": 0.51034112275047
+    },
+    {
+      "cpu_activity": "cpu7",
+      "busy_pct": 100.0
+    },
+    {
+      "cpu_activity": "cpu8",
+      "busy_pct": 5.390032502708559
+    },
+    {
+      "cpu_activity": "cpu9",
+      "busy_pct": 5.977819853935624
+    },
+    {
+      "cpu_activity": "cpu10",
+      "busy_pct": 5.5359565807327
+    },
+    {
+      "cpu_activity": "cpu11",
+      "busy_pct": 4.5626349892008635
+    }
+  ],
+  "matched-vice-cc-rccsdt-5x19-4p": [
+    {
+      "numpy": "2.5.2",
+      "pools": [
+        {
+          "user_api": "blas",
+          "internal_api": "openblas",
+          "num_threads": 4,
+          "prefix": "libopenblas",
+          "filepath": "/home/haakon/miniconda3/envs/scipy-1.18.0/lib/libopenblasp-r0.3.34.so",
+          "version": "0.3.34",
+          "threading_layer": "pthreads",
+          "architecture": "Haswell"
+        },
+        {
+          "user_api": "openmp",
+          "internal_api": "openmp",
+          "num_threads": 4,
+          "prefix": "libgomp",
+          "filepath": "/home/haakon/miniconda3/envs/scipy-1.18.0/lib/libgomp.so.1.0.0",
+          "version": null
+        }
+      ],
+      "affinity": [
+        0,
+        2,
+        4,
+        7
+      ],
+      "energy_preference": {
+        "0": "performance",
+        "2": "performance",
+        "4": "performance",
+        "7": "performance"
+      },
+      "nocc": 5,
+      "nvir": 19,
+      "seed": 20261210,
+      "repeats": 5
+    },
+    {
+      "method": "manybody-lib",
+      "rep": "warmup",
+      "right": 1.4546964679975645,
+      "left": 2.198366750999412,
+      "pair": 3.6530632189969765,
+      "wall": 3.6530681350050145
+    },
+    {
+      "method": "VICE",
+      "rep": "warmup",
+      "right": 1.3785778439996648,
+      "left": 1.4442714559991146,
+      "pair": 2.8228492999987793,
+      "dress": 0.0031196880008792505,
+      "right_dressed": 1.3545495469952584,
+      "right_metric": 0.02090860900352709,
+      "wall": 2.822861346001446
+    },
+    {
+      "verified": "T",
+      "max_abs_errors": [
+        3.7238012298709097e-16,
+        2.633125101432526e-16,
+        1.4392978831470295e-16
+      ]
+    },
+    {
+      "verified": "Lambda",
+      "max_abs_errors": [
+        3.50328254221775e-16,
+        3.895680680159941e-16,
+        1.5515838457795457e-16
+      ]
+    },
+    {
+      "method": "manybody-lib",
+      "rep": 0,
+      "right": 1.2682465109974146,
+      "left": 2.166240741004003,
+      "pair": 3.434487252001418,
+      "wall": 3.434492632004549
+    },
+    {
+      "method": "VICE",
+      "rep": 0,
+      "right": 1.3799865480032167,
+      "left": 1.3986451259988826,
+      "pair": 2.7786316740020993,
+      "dress": 0.003068657999392599,
+      "right_dressed": 1.3568009310038178,
+      "right_metric": 0.020116959000006318,
+      "wall": 2.778643566001847
+    },
+    {
+      "method": "VICE",
+      "rep": 1,
+      "right": 1.3559646930007148,
+      "left": 1.4064384590019472,
+      "pair": 2.762403152002662,
+      "dress": 0.002681353005755227,
+      "right_dressed": 1.3328297289990587,
+      "right_metric": 0.020453610995900817,
+      "wall": 2.7624141269989195
+    },
+    {
+      "method": "manybody-lib",
+      "rep": 1,
+      "right": 1.1973299800010864,
+      "left": 2.153690542996628,
+      "pair": 3.3510205229977146,
+      "wall": 3.3510250590043142
+    },
+    {
+      "method": "manybody-lib",
+      "rep": 2,
+      "right": 1.20924536199891,
+      "left": 2.172522326000035,
+      "pair": 3.381767687998945,
+      "wall": 3.3817724809996434
+    },
+    {
+      "method": "VICE",
+      "rep": 2,
+      "right": 1.3649208589995396,
+      "left": 1.4486209180031437,
+      "pair": 2.8135417770026834,
+      "dress": 0.0027158540033269674,
+      "right_dressed": 1.3421240449970355,
+      "right_metric": 0.02008095999917714,
+      "wall": 2.8135520340001676
+    },
+    {
+      "method": "VICE",
+      "rep": 3,
+      "right": 1.3540277499996591,
+      "left": 1.4096101690010983,
+      "pair": 2.7636379190007574,
+      "dress": 0.0026568009998300113,
+      "right_dressed": 1.3312801240026602,
+      "right_metric": 0.020090824997168966,
+      "wall": 2.763648632004333
+    },
+    {
+      "method": "manybody-lib",
+      "rep": 3,
+      "right": 1.1875732019980205,
+      "left": 2.1525958639977034,
+      "pair": 3.340169065995724,
+      "wall": 3.3401736990053905
+    },
+    {
+      "method": "manybody-lib",
+      "rep": 4,
+      "right": 1.2069155280041741,
+      "left": 2.145525567997538,
+      "pair": 3.352441096001712,
+      "wall": 3.3524459920008667
+    },
+    {
+      "method": "VICE",
+      "rep": 4,
+      "right": 1.357281131997297,
+      "left": 1.4094958510031574,
+      "pair": 2.7667769830004545,
+      "dress": 0.0027961250016232952,
+      "right_dressed": 1.3343049109971616,
+      "right_metric": 0.020180095998512115,
+      "wall": 2.7667871310040937
+    },
+    {
+      "median": "manybody-lib",
+      "right": 1.2069155280041741,
+      "left": 2.153690542996628,
+      "pair": 3.352441096001712,
+      "wall": 3.3524459920008667
+    },
+    {
+      "median": "VICE",
+      "right": 1.357281131997297,
+      "left": 1.4094958510031574,
+      "pair": 2.7667769830004545,
+      "dress": 0.0027158540033269674,
+      "right_dressed": 1.3343049109971616,
+      "right_metric": 0.020116959000006318,
+      "wall": 2.7667871310040937
+    },
+    {
+      "cpu_activity": "cpu0",
+      "busy_pct": 90.35205589895189
+    },
+    {
+      "cpu_activity": "cpu1",
+      "busy_pct": 2.5391680172879525
+    },
+    {
+      "cpu_activity": "cpu2",
+      "busy_pct": 93.7483230480279
+    },
+    {
+      "cpu_activity": "cpu3",
+      "busy_pct": 2.071563088512241
+    },
+    {
+      "cpu_activity": "cpu4",
+      "busy_pct": 90.68206229860365
+    },
+    {
+      "cpu_activity": "cpu5",
+      "busy_pct": 2.9277464410421703
+    },
+    {
+      "cpu_activity": "cpu6",
+      "busy_pct": 1.318622174381055
+    },
+    {
+      "cpu_activity": "cpu7",
+      "busy_pct": 87.09417762275288
+    },
+    {
+      "cpu_activity": "cpu8",
+      "busy_pct": 7.18351856871781
+    },
+    {
+      "cpu_activity": "cpu9",
+      "busy_pct": 6.773232186399349
+    },
+    {
+      "cpu_activity": "cpu10",
+      "busy_pct": 7.305812058663769
+    },
+    {
+      "cpu_activity": "cpu11",
+      "busy_pct": 6.2854059886700835
+    }
+  ]
+}

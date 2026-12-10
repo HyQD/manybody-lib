@@ -10,7 +10,7 @@ import itertools
 from ..expressions import Expression, Term
 from ..indices import Index, occupied, virtual
 from ..operators import OneBodyOperator, OperatorWord
-from ..presentation import permute_expression
+from ..presentation import _replace_term_indices, permute_expression
 from ..scalars import ExactScalar
 from ..tensors import Tensor, TensorSymbol, simultaneous_column_symmetries
 from .hjo import (
@@ -428,10 +428,10 @@ def _apply_class_function(
             index: occupied_indices[permutation[position]]
             for position, index in enumerate(occupied_indices)
         }
-        permuted = permute_expression(expression, substitutions)
+        scale = weights[_cycles(permutation)]
         terms.extend(
-            term.scale(weights[_cycles(permutation)])
-            for term in permuted
+            _replace_term_indices(term, substitutions).scale(scale)
+            for term in expression
         )
     return Expression.from_terms(terms)
 
