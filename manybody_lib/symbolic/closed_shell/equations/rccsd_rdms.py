@@ -25,7 +25,7 @@ _BARE_ONE_ELECTRON = TensorSymbol("h", rank=2, upper_count=1)
 
 @dataclass(frozen=True, slots=True)
 class RCCSDRDMs:
-    """Full spin-summed densities in creation-first spatial index order."""
+    """Spin-summed density blocks in creation-first spatial index order."""
 
     one_body: tuple[RDMBlock, ...]
     two_body: tuple[RDMBlock, ...]
@@ -62,7 +62,10 @@ def derive_rccsd_rdms() -> RCCSDRDMs:
 def _lagrangian_in_bare_integrals() -> Expression:
     """Substitute the closed-shell definitions of f and E_ref into L."""
 
-    lagrangian = derive_rccsd_left("ccsd").lagrangian
+    return _substitute_bare_integrals(derive_rccsd_left("ccsd").lagrangian)
+
+
+def _substitute_bare_integrals(lagrangian: Expression) -> Expression:
     terms = []
     # The scalar terms have canonical i0, i1, ... dummies. The substitution
     # dummies can be attached before the whole term is canonicalized again.
@@ -100,9 +103,16 @@ def _lagrangian_in_bare_integrals() -> Expression:
 def _rdm_from_integral_derivatives(indices: tuple[Index, ...]) -> Expression:
     """Check a density component by differentiating the bare-integral Lagrangian."""
 
-    lagrangian = _lagrangian_in_bare_integrals()
+    return _density_integral_derivative(
+        _lagrangian_in_bare_integrals(), _BARE_ONE_ELECTRON, indices
+    )
+
+
+def _density_integral_derivative(
+    lagrangian: Expression, one_electron: TensorSymbol, indices: tuple[Index, ...]
+) -> Expression:
     if len(indices) == 2:
-        return _tensor_derivative(lagrangian, _BARE_ONE_ELECTRON, indices)
+        return _tensor_derivative(lagrangian, one_electron, indices)
 
     p, q, r, s = indices
     # The 1/2 in the spatial Hamiltonian converts the exchange average

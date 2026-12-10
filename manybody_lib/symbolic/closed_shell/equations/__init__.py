@@ -19,6 +19,12 @@ from .rdm import (
 )
 from .rccsd_rdms import RCCSDRDMs, derive_rccsd_rdms
 from .rccsd_factorization import RCCSDFactorization, factor_rccsd
+from .rccsdt import (
+    RCCSDTLeftResiduals,
+    RCCSDTRightResiduals,
+    derive_rccsdt_left,
+    derive_rccsdt_right,
+)
 from .matthews import (
     DerivationMeasurement,
     MatthewsRDMs,
@@ -33,6 +39,9 @@ from .matthews import (
     matthews_triples_permutation_definitions,
     matthews_two_rdms_to_latex,
 )
+
+from .rccsdt_factorization import RCCSDTFactorization, factor_rccsdt
+from .rccsdt_rdms import derive_rccsdt_rdms, verify_rccsdt_rdms
 
 from .one_body import (
     ONE_BODY, ONE_BODY_REFERENCE, build_normal_ordered_one_body,
@@ -72,6 +81,9 @@ __all__ = [
     "RCCSDFactorization",
     "RCCSDRDMs",
     "RCCSDRightResiduals",
+    "RCCSDTFactorization",
+    "RCCSDTLeftResiduals",
+    "RCCSDTRightResiduals",
     "RightSigmaVector",
     "SymbolicQuotient",
     "derive_ci_rdms",
@@ -84,7 +96,12 @@ __all__ = [
     "derive_rccsd_left",
     "derive_rccsd_rdms",
     "factor_rccsd",
+    "factor_rccsdt",
     "derive_rccsd_right",
+    "derive_rccsdt_left",
+    "derive_rccsdt_right",
+    "derive_rccsdt_rdms",
+    "verify_rccsdt_rdms",
     "derive_two_rdm_block",
     "matthews_one_rdms_to_latex",
     "normalize_by_norm",

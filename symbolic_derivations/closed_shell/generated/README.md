@@ -134,3 +134,137 @@ python symbolic_derivations/closed_shell/generate_rccsd_factored.py \
 Compile `closed_shell_ccsd_expressions.tex` with
 `latexmk -pdf closed_shell_ccsd_expressions.tex` from
 `symbolic_derivations/closed_shell`.
+
+
+## Expanded closed-shell CCSDT and CCDT residuals
+
+The RCCSDT and RCCDT fragments give the total electronic energy, the CC
+Lagrangian, and the projected right and left equations in the original
+spatial integrals $f$ and $u$. The RCCSDT expressions include explicit
+singles. RCCDT uses only the doubles and triples operators and projections.
+The left equations are derivatives of the bilinear Lagrangian at arbitrary
+amplitudes. [Triples normalization and projection conventions](../../../dev/closed_shell_cc_triples_conventions.md)
+
+A two-body Hamiltonian has excitation grade at least $-2$. Each $T_3$
+commutator raises the grade by three. In the sectors through triples,
+$\bar H$ is therefore the lower-rank BCH transform plus its single
+commutator with $T_3$. Only grades zero and below of the lower-rank
+transform can enter that correction. The energy and the triples-free
+singles and doubles projections use the existing RCCSD or RCCD equations.
+
+Run either command from the repository root.
+
+```console
+python symbolic_derivations/closed_shell/generate_rccsdt.py \
+  --method ccsdt --output-dir symbolic_derivations/closed_shell/generated
+python symbolic_derivations/closed_shell/generate_rccsdt.py \
+  --method ccdt --output-dir symbolic_derivations/closed_shell/generated
+```
+
+Use `--verify-commutator` to compare the Lagrangian derivatives with the
+independent projected BCH transform of each bare commutator. Use
+`--profile-json PATH` to record elapsed derivation time, peak resident
+memory, and canonical term counts, or `--section right` or `--section left`
+to generate a single side. The LaTeX fragments use `align` environments.
+A document including them can enable page breaks with `\allowdisplaybreaks`.
+
+The archived run records wall time, peak memory, and terms by sector.
+A separate RCCDT sample tracks growth from the retained BCH expressions
+to the scalar triples projection and identifies canonicalization as the
+dominant cost. [Derivation profile](../../../dev/closed_shell_cc_triples_residual_profile.json)
+
+
+## Expanded closed-shell CCSDT and CCDT density matrices
+
+The RCCSDT and RCCDT density fragments give all four spin-summed 1-RDM
+blocks and ten independent 2-RDM blocks in the original spatial basis.
+They include the reference contributions. Recover the other 2-RDM blocks
+by simultaneous electron exchange,
+$\Gamma^{rs}_{pq}=\Gamma^{sr}_{qp}$. Both orientations of the one-body
+mixed block and of the two-body creation and annihilation groups are
+retained because $T$ and $\Lambda$ are independent.
+
+The full blocks use the connected BCH transforms of $E^p_q$ and
+$e^{pq}_{rs}$. The independent check substitutes the bare one- and two-body
+integrals into the CC Lagrangian before differentiating it. This yields
+$\mathcal L=h^p_q\gamma^q_p+\tfrac12u^{pq}_{rs}\Gamma^{rs}_{pq}$ at arbitrary
+trial amplitudes. For reference-normal-ordered densities, differentiate
+in $f$ and $u$ with $E_{\rm ref}$ held fixed. The full and normal-ordered
+contractions therefore agree after the reference energy is included in the
+normal-ordered expression. [Density conventions](../../../dev/closed_shell_cc_triples_conventions.md#hamiltonian-and-density-order)
+
+Run from the repository root.
+
+```console
+python symbolic_derivations/closed_shell/generate_rccsdt_rdms.py \
+  --method ccsdt --output-dir symbolic_derivations/closed_shell/generated
+python symbolic_derivations/closed_shell/generate_rccsdt_rdms.py \
+  --method ccdt --output-dir symbolic_derivations/closed_shell/generated
+```
+
+Use `--normal-ordered` to emit the reference-normal-ordered blocks or
+`--verify-derivatives` to compare every full block with the corresponding
+bare-integral derivative. [RCCSDT 1-RDM](rccsdt_one_rdm.tex) · [RCCSDT 2-RDM](rccsdt_two_rdm.tex) · [RCCDT 1-RDM](rccdt_one_rdm.tex) · [RCCDT 2-RDM](rccdt_two_rdm.tex)
+
+
+## Expanded numerical RCCSDT and RCCDT contractions
+
+The expanded numerical kernels use the reference Fock matrix and dense
+creation-first spatial integrals. For RCCSDT the right inputs are
+`t1, t2, t3` and the independent left multipliers are `l1, l2, l3`.
+RCCDT uses `t2, t3` and `l2, l3`. In both methods the numerical amplitudes
+and residuals have virtual axes first. Use `normal_ordered=True` for the
+reference-normal-ordered densities. [Triples normalization](../../../dev/closed_shell_cc_triples_conventions.md)
+
+Regenerate both methods’ contraction specifications from the symbolic
+derivations with
+
+```console
+python symbolic_derivations/closed_shell/generate_rccsdt_contractions.py
+```
+
+The `rhs_t_ref` and `rhs_l_ref` modules implement the expanded
+contractions for regression comparisons.
+
+
+## Factored closed-shell CCSDT and CCDT expressions
+
+The shared intermediate dictionary contains the RCCSD blocks and the
+additional Hamiltonian and partial-density contractions for triples.
+The generator uses singles-dressed integrals and checks every factored
+residual against the expanded equations in the original basis.
+It also verifies the RCCDT specialization after expansion. The RCCDT
+working equations contain doubles and triples residuals only.
+
+Regenerate the factored fragments from the repository root.
+
+```console
+python symbolic_derivations/closed_shell/generate_rccsdt_factored.py
+```
+
+Compile `closed_shell_ccsdt_expressions.tex` with
+`latexmk -pdf closed_shell_ccsdt_expressions.tex` from
+`symbolic_derivations/closed_shell`. The document includes the comparison
+with Matthews, the full density blocks, and the expanded original-basis
+residuals in its appendices. [LaTeX source](../closed_shell_ccsdt_expressions.tex) · [Compiled document](../closed_shell_ccsdt_expressions.pdf)
+
+
+
+## Factorized numerical RCCSDT and RCCDT contractions
+
+The public `rhs_t` and `rhs_l` modules evaluate the factorized schedules
+in each method's `_intermediate_specs.py`. The schedules take the original
+spatial integrals and explicit singles for RCCSDT. They retain the
+doubles and triples permutation groups. The numerical four-virtual ladder
+contracts the bare integral in tiles. The left schedule factors weighted
+amplitude permutations and uses a shared four-virtual partial density, which
+is evaluated in slabs when its full shape exceeds the workspace limit.
+RCCDT has only doubles and triples residuals.
+
+Regenerate the numerical schedules from the repository root.
+
+```console
+python symbolic_derivations/closed_shell/generate_rccsdt_optimized_contractions.py
+```
+
+[Kernel benchmark and reproduction commands](../../../dev/closed_shell_cc_triples_benchmark.md)

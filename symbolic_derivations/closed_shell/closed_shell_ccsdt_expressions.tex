@@ -1,0 +1,387 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\allowdisplaybreaks[4]
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+\numberwithin{equation}{section}
+\newcommand{\eref}{E_{\rm ref}}
+\newcommand{\refstate}{\Phi_0}
+\title{Closed-Shell CCSDT and CCDT Algebraic Expressions}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\tableofcontents
+
+\section{Hamiltonian and amplitudes}
+
+The orthonormal spatial orbitals may be complex and noncanonical.
+Indices $i,j,k,\ldots$ are occupied and $a,b,c,\ldots$ are virtual.
+Indices $p,q,r,s,\ldots$ span the spatial orbital basis. Repeated orbital
+indices are summed. Define
+\begin{align}
+ E^p_q &= \sum_\sigma a^\dagger_{p\sigma}a_{q\sigma},\\
+ e^{pq}_{rs} &= E^p_r E^q_s-\delta_{qr}E^p_s
+   =\sum_{\sigma\tau}a^\dagger_{p\sigma}a^\dagger_{q\tau}
+                    a_{s\tau}a_{r\sigma}.
+\end{align}
+The spatial integrals $u^{pq}_{rs}=\langle pq|\hat w|rs\rangle$ use
+physicists' order and obey $u^{pq}_{rs}=u^{qp}_{sr}$.
+Define $\ell^{pq}_{rs}=2u^{pq}_{rs}-u^{pq}_{sr}$. With braces for
+reference normal ordering,
+\begin{align}
+ H&=h^p_qE^p_q+\tfrac12u^{pq}_{rs}e^{pq}_{rs}
+   =\eref+f^p_q\{E^p_q\}+\tfrac12u^{pq}_{rs}\{e^{pq}_{rs}\},\\
+ f^p_q&=h^p_q+\sum_i\ell^{pi}_{qi},&
+ \eref&=2\sum_i h^i_i+\sum_{ij}\ell^{ij}_{ij}.
+\end{align}
+The reference energy is electronic. Both occupied--virtual Fock blocks
+are retained.
+
+For rank $r$, let $A=(a_1,\ldots,a_r)$ and $I=(i_1,\ldots,i_r)$.
+The raw excitation and de-excitation operators are
+$X_I^A=\prod_{s=1}^r E^{a_s}_{i_s}$ and
+$Z_A^I=\prod_{s=1}^r E^{i_s}_{a_s}$.
+The reference metric $G_r$ acts on arrays symmetric under simultaneous
+permutations of the columns $(a_s,i_s)$. With $P_\pi$ permuting occupied
+slots alone,
+\begin{align}
+ G_1 &= 2,\qquad G_2=4-2P_{(12)},\\
+ G_3 &= 8-4\sum_{\pi\ {\rm transposition}}P_\pi
+            +2\sum_{\pi\ {\rm 3\text{-}cycle}}P_\pi,\\
+ G_3^+ &= \tfrac{17}{144}
+           -\tfrac{1}{144}\sum_{\pi\ {\rm transposition}}P_\pi
+           -\tfrac{7}{144}\sum_{\pi\ {\rm 3\text{-}cycle}}P_\pi .
+\end{align}
+Here $Y_A^I=(G_r^+Z)_A^I$ is the dual, with $G_r^+=G_r^{-1}$ for
+$r=1,2$, which gives the HJO duals \cite{hjo2000}.
+The triples representative is selected by
+$G_3^+G_3=1-\frac16\sum_{\pi\in S_3}P_\pi$ \cite{matthews2014}.
+Define
+\begin{equation}
+ T_r=\frac1{r!}\sum_{AI}t_I^A X_I^A,\qquad
+ \Lambda_r=\frac1{r!}\sum_{AI}\lambda_A^I Y_A^I .
+\end{equation}
+The sums include repeated spatial labels with their permutation
+multiplicities. The $\lambda$ arrays are independent of $t$ and the
+pairing is bilinear. Numerical storage is virtual-first on both sides.
+RCCSDT retains ranks $1,2,3$ in both operators, and RCCDT retains
+ranks $2,3$.
+
+\section{Energy, residuals, and densities}
+
+Write $\bar H=e^{-T}He^T$. The states $e^T|\Phi_0\rangle$ and
+$\langle\Phi_0|(1+\Lambda)e^{-T}$ have unit overlap. The electronic
+energy, right projections, and left derivatives are
+\begin{align}
+ E_{\rm CC} &= \langle\Phi_0|\bar H|\Phi_0\rangle
+      =\eref+2f^i_a t_i^a+\ell^{ij}_{ab}\tau^{ab}_{ij},
+       &\tau^{ab}_{ij}&=t^{ab}_{ij}+t_i^a t_j^b,\\
+ R_{r,I}^A &= \langle\Phi_0|Y_A^I\bar H|\Phi_0\rangle,\\
+ L_{r,A}^I &= \langle\Phi_0|(1+\Lambda)[\bar H,X_I^A]|\Phi_0\rangle .
+\end{align}
+The Lagrangian is
+\begin{align}
+ \mathcal L&=\langle\Phi_0|(1+\Lambda)\bar H|\Phi_0\rangle
+      =E_{\rm CC}+\sum_{r,AI}\frac{\lambda_A^I R_{r,I}^A}{r!},\\
+ \delta\mathcal L&=\sum_{r,AI}
+     \frac{\delta\lambda_A^I R_{r,I}^A+L_{r,A}^I\delta t_I^A}{r!}.
+\end{align}
+The variations are in the physical coordinates at fixed integrals.
+The raw excitation supplies the derivative on the left.
+
+The 1- and 2-RDMs in the original basis are
+\begin{align}
+ \gamma^q_p &= \langle\Phi_0|(1+\Lambda)e^{-T}E^p_qe^T|\Phi_0\rangle,\\
+ \Gamma^{rs}_{pq}
+ &= \langle\Phi_0|(1+\Lambda)e^{-T}e^{pq}_{rs}e^T|\Phi_0\rangle .
+\end{align}
+The full RDMs include the reference contributions and satisfy
+$\mathcal L=h^p_q\gamma^q_p+\frac12u^{pq}_{rs}\Gamma^{rs}_{pq}$.
+Both orientations of the mixed blocks are retained. Simultaneous
+electron exchange gives $\Gamma^{rs}_{pq}=\Gamma^{sr}_{qp}$.
+With $P^q_p$ the occupied projector and $\gamma_{\rm N},\Gamma_{\rm N}$
+the reference-normal-ordered densities,
+\begin{align}
+ \gamma^q_p&=\gamma_{{\rm N},p}^q+2P^q_p,\\
+ \Gamma^{rs}_{pq}&=\Gamma_{{\rm N},pq}^{rs}
+     +4P^r_pP^s_q-2P^s_pP^r_q
+     +2P^r_p\gamma_{{\rm N},q}^s+2P^s_q\gamma_{{\rm N},p}^r
+     -P^s_p\gamma_{{\rm N},q}^r-P^r_q\gamma_{{\rm N},p}^s.
+\end{align}
+
+\section{Singles dressing and shared intermediates}
+
+Let $K^a_i=t_i^a$ be the only nonzero block of $K$ and set
+$A_1=1-K$, $B_1=1+K$. As $K^2=0$, $A_1B_1=1$.
+The pure excitation clusters commute, so
+\begin{equation}
+ \bar H=e^{-(T_2+T_3)}\widetilde H e^{T_2+T_3},
+ \qquad \widetilde H=e^{-T_1}He^{T_1}.
+\end{equation}
+Capital indices also span the full spatial basis.
+The triangular factors give the following expansion in the original
+integrals, where $J^P_Q=\sum_{ia}\ell^{Pi}_{Qa}t_i^a$:
+\begin{align}
+ \widetilde h^p_q&=(\delta^p_P-K^p_P)h^P_Q(\delta^Q_q+K^Q_q),\\
+ \widetilde u^{pq}_{rs}&=
+  (\delta^p_P-K^p_P)(\delta^q_Q-K^q_Q)
+  u^{PQ}_{RS}(\delta^R_r+K^R_r)(\delta^S_s+K^S_s),\\
+ \widetilde f^p_q&=f^p_q+J^p_q+(f^p_Q+J^p_Q)K^Q_q
+                 -K^p_P(f^P_q+J^P_q)-K^p_P(f^P_Q+J^P_Q)K^Q_q,\\
+ \widetilde E_0&=\eref+2f^i_a t_i^a+\ell^{ij}_{ab}t_i^a t_j^b .
+\end{align}
+The Fock formula follows by normal ordering $\widetilde h,\widetilde u$
+at the same reference. The contraction uses $B_1 P A_1=P+K$.
+In the two-body expansion, select any subset of the four slots.
+At a selected creation slot replace a virtual label $a$ by an
+occupied dummy $i$ and attach $-t_i^a$. At a selected annihilation slot
+replace an occupied label $i$ by a virtual dummy $a$ and attach $+t_i^a$.
+Leave the other labels fixed and include the empty subset. Selections
+with incompatible spaces contribute zero. For example,
+\begin{align}
+ \widetilde u^{mn}_{ej}&=u^{mn}_{ej}+u^{mn}_{ef}t_j^f,\\
+ \widetilde u^{ab}_{ef}
+   &=u^{ab}_{ef}-t_m^a u^{mb}_{ef}-t_m^b u^{am}_{ef}
+     +t_m^a t_n^b u^{mn}_{ef}.
+\end{align}
+The left singles derivative includes the dependence of the dressed
+tensors on $t_1$. For RCCDT the same formulas specialize to $K=0$.
+
+Write $H_g$ for the grade-$g$ sector of $\widetilde H$.
+Excitation grade is the change in virtual occupation number.
+The Hamiltonian-like combinations needed by the right triples are
+\begin{align}
+ K_0 &= H_0+[H_{-2},T_2],\\
+ K_1 &= H_1+\tfrac12[H_{-1},T_2],\\
+ R_3 &= \Pi_3\bigl([K_1,T_2]+[K_0,T_3]\bigr),
+\end{align}
+where $\Pi_r$ takes the rank-$r$ dual projection. The corrections to
+the lower-rank RCCSD right equations are
+$\Delta R_1=\Pi_1[H_{-2},T_3]$ and
+$\Delta R_2=\Pi_2[H_{-1},T_3]$. The lowest Hamiltonian grade is $-2$,
+so two $T_3$ insertions cannot contribute through rank three. The
+one-body through three-body terms in $K_0$ and $K_1$ motivate the
+Hamiltonian-like groups below.
+
+The verified RCCSD intermediates supply the lower-rank energy and
+residual contributions. The additional groups are extracted from
+contraction graphs of the expanded triples corrections. On the
+Hamiltonian side the numbered two-slot $F$ blocks and four- or
+six-slot $W$ blocks collect a Hamiltonian factor with right
+amplitudes. On the density side, the numbered two-slot $D$ and four-
+or six-slot $\Gamma$ blocks collect contractions of right amplitudes
+with one multiplier. Other factors stay in the residual. Each
+intermediate is defined by its displayed contractions. In particular,
+the six-slot groups can survive even when connected quadruple
+amplitudes vanish. The factored residuals are checked by exact
+expansion and collection in the metric convention defined above.
+
+The simultaneous column permutations in the generated formulas keep
+each virtual label paired with its occupied label. The paired triple
+sum is $\sum_{\pi\in S_3}
+ B^{a_{\pi(1)}a_{\pi(2)}a_{\pi(3)}}_{i_{\pi(1)}i_{\pi(2)}i_{\pi(3)}}$.
+The definitions below specify the pair exchange and three-column
+multiplicities. Occupied-only permutations $P_\pi$ instead enter
+the metric and Matthews's spin sums.
+
+\input{generated/rccsdt_factored_intermediates.tex}
+
+\section{RCCSDT expressions}
+
+\subsection{Energy and right residuals}
+\input{generated/rccsdt_factored_right.tex}
+
+\subsection{Left residuals}
+\input{generated/rccsdt_factored_left.tex}
+
+\subsection{One-body density}
+\input{generated/rccsdt_one_rdm.tex}
+
+\subsection{Two-body density}
+\input{generated/rccsdt_two_rdm.tex}
+
+\section{RCCDT expressions}
+
+The shared definitions are evaluated with $t_1=\lambda_1=0$.
+The RCCDT right and left equations contain only doubles and triples.
+
+\subsection{Energy and right residuals}
+\input{generated/rccdt_factored_right.tex}
+
+\subsection{Left residuals}
+\input{generated/rccdt_factored_left.tex}
+
+\subsection{One-body density}
+\input{generated/rccdt_one_rdm.tex}
+
+\subsection{Two-body density}
+\input{generated/rccdt_two_rdm.tex}
+
+\section{Comparison with Matthews}
+
+\subsection{Spin summation and normalization}
+
+In the orbital representation of Matthews \cite[Sec.~3.1]{matthews2014},
+spin summation of a marked column gives twice the original term minus
+the exchanges with the unmarked columns. At doubles the one-column
+sum is $G_2/2$. At triples the two-column sum is $G_3/2$, with weights
+$4,-2,1$ for the identity, transpositions, and three-cycles.
+The final column gives one more factor of two. The cyclic
+de-spin-summation in Eq.~(3.7) differs from $2G_3^+$ by
+$\sum_{\pi\in S_3}P_\pi/72$. This difference vanishes on the spin-summed
+input, and the zero-null gauge fixes the representative used here.
+
+Matthews's ordinary orbital multiplier is
+$\check{\lambda}_r=G_r^+\lambda_r$ after aligning index order.
+Equations (B.6) and (B.15) provide simple density normalization
+checks. After the spin trace, which applies $G_1$ and $G_2$ to the
+respective orbital blocks, they give $\gamma^i_a=\lambda^i_a$ and
+$\Gamma^{ij}_{ab}=\lambda^{ij}_{ab}$ in this convention.
+The larger density blocks are compared with the same reference
+normal ordering. The thesis's Eqs.~(3.81) and (3.82) contract the
+normal-ordered operators with antisymmetrized spin-orbital integrals
+and a factor of $1/4$. The corresponding full expression above
+uses the spin-summed spatial density with bare direct integrals
+and a factor of $1/2$.
+
+\subsection{Right equations and Hamiltonian blocks}
+
+Equation (3.21) gives the correlation contribution
+$E_{\rm CC}-\eref$, and the $\tau$ of Eq.~(3.26) agrees with the
+definition above. Equations (3.22)--(3.24) are the retained right
+projections. The explicit $T_4$ term in (3.23) and the last three
+$T_4$ contractions in (3.24) are removed. Equations (3.26)--(3.43)
+contain only amplitudes through triples. The mixed blocks (3.33)
+and (3.34) have $T_3$ contributions that survive. The group
+(3.44)--(3.48) is used in the quadruples projection (3.25), although
+its definitions can have nonzero lower-rank contributions.
+
+For comparison with update numerators, restore the bare diagonal
+Fock action $\sum_{a\in A} f^a_a-\sum_{i\in I} f^i_i$ on the
+rank-$r$ amplitude. With this restoration and the specified spin
+sums, the $F$ blocks (3.27)--(3.29) agree with the RCCSD blocks.
+In particular $F^m_e=\widetilde f^m_e$. The mixed blocks (3.30)
+and (3.31) agree with $\widetilde u^{mn}_{ej}$ and
+$\widetilde u^{am}_{ef}$, and (3.42) agrees with
+$W^{mn}_{ij}=\widetilde u^{mn}_{ij}+u^{mn}_{ef}t^{ef}_{ij}$.
+Equations (3.40) and (3.41) agree with the two RCCSD mixed
+particle--hole $W$ blocks after their spin sums are resolved.
+The mixed blocks (3.33) and (3.35) recover the corresponding RCCSD
+blocks at $T_1=T_3=0$. The $T_3$ source in the right singles equation
+(3.22) also agrees exactly after spin summation. Its occupied-slot
+operator is $(2-P_{(23)})(2-P_{(12)}-P_{(13)})$ acting on $T_3$ in
+$\tfrac12 u^{mn}_{ef}t^{efa}_{mni}$.
+
+For the virtual ladder the operator transformation gives
+\begin{equation}
+ W^{ab}_{ef}=\widetilde u^{ab}_{ef}+u^{mn}_{ef}t^{ab}_{mn}.
+\end{equation}
+The printed Eq.~(3.43) has a plus sign for $u^{am}_{ef}t_m^b$
+inside its simultaneous permutation sum. Expansion in the
+original basis gives a minus sign for this term and its column
+partner, with agreement for the bare and $\tau$ terms. The
+generated equations use the sign from the operator transformation.
+
+\subsection{Left equations and density intermediates}
+
+For the energy-shifted projection $S$ of Eq.~(3.76),
+\begin{equation}
+ S_{r,A}^I-L_{r,A}^I
+ =\langle\Phi_0|(1+\Lambda)X_I^A(\bar H-E_{\rm CC})|\Phi_0\rangle .
+\end{equation}
+Let $\rho_k$ be the rank-$k$ component of
+$(\bar H-E_{\rm CC})|\Phi_0\rangle$. At rank one the difference
+contains the $\Lambda_2X_1\rho_1$ and $\Lambda_3X_1\rho_2$
+contractions. At rank two it contains the $\Lambda_3X_2\rho_1$
+contraction, and at rank three it vanishes. Thus the two forms
+agree for RCCSDT at right stationarity. In RCCDT the unretained
+$\rho_1$ can be nonzero even at right stationarity, so the rank-two
+correction is still required when specializing the energy-shifted
+form. Equation (3.83) also separates the diagonal Fock action in
+the update. The working equations here are Lagrangian derivatives.
+
+For BH/STO-3G at $2.3244\,a_0$, with stationary right amplitudes,
+the RCCSDT residual norms were
+$(2.70\times10^{-17},7.47\times10^{-16},2.15\times10^{-16})$.
+The RCCSDT norms of $S-L$ were
+$(2.30\times10^{-17},4.97\times10^{-18},0)$.
+The retained RCCDT doubles and triples residual norms were
+$(3.54\times10^{-16},1.48\times10^{-16})$.
+Its doubles difference had norm $2.6634\times10^{-3}$,
+and its triples difference was zero.
+
+The first three left equations (B.1)--(B.3) use the partial one-body
+densities of (B.6)--(B.14) and two-body contractions of
+(B.15)--(B.39). Drop the explicit $\Lambda_4$ terms in (B.2) and
+(B.3). The terms in (B.3) multiplying
+$\widetilde{\Gamma}^{ek}_{bc}$ and $\widetilde{\Gamma}^{jk}_{mc}$
+retain the $\Lambda_3 T_2$ parts of (B.19) and (B.17), respectively.
+The $\Lambda_4 T_3$ parts are removed. The diagonal one-body
+partial densities (B.7) and (B.10) similarly retain
+$\Lambda_3 T_3$. The numbered definitions above use this
+density-intermediate organization with their own open-slot
+orientations. The leading $\frac12 W^{mn}_{ef}$ in the printed
+Eq.~(B.2) leaves $m,n,e,f$ unbound where a free $ijab$ block
+is required, an apparent index misprint. The checked expansion
+uses the independently derived residuals with the normalizations
+given above.
+
+For example, retain only the $\Lambda_3T_2$ terms in the mixed
+spin-summed 2-RDM blocks and denote these parts by
+$\widetilde{\Gamma}$. Their combined contribution to $L_3$ is
+\begin{align}
+ L^{ijk}_{abc}\bigr|_{\rm mixed}
+   &=\widehat{\mathcal S}^{abc}_{ijk}\sum_e
+       \left[\widetilde\Gamma^{ej}_{ab}u^{ik}_{ce}
+             -2\widetilde\Gamma^{ej}_{ab}u^{ik}_{ec}
+             +\widetilde\Gamma^{ek}_{ab}u^{ij}_{ec}\right]\\
+   &\quad+\widehat{\mathcal S}^{abc}_{ijk}\sum_m
+       \left[-\widetilde\Gamma^{ij}_{am}u^{km}_{bc}
+             +2\widetilde\Gamma^{ij}_{am}u^{km}_{cb}
+             -\widetilde\Gamma^{jk}_{am}u^{im}_{bc}\right].
+\end{align}
+Its exact expansion gives the projected topology of the two mixed
+density terms in (B.3) for either method. The rank-two Hamiltonian
+block of grade $-2$ is the bare interaction before spin summation.
+
+\appendix
+
+\section{Expanded RCCSDT energy and residuals in the original basis}
+\subsection{Energy and right residuals}
+\input{generated/rccsdt_right.tex}
+\subsection{Left residuals}
+\input{generated/rccsdt_left.tex}
+
+\section{Expanded RCCDT energy and residuals in the original basis}
+\subsection{Energy and right residuals}
+\input{generated/rccdt_right.tex}
+\subsection{Left residuals}
+\input{generated/rccdt_left.tex}
+
+\begin{thebibliography}{9}
+
+\bibitem{hjo2000}
+T.~Helgaker, P.~J{\o}rgensen, and J.~Olsen,
+\emph{Molecular Electronic-Structure Theory} (Wiley, 2000).
+
+\bibitem{matthews2014}
+D.~A. Matthews,
+\emph{Non-orthogonal Spin-adaptation and Application to Coupled Cluster
+up to Quadruple Excitations},
+Ph.D. thesis, The University of Texas at Austin (2014).
+\href{https://www.cs.utexas.edu/~flame/pubs/DevinDissertation.pdf}{Thesis}.
+
+\bibitem{matthewsstanton2015}
+D.~A. Matthews and J.~F. Stanton,
+\emph{Non-orthogonal spin-adaptation of coupled cluster methods:
+A new implementation of methods including quadruple excitations},
+J. Chem. Phys. \textbf{142}, 064108 (2015).
+\href{https://doi.org/10.1063/1.4907278}{DOI}.
+
+\end{thebibliography}
+\end{document}

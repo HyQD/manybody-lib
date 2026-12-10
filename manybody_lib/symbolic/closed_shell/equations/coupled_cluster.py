@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterator
 from dataclasses import dataclass
 from fractions import Fraction
 from functools import lru_cache
+from itertools import permutations
 
 from ..bch import connected_bch, excitation_grade
 from ..commutators import commutator, multiply
@@ -20,7 +22,6 @@ from ..manifolds.rccsd import (
     build_rccsd_cluster,
     build_rccsd_lambda,
 )
-from ..presentation import permute_expression
 from ..reference import reference_expectation
 from ..tensors import Delta, Tensor, TensorSymbol
 
@@ -95,23 +96,31 @@ def _build_lagrangian(right: RCCSDRightResiduals) -> Expression:
     ):
         if residual is None:
             continue
-        # Right residual dummies are already canonical (a0, i0, ...), so
-        # binding the external labels a, b, i, j cannot capture another sum.
-        bindings = {
-            index: Index(index.name, index.space, IndexRole.DUMMY)
-            for index in multiplier.indices
-        }
-        terms.extend(
-            Term(
-                weight * term.coefficient,
-                tuple(
-                    factor.replace_indices(bindings)
-                    for factor in (*term.factors, multiplier)
-                ),
-            )
-            for term in residual
-        )
+        terms.extend(_bind_residual(residual, multiplier, weight))
     return Expression.from_terms(terms)
+
+
+def _bind_residual(
+    residual: Expression, multiplier: Tensor, weight: int | Fraction
+) -> Iterator[Term]:
+    """Contract the free projection slots with an independent multiplier."""
+
+    # Residual dummies already have numbered names, distinct from the free
+    # labels removed by this contraction.
+    bindings = {
+        index: Index(index.name, index.space, IndexRole.DUMMY)
+        for index in multiplier.indices
+    }
+    return (
+        Term(
+            weight * term.coefficient,
+            tuple(
+                factor.replace_indices(bindings)
+                for factor in (*term.factors, multiplier)
+            ),
+        )
+        for term in residual
+    )
 
 
 def _tensor_derivative(
@@ -137,6 +146,33 @@ def _tensor_derivative(
     )
 
 
+def _coordinate_derivative(
+    lagrangian: Expression, symbol: TensorSymbol, indices: tuple[Index, ...]
+) -> Expression:
+    """Differentiate under the ordered-index pairing with weight 1/r!."""
+
+    dense = _tensor_derivative(lagrangian, symbol, indices)
+    rank = len(indices) // 2
+    if rank == 1:
+        return dense
+
+    # The r! in the derivative cancels the average over column permutations.
+    terms = []
+    for permutation in permutations(range(rank)):
+        permuted = tuple(indices[p] for p in permutation) + tuple(
+            indices[rank + p] for p in permutation
+        )
+        substitutions = dict(zip(indices, permuted, strict=True))
+        terms.extend(
+            Term(
+                term.coefficient,
+                tuple(factor.replace_indices(substitutions) for factor in term.factors),
+            )
+            for term in dense
+        )
+    return Expression.from_terms(terms)
+
+
 @lru_cache(maxsize=3)
 def derive_rccsd_left(method: str = "ccsd") -> RCCSDLeftResiduals:
     """Differentiate the closed-shell CC Lagrangian in pair-symmetric coordinates."""
@@ -145,13 +181,9 @@ def derive_rccsd_left(method: str = "ccsd") -> RCCSDLeftResiduals:
     lagrangian = _build_lagrangian(right)
     singles = doubles = None
     if right.singles is not None:
-        singles = _tensor_derivative(lagrangian, RCCSD_T1, _T1_INDICES)
+        singles = _coordinate_derivative(lagrangian, RCCSD_T1, _T1_INDICES)
     if right.doubles is not None:
-        a, b, i, j = _T2_INDICES
-        dense = _tensor_derivative(lagrangian, RCCSD_T2, _T2_INDICES)
-        # Symmetric variations use the pair average. The 1/2 in the HJO
-        # pairing converts that average into a sum in the residual.
-        doubles = dense + permute_expression(dense, {a: b, b: a, i: j, j: i})
+        doubles = _coordinate_derivative(lagrangian, RCCSD_T2, _T2_INDICES)
     return RCCSDLeftResiduals(lagrangian, singles, doubles)
 
 
