@@ -32,6 +32,15 @@
 		},
 		{
 			"path": "../NOCC"
+		},
+		{
+			"path": "../corr-tdmcscf"
+		},
+		{
+			"path": "../grid-mcscf"
+		},
+		{
+			"path": "../grid-lib"
 		}
 	],
 	"settings": {}
