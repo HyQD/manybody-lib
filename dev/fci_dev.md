@@ -277,6 +277,65 @@ integrals before using FCI as the inner solve in a general CASSCF
 optimizer. Compare the general optimizer with the independent He
 reference and retain that reference for regression tests.
 
+## Compiled FCI gathers and scatters
+
+`NumbaFCIHamiltonian` reuses excitation links and compiles the determinant
+gathers and scatters while keeping NumPy matrix multiplication. The serial
+backend is used by default on this class. Pass `parallel=True` to use Numba's
+CPU threading layer. Each scatter worker owns complete determinant rows,
+which permits alpha and beta updates without a shared output reduction.
+
+Use `real_orbitals=True` to pack real orbital pairs independently of
+`exchange_symmetric=True`, which packs transpose-symmetric string
+intermediates. Ordered orbital pairs support complex integrals.
+The existing NumPy actions provide reference results.
+
+The laptop benchmark used LiH/aug-cc-pVDZ at 3.015 bohr with 32 spatial
+orbitals, 246,016 determinants and 123,256 packed string entries.
+All real runs used the same orbital integrals and a normalized symmetric
+trial matrix. With orbital-pair block size 64, the medians of three warm
+applications in performance mode were:
+
+| P-cores | NumPy | Serial Numba loops | OpenMP Numba loops |
+| ---: | ---: | ---: | ---: |
+| 1 | 2.38 s | 1.91 s | 1.77 s |
+| 2 | 2.30 s | 1.53 s | 1.51 s |
+| 4 | 2.01 s | 1.27 s | 1.26 s |
+
+The BLAS thread budget matched the core count in every column. Numba
+and BLAS use that budget in separate phases. Four-core process peak RSS
+was 191 MiB for NumPy, 290 MiB for serial Numba and 291 MiB for OpenMP.
+These figures include the JIT runtime and loaded code in the Numba
+processes. The compiled paths retain the same two orbital-pair buffers
+and cache their destination link tables.
+
+A complex unitary rotation of the same spatial basis, combined with
+complex coefficients, gave four-core warm medians of 11.13 s for
+NumPy, 9.88 s for serial Numba and 9.76 s for OpenMP. Corresponding
+peak RSS values were 325, 424 and 424 MiB. All actions matched the
+NumPy reference within `2.8e-17` elementwise across the two cases.
+Use `--orbital-case complex` and separate sample and reference files
+to reproduce the complex comparison.
+
+From the repository root, run the benchmark in the development
+environment. Generate the shared sample on one core before changing
+thread counts to keep the RHF basis identical. The example CPU numbers
+select one hardware thread per P-core on the benchmark laptop.
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=. taskset -c 2 \
+    python dev/benchmark_fci_lih_numba.py --backend numpy --sample /tmp/lih-fci-real.npz \
+    --save-action /tmp/lih-fci-reference.npy
+
+OPENBLAS_NUM_THREADS=4 OMP_NUM_THREADS=4 NUMBA_NUM_THREADS=4 NUMBA_THREADING_LAYER=omp \
+    PYTHONPATH=. taskset -c 0,2,4,6 python dev/benchmark_fci_lih_numba.py \
+    --backend openmp --sample /tmp/lih-fci-real.npz --compare-action /tmp/lih-fci-reference.npy
+```
+
+[Compiled action](../manybody_lib/fci/sigma_vectors_numba.py) ·
+[Benchmark](benchmark_fci_lih_numba.py) ·
+[Regression tests](../tests/fci/test_numba_fci_hamiltonian.py)
+
 ## References
 
 - [FRENKEL project plan and library boundaries](https://github.com/HyQD/FRENKEL/blob/main/dev/project_plan.md)
