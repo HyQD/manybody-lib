@@ -20,14 +20,14 @@ from manybody_lib.symbolic.closed_shell import (
     virtual,
 )
 from manybody_lib.symbolic.closed_shell.equations.rccsdt_rdms import derive_rccsdt_rdms
-from tests.symbolic.closed_shell.test_rccsd_determinants import _operator_matrices
+from tests.symbolic.closed_shell.evaluate import assemble_densities
 from tests.symbolic.closed_shell.test_rccsdt_equations import (
     _equation_arrays,
-    _evaluate,
     _without_amplitudes,
     trial,
 )
 from tests.symbolic.closed_shell.test_rccsdt_manifold import _metric_action
+from tests.symbolic.determinant_matrices import closed_shell_matrices
 
 
 _METHODS = ("ccsdt", "ccdt")
@@ -38,7 +38,7 @@ _ATOL = 2e-12
 def determinant_density_operators(trial):
     reference, _, _, _, _, amplitudes, _ = trial
     nvir, nocc = amplitudes[0].shape
-    density_reference, one, two = _operator_matrices(nvir + nocc, nocc)
+    density_reference, one, two = closed_shell_matrices(nvir + nocc, nocc)
     np.testing.assert_array_equal(density_reference, reference)
     return one, two
 
@@ -53,24 +53,6 @@ def _determinant_states(reference, excitations, t, lam, ranks):
         cluster += np.tensordot(amplitudes, matrix, axes=2 * rank) / factorial(rank)
         left += np.tensordot(dual, matrix @ reference, axes=2 * rank) / factorial(rank)
     return left @ expm(-cluster), expm(cluster) @ reference
-
-
-def _assemble_densities(densities, arrays, nocc, nvir):
-    n = nocc + nvir
-    slots = {OrbitalSpace.OCCUPIED: slice(nocc), OrbitalSpace.VIRTUAL: slice(nocc, n)}
-    one = np.full((n,) * 2, np.nan, dtype=complex)
-    two = np.full((n,) * 4, np.nan, dtype=complex)
-    for block in densities.one_body:
-        slices = tuple(slots[index.space] for index in block.indices)
-        one[slices] = _evaluate(block.expression, block.indices, arrays, nocc, nvir)
-    for block in densities.two_body:
-        p, q, r, s = (slots[index.space] for index in block.indices)
-        values = _evaluate(block.expression, block.indices, arrays, nocc, nvir)
-        two[p, q, r, s] = values
-        if (p, q, r, s) != (q, p, s, r):
-            two[q, p, s, r] = values.transpose(1, 0, 3, 2)
-    assert np.isfinite(one).all() and np.isfinite(two).all()
-    return one, two
 
 
 def _normal_ordered_reference(one, two, occupied):
@@ -106,7 +88,7 @@ def test_rccsdt_density_blocks_against_determinant_exponentials(
     densities = derive_rccsdt_rdms(method)
     assert len(densities.one_body) == 4
     assert len(densities.two_body) == 10
-    one, two = _assemble_densities(densities, arrays, nocc, nvir)
+    one, two = assemble_densities(densities, arrays, nocc, nvir)
     np.testing.assert_allclose(one, expected_one, atol=_ATOL, rtol=0)
     np.testing.assert_allclose(two, expected_two, atol=_ATOL, rtol=0)
     np.testing.assert_allclose(two, two.transpose(1, 0, 3, 2), atol=_ATOL, rtol=0)
@@ -124,7 +106,7 @@ def test_rccsdt_density_blocks_against_determinant_exponentials(
     )
 
     projector = np.diag([1] * nocc + [0] * nvir)
-    one_normal, two_normal = _assemble_densities(
+    one_normal, two_normal = assemble_densities(
         derive_rccsdt_rdms(method, normal_ordered=True), arrays, nocc, nvir
     )
     expected_one_normal, expected_two_normal = _normal_ordered_reference(
@@ -152,7 +134,7 @@ def test_rccsdt_densities_reduce_to_the_lower_rank_kernels(trial, method, kernel
     lower = (t[0], t[1], lam[0], lam[1]) if method == "ccsdt" else (t[1], lam[1])
     for normal_ordered in (False, True):
         densities = derive_rccsdt_rdms(method, normal_ordered=normal_ordered)
-        one, two = _assemble_densities(densities, arrays, nocc, nvir)
+        one, two = assemble_densities(densities, arrays, nocc, nvir)
         np.testing.assert_allclose(
             one,
             kernel.compute_one_rdm(*lower, normal_ordered=normal_ordered),

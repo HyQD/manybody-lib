@@ -2,14 +2,14 @@
 
 from sympy import KroneckerDelta, expand
 
-from .algebra import canonicalize
+from .algebra import canonicalize_products
 from .projection import (
     _Vertex,
+    _contract_products,
     _excitation_vertex,
     _field,
     _normal_order,
     _orbital,
-    _project,
 )
 
 
@@ -36,7 +36,7 @@ TWO_BODY_BLOCKS = {
 }
 
 
-def _normal_density(indices, left_components):
+def _normal_density(indices, left_components, right_components=(None,)):
     rank = len(indices) // 2
     creators, annihilators = indices[:rank], indices[rank:]
     # The projector labels its central operator H. For these projections its
@@ -46,8 +46,11 @@ def _normal_density(indices, left_components):
     )
     fields, sign = _normal_order(electron_word)
     operator = _Vertex(fields, (), sign)
-    return canonicalize(
-        sum(_project((operator,), left=left) for left in left_components)
+    return canonicalize_products(
+        term
+        for left in left_components
+        for right in right_components
+        for term in _contract_products(operator, left, right)
     )
 
 
@@ -70,7 +73,7 @@ def _one_body_value(one_body, p, q):
     return one_body[key].xreplace({p0: p, q0: q})
 
 
-def _full_two_body(normal_two, normal_one, indices):
+def _full_two_body(normal_two, normal_one, indices, *, overlap=1):
     p, q, r, s = indices
     pr = _occupied_delta(p, r)
     ps = _occupied_delta(p, s)
@@ -82,8 +85,7 @@ def _full_two_body(normal_two, normal_one, indices):
         - ps * _one_body_value(normal_one, q, r)
         - qr * _one_body_value(normal_one, p, s)
         + qs * _one_body_value(normal_one, p, r)
-        + pr * qs
-        - ps * qr
+        + overlap * (pr * qs - ps * qr)
     )
 
 

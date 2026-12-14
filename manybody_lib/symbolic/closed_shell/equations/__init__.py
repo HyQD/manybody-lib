@@ -7,6 +7,8 @@ from .coupled_cluster import (
     derive_rccsd_left,
     derive_rccsd_right,
 )
+from .eom_ccsd import derive_eom_ccsd
+from .eom_ccsd_rdms import derive_eom_ccsd_rdms, verify_eom_ccsd_rdms
 from .rdm import (
     CIRDMs,
     RDMBlock,
@@ -87,6 +89,9 @@ __all__ = [
     "RightSigmaVector",
     "SymbolicQuotient",
     "derive_ci_rdms",
+    "derive_eom_ccsd",
+    "derive_eom_ccsd_rdms",
+    "verify_eom_ccsd_rdms",
     "derive_matthews_one_rdm_block",
     "derive_matthews_rdms",
     "derive_matthews_sigma",

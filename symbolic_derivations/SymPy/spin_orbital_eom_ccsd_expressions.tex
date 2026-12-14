@@ -1,0 +1,578 @@
+% Regenerate from the repository root with python dev/generate_eom_ccsd_documents.py --pdf
+% Edit the surrounding text here. The marked equations come from the symbolic derivations.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,fancyhdr,booktabs}
+\usepackage[left=22mm,right=22mm,top=24mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\hypersetup{pdftitle={Spin-orbital EOM-CCSD | Actions and density matrices},pdfauthor={manybody-lib}}
+\definecolor{ink}{HTML}{183553}
+\definecolor{teal}{HTML}{006B68}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Spin-orbital EOM-CCSD}
+\fancyhead[R]{\small\sffamily\color{teal}\nouppercase{\leftmark}}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}manybody-lib \enspace / \enspace Symbolic derivations}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\sectionmark}[1]{\gdef\currentheading{#1}\markboth{#1}{}}
+\renewcommand{\subsectionmark}[1]{\markboth{\currentheading\enspace/\enspace#1}{}}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\jot}{4pt}
+\raggedbottom
+\allowdisplaybreaks
+\numberwithin{equation}{section}
+\newcommand{\subhead}[1]{\par\medskip{\large\sffamily\bfseries\color{teal}#1}\par\nobreak}
+\newcommand{\refket}{|\Phi_0\rangle}
+\newcommand{\refbra}{\langle\Phi_0|}
+\newcommand{\expval}[1]{\langle\Psi_L|#1|\Psi_R\rangle}
+\newcommand{\eref}{E_{\mathrm{ref}}}
+\begin{document}
+\thispagestyle{plain}
+{\sffamily\bfseries\color{teal} MANYBODY-LIB \enspace / \enspace SYMBOLIC DERIVATIONS}\par
+{\Huge\sffamily\bfseries\color{ink}Spin-orbital EOM-CCSD}\par
+{\large\sffamily Unshifted actions and state and transition density matrices}\par
+\medskip
+The equations apply to independent complex left and right vectors. The orthonormal
+orbitals may be noncanonical, and the cluster amplitudes need not solve the
+ground-state equations. All scalar components are retained.
+
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr lr@{}}
+\toprule
+\hyperref[sec:ops]{Operators and projections} & \pageref{sec:ops} &
+\hyperref[sec:field]{One-body actions} & \pageref{sec:field} \\
+\hyperref[sec:dens]{Density derivation} & \pageref{sec:dens} &
+\hyperref[sec:one]{One-body density} & \pageref{sec:one} \\
+\hyperref[sec:ham]{Hamiltonian actions} & \pageref{sec:ham} &
+\hyperref[sec:two]{Two-body density} & \pageref{sec:two} \\
+\bottomrule
+\end{tabular*}
+\section{States and coordinates}
+Indices $i,j,k,\ldots$ label occupied spin orbitals of $\refket$,
+$a,b,c,\ldots$ label virtual orbitals and $p,q,r,s$ are unrestricted.
+Sum repeated internal indices over their full ranges. Let $X_0=Y_0=1$.
+The excitation strings and their duals are
+\begin{align}
+ X_i^a&=a_a^\dagger a_i, &
+ X_{ij}^{ab}&=a_a^\dagger a_b^\dagger a_j a_i, &
+ Y_\mu&=X_\mu^\dagger .
+\end{align}
+Each doubles tensor changes sign under either $a\leftrightarrow b$ or
+$i\leftrightarrow j$. The four equivalent orderings account for the doubles weight.
+\subhead{Bilinear pairing}
+Use the biorthogonal parametrization \cite{stanton,hjo} with $w=1/4$,
+\begin{align}
+ T &= t_i^a X_i^a+w\,t_{ij}^{ab}X_{ij}^{ab}, \\
+ R &= r_0+r_i^a X_i^a+w\,r_{ij}^{ab}X_{ij}^{ab}, &
+ |\Psi_R\rangle &= e^T R\refket,\\
+ L &= l_0+l_a^i Y_a^i+w\,l_{ab}^{ij}Y_{ab}^{ij}, &
+ \langle\Psi_L| &= \refbra L e^{-T}.
+\end{align}
+Cancellation of the exponentials gives the overlap
+\begin{equation}
+ S_{LR}=\langle L,R\rangle
+ =l_0 r_0+l_a^i r_i^a+w\,l_{ab}^{ij}r_{ij}^{ab}.
+\end{equation}
+The left coefficients enter without complex conjugation. No expression is divided
+by $S_{LR}$, so the same formulas apply when the overlap vanishes.
+
+\clearpage
+\section{Operators and projections}\label{sec:ops}
+\subhead{Bare electronic Hamiltonian}
+Let $v_{pqrs}=\langle pq|rs\rangle-\langle pq|sr\rangle$ denote the
+antisymmetrized physicists' integrals. With creation indices first,
+\begin{align}
+ H &= h_{pq} a_p^\dagger a_q
+       +\tfrac14 v_{pqrs}a_p^\dagger a_q^\dagger a_s a_r, &
+ B &= b_{pq}a_p^\dagger a_q,\\
+ f_{pq} &= h_{pq}+\sum_i v_{piqi}, &
+ \eref &= \tfrac12\sum_i(h_{ii}+f_{ii}).
+\end{align}
+All four blocks of the Fock matrix are present. The integrals are in the original
+orbital basis and every $T_1$ contribution is explicit. The scalar $\eref$ excludes
+nuclear repulsion.
+
+\subhead{Unshifted right and left actions}
+For $O=H$ or $B$, transform the operator before projecting onto the reference,
+singles and doubles. With $\bar O=e^{-T}Oe^T$,
+\begin{align}
+ (\sigma^R_O)_\mu &= \refbra Y_\mu\bar O R\refket,\\
+ (\sigma^L_O)_\mu &= \refbra L\bar O X_\mu\refket,\\
+ M_O &= \langle L,\sigma^R_O(R)\rangle
+     = \expval{O}=\langle\sigma^L_O(L),R\rangle .
+\end{align}
+The weights in the pairing apply to the inputs. The output projections require
+no extra factors. Setting $R=1$ gives the CCSD electronic energy and both
+amplitude residuals in the right Hamiltonian action. In particular, terms
+proportional to the residuals survive away from stationarity.
+
+The Wick expansion normal orders the central operator and contracts each
+cluster factor with it. The independent trial strings on either side can
+contract with one another. Their disconnected overlap multiplies the scalar
+part of the operator. A two-body operator allows at most four attached
+cluster factors and a one-body operator allows at most two.
+
+\subhead{One-body perturbations}
+A time-dependent one-body interaction $B=V(t)$ contributes additively at fixed
+$T$ \cite{td}. Its reference expectation $\sum_i b_{ii}$ is included in the printed
+action. Apply $H+B$ by adding the two actions, with no further trace contribution.
+A scalar shift $cI$ adds $cR$ on the right and $cL$ on the left.
+
+\clearpage
+\section{State and transition densities}\label{sec:dens}
+\subhead{Direct projection}
+Insert each bare operator between the two states and perform the same similarity
+transformation as for the actions. In creation-first array order the entries are
+\begin{align}
+ \gamma^q_p &= \expval{a_p^\dagger a_q}, &
+ \Gamma^{rs}_{pq} &= \expval{a_p^\dagger a_q^\dagger a_s a_r}.
+\end{align}
+The lower labels are the creation indices. Keep all four one-body blocks and
+nine independent two-body blocks. Reconstruct the other blocks by
+$\Gamma^{rs}_{pq}=-\Gamma^{rs}_{qp}=-\Gamma^{sr}_{pq}=\Gamma^{sr}_{qp}$.
+Interchanging bra and ket generally changes the result. These matrix elements
+are evaluated at fixed amplitudes and contain no response relaxation \cite{koch}.
+
+\subhead{Independent extraction from the right action}
+Form $M_H=l_0(\sigma^R_H)_0+l_a^i(\sigma^R_H)_i^a+
+w\,l_{ab}^{ij}(\sigma^R_H)_{ij}^{ab}$.
+Substitute $\eref$ and $f$ in terms of the bare integrals before collecting
+coefficients. With $T,L,R$ held fixed this gives
+\begin{equation}
+ M_H=h_{pq}\gamma^q_p+\tfrac14 v_{pqrs}\Gamma^{rs}_{pq},\qquad M_B=b_{pq}\,\gamma^q_p .
+\end{equation}
+Let $C_{pqrs}$ be the coefficient of the ordered slot $v_{pqrs}$ before
+imposing antisymmetry. The coefficient of $h_{pq}$ is $\gamma^q_p$.
+Combining the four signed slots cancels the factor $1/4$,
+\begin{equation}
+ \Gamma^{rs}_{pq}=C_{pqrs}-C_{qprs}-C_{pqsr}+C_{qpsr}.
+\end{equation}
+Both derivations agree term by term after canonicalizing dummy indices.
+
+\subhead{Reference contractions}
+Let $n_{pq}=\sum_{i\ \mathrm{occ}}\delta_{pi}\delta_{qi}$ and $g=1$.
+Write $d$ and $D$ for the matrix elements of the one- and two-body strings
+normal ordered with respect to $\refket$. Wick contractions restore the full
+densities printed below,
+\begin{align}
+ \gamma^q_p &= d^q_p+g n_{pq}S_{LR},\\
+ \Gamma^{rs}_{pq}&=D^{rs}_{pq}
+ +g(n_{pr}d^s_q+n_{qs}d^r_p)-n_{ps}d^r_q-n_{qr}d^s_p \notag\\
+ &\quad +(g^2n_{pr}n_{qs}-g n_{ps}n_{qr})S_{LR}.\label{eq:fulltwo}
+\end{align}
+For $N$ electrons the contractions obey
+$\sum_p\gamma^p_p=N S_{LR}$ and
+$\sum_q\Gamma^{rq}_{pq}=(N-1)\gamma^r_p$.
+The choice $R=1$, $L=1+\Lambda$ recovers the full CCSD densities.
+
+\clearpage
+\setlength{\jot}{2.8pt}
+\section{Hamiltonian actions}\label{sec:ham}
+Write $P(pq)A_{pq}=A_{pq}-A_{qp}$. Each signed permutation acts on
+the entire product that follows it, up to the next additive term. The two
+permutations in $P(ab)P(ij)$ act independently.
+\subsection{Right action}
+% BEGIN GENERATED H-right
+\begin{align}
+(\sigma^{R}_{H})_0 &= E_{\mathrm{ref}} r_0 + f_{kc} r_{k}^{c} \notag \\
+&\quad + f_{kc} r_0 t_{k}^{c} + r_{k}^{c} t_{l}^{d} v_{klcd} \notag \\
+&\quad + \frac{1}{4}\,r_{kl}^{cd} v_{klcd} + \frac{1}{2}\,r_0 t_{k}^{c} t_{l}^{d} v_{klcd} \notag \\
+&\quad + \frac{1}{4}\,r_0 t_{kl}^{cd} v_{klcd} \\
+(\sigma^{R}_{H})_i^a &= E_{\mathrm{ref}} r_{i}^{a} - f_{kc} r_{i}^{c} t_{k}^{a} \notag \\
+&\quad - f_{kc} r_{k}^{a} t_{i}^{c} + f_{kc} r_{i}^{a} t_{k}^{c} \notag \\
+&\quad + f_{kc} r_{ik}^{ac} - f_{kc} r_0 t_{i}^{c} t_{k}^{a} \notag \\
+&\quad + f_{kc} r_0 t_{ik}^{ac} - f_{ki} r_{k}^{a} \notag \\
+&\quad - f_{ki} r_0 t_{k}^{a} + f_{ac} r_{i}^{c} \notag \\
+&\quad + f_{ac} r_0 t_{i}^{c} + f_{ai} r_0 \notag \\
+&\quad - r_{k}^{c} t_{i}^{d} t_{l}^{a} v_{klcd} - r_{k}^{c} t_{i}^{d} v_{akcd} \notag \\
+&\quad + r_{k}^{c} t_{l}^{a} v_{klic} + r_{k}^{c} t_{il}^{ad} v_{klcd} \notag \\
+&\quad + r_{k}^{c} v_{akic} + r_{i}^{c} t_{k}^{d} v_{akcd} \notag \\
+&\quad - r_{i}^{c} t_{l}^{d} t_{k}^{a} v_{klcd} - \frac{1}{2}\,r_{i}^{c} t_{kl}^{ad} v_{klcd} \notag \\
+&\quad - r_{k}^{a} t_{l}^{c} v_{klic} - r_{k}^{a} t_{i}^{c} t_{l}^{d} v_{klcd} \notag \\
+&\quad - \frac{1}{2}\,r_{k}^{a} t_{il}^{cd} v_{klcd} + \frac{1}{2}\,r_{i}^{a} t_{k}^{c} t_{l}^{d} v_{klcd} \notag \\
+&\quad + \frac{1}{4}\,r_{i}^{a} t_{kl}^{cd} v_{klcd} + \frac{1}{2}\,r_{ik}^{cd} t_{l}^{a} v_{klcd} \notag \\
+&\quad + \frac{1}{2}\,r_{ik}^{cd} v_{akcd} + \frac{1}{2}\,r_{kl}^{ac} t_{i}^{d} v_{klcd} \notag \\
+&\quad - \frac{1}{2}\,r_{kl}^{ac} v_{klic} + r_{ik}^{ac} t_{l}^{d} v_{klcd} \notag \\
+&\quad + r_0 t_{k}^{c} v_{akic} - r_0 t_{l}^{c} t_{k}^{a} v_{klic} \notag \\
+&\quad + r_0 t_{i}^{c} t_{k}^{d} v_{akcd} - r_0 t_{i}^{c} t_{l}^{d} t_{k}^{a} v_{klcd} \notag \\
+&\quad + r_0 t_{l}^{d} t_{ik}^{ac} v_{klcd} + \frac{1}{2}\,r_0 t_{i}^{d} t_{kl}^{ac} v_{klcd} \notag \\
+&\quad - \frac{1}{2}\,r_0 t_{k}^{a} t_{il}^{cd} v_{klcd} + \frac{1}{2}\,r_0 t_{ik}^{cd} v_{akcd} \notag \\
+&\quad - \frac{1}{2}\,r_0 t_{kl}^{ac} v_{klic} \\
+(\sigma^{R}_{H})_{ij}^{ab} &= E_{\mathrm{ref}} r_{ij}^{ab} + P(ij) f_{kc} r_{i}^{c} t_{jk}^{ab} \notag \\
+&\quad + P(ab) f_{kc} r_{k}^{a} t_{ij}^{bc} - P(ab)P(ij) f_{kc} r_{i}^{a} t_{j}^{c} t_{k}^{b} \notag \\
+&\quad + P(ab)P(ij) f_{kc} r_{i}^{a} t_{jk}^{bc} - P(ab) f_{kc} r_{ij}^{ac} t_{k}^{b} \notag \\
+&\quad - P(ij) f_{kc} r_{ik}^{ab} t_{j}^{c} + f_{kc} r_{ij}^{ab} t_{k}^{c} \notag \\
+&\quad + P(ij) f_{kc} r_0 t_{i}^{c} t_{jk}^{ab} + P(ab) f_{kc} r_0 t_{k}^{a} t_{ij}^{bc} \notag \\
+&\quad + P(ab)P(ij) f_{ki} r_{j}^{a} t_{k}^{b} + P(ij) f_{ki} r_{jk}^{ab} \notag \\
+&\quad + P(ij) f_{ki} r_0 t_{jk}^{ab} - P(ab)P(ij) f_{ac} r_{i}^{b} t_{j}^{c} \notag \\
+&\quad - P(ab) f_{ac} r_{ij}^{bc} - P(ab) f_{ac} r_0 t_{ij}^{bc} \notag \\
+&\quad + P(ab)P(ij) f_{ai} r_{j}^{b} + P(ij) r_{k}^{c} t_{i}^{d} t_{jl}^{ab} v_{klcd} \notag \\
+&\quad + P(ab) r_{k}^{c} t_{l}^{a} t_{ij}^{bd} v_{klcd} - P(ab) r_{k}^{c} t_{ij}^{ad} v_{bkcd} \notag \\
+&\quad + P(ij) r_{k}^{c} t_{il}^{ab} v_{kljc} + P(ij) r_{i}^{c} t_{l}^{d} t_{jk}^{ab} v_{klcd} \notag \\
+&\quad + P(ij) r_{i}^{c} t_{j}^{d} t_{k}^{a} t_{l}^{b} v_{klcd} + P(ab)P(ij) r_{i}^{c} t_{j}^{d} t_{k}^{a} v_{bkcd} \notag \\
+&\quad + \frac{1}{2}\,P(ij) r_{i}^{c} t_{j}^{d} t_{kl}^{ab} v_{klcd} + P(ij) r_{i}^{c} t_{j}^{d} v_{abcd} \notag \\
+&\quad - P(ij) r_{i}^{c} t_{k}^{a} t_{l}^{b} v_{kljc} - P(ab)P(ij) r_{i}^{c} t_{k}^{a} t_{jl}^{bd} v_{klcd} \notag \\
+&\quad - P(ab)P(ij) r_{i}^{c} t_{k}^{a} v_{bkjc} - P(ab)P(ij) r_{i}^{c} t_{jk}^{ad} v_{bkcd} \notag \\
+&\quad - \frac{1}{2}\,P(ij) r_{i}^{c} t_{kl}^{ab} v_{kljc} - P(ij) r_{i}^{c} v_{abjc} \notag \\
+&\quad + P(ab) r_{k}^{a} t_{i}^{c} t_{j}^{d} t_{l}^{b} v_{klcd} + P(ab) r_{k}^{a} t_{i}^{c} t_{j}^{d} v_{bkcd} \notag \\
+&\quad - P(ab)P(ij) r_{k}^{a} t_{i}^{c} t_{l}^{b} v_{kljc} - P(ab)P(ij) r_{k}^{a} t_{i}^{c} v_{bkjc} \notag \\
+&\quad + P(ab) r_{k}^{a} t_{l}^{d} t_{ij}^{bc} v_{klcd} + P(ab)P(ij) r_{k}^{a} t_{i}^{d} t_{jl}^{bc} v_{klcd} \notag \\
+&\quad + \frac{1}{2}\,P(ab) r_{k}^{a} t_{l}^{b} t_{ij}^{cd} v_{klcd} + P(ab) r_{k}^{a} t_{l}^{b} v_{klij} \notag \\
+&\quad + \frac{1}{2}\,P(ab) r_{k}^{a} t_{ij}^{cd} v_{bkcd} + P(ab)P(ij) r_{k}^{a} t_{il}^{bc} v_{kljc} \notag \\
+&\quad + P(ab) r_{k}^{a} v_{bkij} + P(ab)P(ij) r_{i}^{a} t_{k}^{c} v_{bkjc} \notag \\
+&\quad - P(ab)P(ij) r_{i}^{a} t_{l}^{c} t_{k}^{b} v_{kljc} + P(ab)P(ij) r_{i}^{a} t_{j}^{c} t_{k}^{d} v_{bkcd} \notag \\
+&\quad - P(ab)P(ij) r_{i}^{a} t_{j}^{c} t_{l}^{d} t_{k}^{b} v_{klcd} + P(ab)P(ij) r_{i}^{a} t_{l}^{d} t_{jk}^{bc} v_{klcd} \notag \\
+&\quad + \frac{1}{2}\,P(ab)P(ij) r_{i}^{a} t_{j}^{d} t_{kl}^{bc} v_{klcd} - \frac{1}{2}\,P(ab)P(ij) r_{i}^{a} t_{k}^{b} t_{jl}^{cd} v_{klcd} \notag \\
+&\quad + \frac{1}{2}\,P(ab)P(ij) r_{i}^{a} t_{jk}^{cd} v_{bkcd} - \frac{1}{2}\,P(ab)P(ij) r_{i}^{a} t_{kl}^{bc} v_{kljc} \notag \\
+&\quad - \frac{1}{2}\,P(ij) r_{ik}^{cd} t_{jl}^{ab} v_{klcd} + \frac{1}{2}\,r_{ij}^{cd} t_{k}^{a} t_{l}^{b} v_{klcd} \notag \\
+&\quad + \frac{1}{2}\,P(ab) r_{ij}^{cd} t_{k}^{a} v_{bkcd} + \frac{1}{4}\,r_{ij}^{cd} t_{kl}^{ab} v_{klcd} \notag \\
+&\quad + \frac{1}{2}\,r_{ij}^{cd} v_{abcd} - \frac{1}{2}\,P(ab) r_{kl}^{ac} t_{ij}^{bd} v_{klcd} \notag \\
+&\quad - P(ab)P(ij) r_{ik}^{ac} t_{j}^{d} t_{l}^{b} v_{klcd} - P(ab)P(ij) r_{ik}^{ac} t_{j}^{d} v_{bkcd} \notag \\
+&\quad + P(ab)P(ij) r_{ik}^{ac} t_{l}^{b} v_{kljc} + P(ab)P(ij) r_{ik}^{ac} t_{jl}^{bd} v_{klcd} \notag \\
+&\quad + P(ab)P(ij) r_{ik}^{ac} v_{bkjc} + P(ab) r_{ij}^{ac} t_{k}^{d} v_{bkcd} \notag \\
+&\quad - P(ab) r_{ij}^{ac} t_{l}^{d} t_{k}^{b} v_{klcd} - \frac{1}{2}\,P(ab) r_{ij}^{ac} t_{kl}^{bd} v_{klcd} \notag \\
+&\quad + \frac{1}{2}\,r_{kl}^{ab} t_{i}^{c} t_{j}^{d} v_{klcd} - \frac{1}{2}\,P(ij) r_{kl}^{ab} t_{i}^{c} v_{kljc} \notag \\
+&\quad + \frac{1}{4}\,r_{kl}^{ab} t_{ij}^{cd} v_{klcd} + \frac{1}{2}\,r_{kl}^{ab} v_{klij} \notag \\
+&\quad - P(ij) r_{ik}^{ab} t_{l}^{c} v_{kljc} - P(ij) r_{ik}^{ab} t_{j}^{c} t_{l}^{d} v_{klcd} \notag \\
+&\quad - \frac{1}{2}\,P(ij) r_{ik}^{ab} t_{jl}^{cd} v_{klcd} + \frac{1}{2}\,r_{ij}^{ab} t_{k}^{c} t_{l}^{d} v_{klcd} \notag \\
+&\quad + \frac{1}{4}\,r_{ij}^{ab} t_{kl}^{cd} v_{klcd} - P(ij) r_0 t_{l}^{c} t_{ik}^{ab} v_{kljc} \notag \\
+&\quad + P(ij) r_0 t_{i}^{c} t_{l}^{d} t_{jk}^{ab} v_{klcd} + r_0 t_{i}^{c} t_{j}^{d} t_{k}^{a} t_{l}^{b} v_{klcd} \notag \\
+&\quad + P(ab) r_0 t_{i}^{c} t_{j}^{d} t_{k}^{a} v_{bkcd} + \frac{1}{2}\,r_0 t_{i}^{c} t_{j}^{d} t_{kl}^{ab} v_{klcd} \notag \\
+&\quad + r_0 t_{i}^{c} t_{j}^{d} v_{abcd} - P(ij) r_0 t_{i}^{c} t_{k}^{a} t_{l}^{b} v_{kljc} \notag \\
+&\quad - P(ab)P(ij) r_0 t_{i}^{c} t_{k}^{a} v_{bkjc} - \frac{1}{2}\,P(ij) r_0 t_{i}^{c} t_{kl}^{ab} v_{kljc} \notag \\
+&\quad - P(ij) r_0 t_{i}^{c} v_{abjc} + P(ab) r_0 t_{k}^{d} t_{ij}^{ac} v_{bkcd} \notag \\
+&\quad + P(ab) r_0 t_{l}^{d} t_{k}^{a} t_{ij}^{bc} v_{klcd} + P(ab)P(ij) r_0 t_{i}^{d} t_{k}^{a} t_{jl}^{bc} v_{klcd} \notag \\
+&\quad + P(ab)P(ij) r_0 t_{i}^{d} t_{jk}^{ac} v_{bkcd} + \frac{1}{2}\,r_0 t_{k}^{a} t_{l}^{b} t_{ij}^{cd} v_{klcd} \notag \\
+&\quad + r_0 t_{k}^{a} t_{l}^{b} v_{klij} + \frac{1}{2}\,P(ab) r_0 t_{k}^{a} t_{ij}^{cd} v_{bkcd} \notag \\
+&\quad + P(ab)P(ij) r_0 t_{k}^{a} t_{il}^{bc} v_{kljc} + P(ab) r_0 t_{k}^{a} v_{bkij} \notag \\
+&\quad + \frac{1}{2}\,P(ij) r_0 t_{il}^{cd} t_{jk}^{ab} v_{klcd} + \frac{1}{4}\,r_0 t_{ij}^{cd} t_{kl}^{ab} v_{klcd} \notag \\
+&\quad + \frac{1}{2}\,r_0 t_{ij}^{cd} v_{abcd} - \frac{1}{2}\,P(ab) r_0 t_{kl}^{ac} t_{ij}^{bd} v_{klcd} \notag \\
+&\quad + P(ab) r_0 t_{ik}^{ac} t_{jl}^{bd} v_{klcd} + P(ab)P(ij) r_0 t_{ik}^{ac} v_{bkjc} \notag \\
+&\quad + \frac{1}{2}\,r_0 t_{kl}^{ab} v_{klij} + r_0 v_{abij}
+\end{align}
+% END GENERATED H-right
+\subsection{Left action}
+% BEGIN GENERATED H-left
+\begin{align}
+(\sigma^{L}_{H})_0 &= E_{\mathrm{ref}} l_0 + f_{cd} l_{c}^{k} t_{k}^{d} \notag \\
+&\quad + \frac{1}{2}\,f_{cd} l_{ce}^{kl} t_{kl}^{de} + f_{ck} l_{c}^{k} \notag \\
+&\quad - f_{kc} l_{d}^{l} t_{l}^{c} t_{k}^{d} + f_{kc} l_{d}^{l} t_{kl}^{cd} \notag \\
+&\quad - \frac{1}{2}\,f_{kc} l_{de}^{lm} t_{l}^{c} t_{km}^{de} + \frac{1}{2}\,f_{kc} l_{de}^{lm} t_{k}^{e} t_{lm}^{cd} \notag \\
+&\quad + f_{kc} l_0 t_{k}^{c} - f_{kl} l_{c}^{l} t_{k}^{c} \notag \\
+&\quad - \frac{1}{2}\,f_{kl} l_{cd}^{lm} t_{km}^{cd} - l_{c}^{k} t_{l}^{c} t_{k}^{d} t_{m}^{e} v_{lmde} \notag \\
+&\quad + l_{c}^{k} t_{l}^{c} t_{m}^{d} v_{lmdk} - \frac{1}{2}\,l_{c}^{k} t_{l}^{c} t_{km}^{de} v_{lmde} \notag \\
+&\quad + l_{c}^{k} t_{k}^{d} t_{l}^{e} v_{clde} - l_{c}^{k} t_{l}^{d} v_{cldk} \notag \\
+&\quad + \frac{1}{2}\,l_{c}^{k} t_{k}^{e} t_{lm}^{cd} v_{lmde} + l_{c}^{k} t_{m}^{e} t_{kl}^{cd} v_{lmde} \notag \\
+&\quad + \frac{1}{2}\,l_{c}^{k} t_{lm}^{cd} v_{lmdk} + \frac{1}{2}\,l_{c}^{k} t_{kl}^{de} v_{clde} \notag \\
+&\quad + \frac{1}{4}\,l_{cd}^{kl} t_{m}^{c} t_{n}^{d} t_{k}^{e} t_{l}^{f} v_{mnef} + \frac{1}{2}\,l_{cd}^{kl} t_{m}^{c} t_{n}^{d} t_{k}^{e} v_{mnel} \notag \\
+&\quad + \frac{1}{8}\,l_{cd}^{kl} t_{m}^{c} t_{n}^{d} t_{kl}^{ef} v_{mnef} + \frac{1}{4}\,l_{cd}^{kl} t_{m}^{c} t_{n}^{d} v_{mnkl} \notag \\
+&\quad + \frac{1}{2}\,l_{cd}^{kl} t_{m}^{c} t_{k}^{e} t_{l}^{f} v_{dmef} + l_{cd}^{kl} t_{m}^{c} t_{k}^{e} v_{dmel} \notag \\
+&\quad - l_{cd}^{kl} t_{m}^{c} t_{l}^{f} t_{kn}^{de} v_{mnef} + \frac{1}{2}\,l_{cd}^{kl} t_{m}^{c} t_{n}^{f} t_{kl}^{de} v_{mnef} \notag \\
+&\quad - l_{cd}^{kl} t_{m}^{c} t_{kn}^{de} v_{mnel} + \frac{1}{4}\,l_{cd}^{kl} t_{m}^{c} t_{kl}^{ef} v_{dmef} \notag \\
+&\quad + \frac{1}{2}\,l_{cd}^{kl} t_{m}^{c} v_{dmkl} + \frac{1}{8}\,l_{cd}^{kl} t_{k}^{e} t_{l}^{f} t_{mn}^{cd} v_{mnef} \notag \\
+&\quad + \frac{1}{4}\,l_{cd}^{kl} t_{k}^{e} t_{l}^{f} v_{cdef} + \frac{1}{4}\,l_{cd}^{kl} t_{k}^{e} t_{mn}^{cd} v_{mnel} \notag \\
+&\quad + \frac{1}{2}\,l_{cd}^{kl} t_{k}^{e} v_{cdel} - \frac{1}{2}\,l_{cd}^{kl} t_{l}^{e} t_{n}^{f} t_{km}^{cd} v_{mnef} \notag \\
+&\quad + \frac{1}{2}\,l_{cd}^{kl} t_{n}^{e} t_{km}^{cd} v_{mnel} - l_{cd}^{kl} t_{l}^{f} t_{km}^{ce} v_{dmef} \notag \\
+&\quad + \frac{1}{2}\,l_{cd}^{kl} t_{m}^{f} t_{kl}^{ce} v_{dmef} - \frac{1}{4}\,l_{cd}^{kl} t_{km}^{cd} t_{ln}^{ef} v_{mnef} \notag \\
+&\quad + \frac{1}{16}\,l_{cd}^{kl} t_{mn}^{cd} t_{kl}^{ef} v_{mnef} + \frac{1}{8}\,l_{cd}^{kl} t_{mn}^{cd} v_{mnkl} \notag \\
+&\quad - \frac{1}{4}\,l_{cd}^{kl} t_{kl}^{ce} t_{mn}^{df} v_{mnef} + \frac{1}{2}\,l_{cd}^{kl} t_{km}^{ce} t_{ln}^{df} v_{mnef} \notag \\
+&\quad - l_{cd}^{kl} t_{km}^{ce} v_{dmel} + \frac{1}{8}\,l_{cd}^{kl} t_{kl}^{ef} v_{cdef} \notag \\
+&\quad + \frac{1}{4}\,l_{cd}^{kl} v_{cdkl} + \frac{1}{2}\,l_0 t_{k}^{c} t_{l}^{d} v_{klcd} \notag \\
+&\quad + \frac{1}{4}\,l_0 t_{kl}^{cd} v_{klcd} \\
+(\sigma^{L}_{H})_a^i &= E_{\mathrm{ref}} l_{a}^{i} + f_{cd} l_{ac}^{ik} t_{k}^{d} \notag \\
+&\quad + f_{ck} l_{ac}^{ik} + f_{ca} l_{c}^{i} \notag \\
+&\quad + f_{kc} l_{a}^{i} t_{k}^{c} - f_{kc} l_{ad}^{il} t_{l}^{c} t_{k}^{d} \notag \\
+&\quad + f_{kc} l_{ad}^{il} t_{kl}^{cd} - f_{kl} l_{ac}^{il} t_{k}^{c} \notag \\
+&\quad - f_{ka} l_{c}^{i} t_{k}^{c} - \frac{1}{2}\,f_{ka} l_{cd}^{il} t_{kl}^{cd} \notag \\
+&\quad - f_{ic} l_{a}^{k} t_{k}^{c} - \frac{1}{2}\,f_{ic} l_{ad}^{kl} t_{kl}^{cd} \notag \\
+&\quad - f_{ik} l_{a}^{k} + f_{ia} l_0 \notag \\
+&\quad - l_{c}^{k} t_{l}^{c} t_{k}^{d} v_{ilad} - l_{c}^{k} t_{l}^{c} v_{ilak} \notag \\
+&\quad + l_{c}^{k} t_{k}^{d} v_{icad} + l_{c}^{k} t_{kl}^{cd} v_{ilad} \notag \\
+&\quad + l_{c}^{k} v_{icak} - l_{a}^{k} t_{k}^{c} t_{l}^{d} v_{ilcd} \notag \\
+&\quad + l_{a}^{k} t_{l}^{c} v_{ilck} - \frac{1}{2}\,l_{a}^{k} t_{kl}^{cd} v_{ilcd} \notag \\
+&\quad - l_{c}^{i} t_{k}^{c} t_{l}^{d} v_{klad} + l_{c}^{i} t_{k}^{d} v_{ckad} \notag \\
+&\quad - \frac{1}{2}\,l_{c}^{i} t_{kl}^{cd} v_{klad} + \frac{1}{2}\,l_{a}^{i} t_{k}^{c} t_{l}^{d} v_{klcd} \notag \\
+&\quad + \frac{1}{4}\,l_{a}^{i} t_{kl}^{cd} v_{klcd} + \frac{1}{2}\,l_{cd}^{kl} t_{m}^{c} t_{kl}^{de} v_{imae} \notag \\
+&\quad - \frac{1}{2}\,l_{cd}^{kl} t_{l}^{e} t_{km}^{cd} v_{imae} - \frac{1}{2}\,l_{cd}^{kl} t_{km}^{cd} v_{imal} \notag \\
+&\quad + \frac{1}{2}\,l_{cd}^{kl} t_{kl}^{ce} v_{idae} + \frac{1}{2}\,l_{ac}^{kl} t_{m}^{c} t_{k}^{d} t_{l}^{e} v_{imde} \notag \\
+&\quad + l_{ac}^{kl} t_{m}^{c} t_{k}^{d} v_{imdl} + \frac{1}{4}\,l_{ac}^{kl} t_{m}^{c} t_{kl}^{de} v_{imde} \notag \\
+&\quad + \frac{1}{2}\,l_{ac}^{kl} t_{m}^{c} v_{imkl} - \frac{1}{2}\,l_{ac}^{kl} t_{k}^{d} t_{l}^{e} v_{icde} \notag \\
+&\quad - l_{ac}^{kl} t_{k}^{d} v_{icdl} - l_{ac}^{kl} t_{l}^{e} t_{km}^{cd} v_{imde} \notag \\
+&\quad + \frac{1}{2}\,l_{ac}^{kl} t_{m}^{e} t_{kl}^{cd} v_{imde} - l_{ac}^{kl} t_{km}^{cd} v_{imdl} \notag \\
+&\quad - \frac{1}{4}\,l_{ac}^{kl} t_{kl}^{de} v_{icde} - \frac{1}{2}\,l_{ac}^{kl} v_{ickl} \notag \\
+&\quad + \frac{1}{2}\,l_{cd}^{ik} t_{l}^{c} t_{m}^{d} t_{k}^{e} v_{lmae} + \frac{1}{2}\,l_{cd}^{ik} t_{l}^{c} t_{m}^{d} v_{lmak} \notag \\
+&\quad + l_{cd}^{ik} t_{l}^{c} t_{k}^{e} v_{dlae} - l_{cd}^{ik} t_{l}^{c} t_{km}^{de} v_{lmae} \notag \\
+&\quad + l_{cd}^{ik} t_{l}^{c} v_{dlak} + \frac{1}{4}\,l_{cd}^{ik} t_{k}^{e} t_{lm}^{cd} v_{lmae} \notag \\
+&\quad + \frac{1}{2}\,l_{cd}^{ik} t_{k}^{e} v_{cdae} + \frac{1}{2}\,l_{cd}^{ik} t_{m}^{e} t_{kl}^{cd} v_{lmae} \notag \\
+&\quad + \frac{1}{4}\,l_{cd}^{ik} t_{lm}^{cd} v_{lmak} - l_{cd}^{ik} t_{kl}^{ce} v_{dlae} \notag \\
+&\quad + \frac{1}{2}\,l_{cd}^{ik} v_{cdak} - l_{ac}^{ik} t_{l}^{c} t_{k}^{d} t_{m}^{e} v_{lmde} \notag \\
+&\quad + l_{ac}^{ik} t_{l}^{c} t_{m}^{d} v_{lmdk} - \frac{1}{2}\,l_{ac}^{ik} t_{l}^{c} t_{km}^{de} v_{lmde} \notag \\
+&\quad + l_{ac}^{ik} t_{k}^{d} t_{l}^{e} v_{clde} - l_{ac}^{ik} t_{l}^{d} v_{cldk} \notag \\
+&\quad + \frac{1}{2}\,l_{ac}^{ik} t_{k}^{e} t_{lm}^{cd} v_{lmde} + l_{ac}^{ik} t_{m}^{e} t_{kl}^{cd} v_{lmde} \notag \\
+&\quad + \frac{1}{2}\,l_{ac}^{ik} t_{lm}^{cd} v_{lmdk} + \frac{1}{2}\,l_{ac}^{ik} t_{kl}^{de} v_{clde} \notag \\
+&\quad + l_0 t_{k}^{c} v_{ikac} \\
+(\sigma^{L}_{H})_{ab}^{ij} &= E_{\mathrm{ref}} l_{ab}^{ij} - P(ab) f_{ca} l_{bc}^{ij} \notag \\
+&\quad + f_{kc} l_{ab}^{ij} t_{k}^{c} + P(ab) f_{ka} l_{bc}^{ij} t_{k}^{c} \notag \\
+&\quad + P(ij) f_{ic} l_{ab}^{jk} t_{k}^{c} + P(ij) f_{ik} l_{ab}^{jk} \notag \\
+&\quad + P(ab)P(ij) f_{ia} l_{b}^{j} + P(ab) l_{a}^{k} t_{k}^{c} v_{ijbc} \notag \\
+&\quad + P(ab) l_{a}^{k} v_{ijbk} + P(ij) l_{c}^{i} t_{k}^{c} v_{jkab} \notag \\
+&\quad - P(ij) l_{c}^{i} v_{jcab} + P(ab)P(ij) l_{a}^{i} t_{k}^{c} v_{jkbc} \notag \\
+&\quad - \frac{1}{2}\,P(ab) l_{ac}^{kl} t_{kl}^{cd} v_{ijbd} + \frac{1}{2}\,l_{ab}^{kl} t_{k}^{c} t_{l}^{d} v_{ijcd} \notag \\
+&\quad + l_{ab}^{kl} t_{k}^{c} v_{ijcl} + \frac{1}{4}\,l_{ab}^{kl} t_{kl}^{cd} v_{ijcd} \notag \\
+&\quad + \frac{1}{2}\,l_{ab}^{kl} v_{ijkl} - \frac{1}{2}\,P(ij) l_{cd}^{ik} t_{kl}^{cd} v_{jlab} \notag \\
+&\quad - P(ab)P(ij) l_{ac}^{ik} t_{l}^{c} t_{k}^{d} v_{jlbd} - P(ab)P(ij) l_{ac}^{ik} t_{l}^{c} v_{jlbk} \notag \\
+&\quad + P(ab)P(ij) l_{ac}^{ik} t_{k}^{d} v_{jcbd} + P(ab)P(ij) l_{ac}^{ik} t_{kl}^{cd} v_{jlbd} \notag \\
+&\quad + P(ab)P(ij) l_{ac}^{ik} v_{jcbk} - P(ij) l_{ab}^{ik} t_{k}^{c} t_{l}^{d} v_{jlcd} \notag \\
+&\quad + P(ij) l_{ab}^{ik} t_{l}^{c} v_{jlck} - \frac{1}{2}\,P(ij) l_{ab}^{ik} t_{kl}^{cd} v_{jlcd} \notag \\
+&\quad + \frac{1}{2}\,l_{cd}^{ij} t_{k}^{c} t_{l}^{d} v_{klab} + l_{cd}^{ij} t_{k}^{c} v_{dkab} \notag \\
+&\quad + \frac{1}{4}\,l_{cd}^{ij} t_{kl}^{cd} v_{klab} + \frac{1}{2}\,l_{cd}^{ij} v_{cdab} \notag \\
+&\quad - P(ab) l_{ac}^{ij} t_{k}^{c} t_{l}^{d} v_{klbd} + P(ab) l_{ac}^{ij} t_{k}^{d} v_{ckbd} \notag \\
+&\quad - \frac{1}{2}\,P(ab) l_{ac}^{ij} t_{kl}^{cd} v_{klbd} + \frac{1}{2}\,l_{ab}^{ij} t_{k}^{c} t_{l}^{d} v_{klcd} \notag \\
+&\quad + \frac{1}{4}\,l_{ab}^{ij} t_{kl}^{cd} v_{klcd} + l_0 v_{ijab}
+\end{align}
+% END GENERATED H-left
+\clearpage
+\section{One-body actions}\label{sec:field}
+The coefficient matrix $b_{pq}$ is arbitrary. Each side includes the occupied
+trace, the excitation and de-excitation blocks, and the virtual block.
+\subsection{Right action}
+% BEGIN GENERATED B-right
+\begin{align}
+(\sigma^{R}_{B})_0 &= b_{kc} r_{k}^{c} + b_{kc} r_0 t_{k}^{c} \notag \\
+&\quad + b_{kk} r_0 \\
+(\sigma^{R}_{B})_i^a &= - b_{kc} r_{i}^{c} t_{k}^{a} - b_{kc} r_{k}^{a} t_{i}^{c} \notag \\
+&\quad + b_{kc} r_{i}^{a} t_{k}^{c} + b_{kc} r_{ik}^{ac} \notag \\
+&\quad - b_{kc} r_0 t_{i}^{c} t_{k}^{a} + b_{kc} r_0 t_{ik}^{ac} \notag \\
+&\quad + b_{kk} r_{i}^{a} - b_{ki} r_{k}^{a} \notag \\
+&\quad - b_{ki} r_0 t_{k}^{a} + b_{ac} r_{i}^{c} \notag \\
+&\quad + b_{ac} r_0 t_{i}^{c} + b_{ai} r_0 \\
+(\sigma^{R}_{B})_{ij}^{ab} &= P(ij) b_{kc} r_{i}^{c} t_{jk}^{ab} + P(ab) b_{kc} r_{k}^{a} t_{ij}^{bc} \notag \\
+&\quad - P(ab)P(ij) b_{kc} r_{i}^{a} t_{j}^{c} t_{k}^{b} + P(ab)P(ij) b_{kc} r_{i}^{a} t_{jk}^{bc} \notag \\
+&\quad - P(ab) b_{kc} r_{ij}^{ac} t_{k}^{b} - P(ij) b_{kc} r_{ik}^{ab} t_{j}^{c} \notag \\
+&\quad + b_{kc} r_{ij}^{ab} t_{k}^{c} + P(ij) b_{kc} r_0 t_{i}^{c} t_{jk}^{ab} \notag \\
+&\quad + P(ab) b_{kc} r_0 t_{k}^{a} t_{ij}^{bc} + b_{kk} r_{ij}^{ab} \notag \\
+&\quad + P(ab)P(ij) b_{ki} r_{j}^{a} t_{k}^{b} + P(ij) b_{ki} r_{jk}^{ab} \notag \\
+&\quad + P(ij) b_{ki} r_0 t_{jk}^{ab} - P(ab)P(ij) b_{ac} r_{i}^{b} t_{j}^{c} \notag \\
+&\quad - P(ab) b_{ac} r_{ij}^{bc} - P(ab) b_{ac} r_0 t_{ij}^{bc} \notag \\
+&\quad + P(ab)P(ij) b_{ai} r_{j}^{b}
+\end{align}
+% END GENERATED B-right
+\subsection{Left action}
+% BEGIN GENERATED B-left
+\begin{align}
+(\sigma^{L}_{B})_0 &= b_{cd} l_{c}^{k} t_{k}^{d} + \frac{1}{2}\,b_{cd} l_{ce}^{kl} t_{kl}^{de} \notag \\
+&\quad + b_{ck} l_{c}^{k} - b_{kc} l_{d}^{l} t_{l}^{c} t_{k}^{d} \notag \\
+&\quad + b_{kc} l_{d}^{l} t_{kl}^{cd} - \frac{1}{2}\,b_{kc} l_{de}^{lm} t_{l}^{c} t_{km}^{de} \notag \\
+&\quad + \frac{1}{2}\,b_{kc} l_{de}^{lm} t_{k}^{e} t_{lm}^{cd} + b_{kc} l_0 t_{k}^{c} \notag \\
+&\quad + b_{kk} l_0 - b_{kl} l_{c}^{l} t_{k}^{c} \notag \\
+&\quad - \frac{1}{2}\,b_{kl} l_{cd}^{lm} t_{km}^{cd} \\
+(\sigma^{L}_{B})_a^i &= b_{cd} l_{ac}^{ik} t_{k}^{d} + b_{ck} l_{ac}^{ik} \notag \\
+&\quad + b_{ca} l_{c}^{i} + b_{kc} l_{a}^{i} t_{k}^{c} \notag \\
+&\quad - b_{kc} l_{ad}^{il} t_{l}^{c} t_{k}^{d} + b_{kc} l_{ad}^{il} t_{kl}^{cd} \notag \\
+&\quad + b_{kk} l_{a}^{i} - b_{kl} l_{ac}^{il} t_{k}^{c} \notag \\
+&\quad - b_{ka} l_{c}^{i} t_{k}^{c} - \frac{1}{2}\,b_{ka} l_{cd}^{il} t_{kl}^{cd} \notag \\
+&\quad - b_{ic} l_{a}^{k} t_{k}^{c} - \frac{1}{2}\,b_{ic} l_{ad}^{kl} t_{kl}^{cd} \notag \\
+&\quad - b_{ik} l_{a}^{k} + b_{ia} l_0 \\
+(\sigma^{L}_{B})_{ab}^{ij} &= - P(ab) b_{ca} l_{bc}^{ij} + b_{kc} l_{ab}^{ij} t_{k}^{c} \notag \\
+&\quad + b_{kk} l_{ab}^{ij} + P(ab) b_{ka} l_{bc}^{ij} t_{k}^{c} \notag \\
+&\quad + P(ij) b_{ic} l_{ab}^{jk} t_{k}^{c} + P(ij) b_{ik} l_{ab}^{jk} \notag \\
+&\quad + P(ab)P(ij) b_{ia} l_{b}^{j}
+\end{align}
+% END GENERATED B-left
+\section{One-body density}\label{sec:one}
+The labels below give the four blocks of the full density $\gamma^q_p$.
+The two mixed blocks are independent.
+% BEGIN GENERATED one
+\begin{align}
+\gamma^{j}_{i} &= \delta_{i j} l_{c}^{k} r_{k}^{c} + \frac{1}{4}\,\delta_{i j} l_{cd}^{kl} r_{kl}^{cd} \notag \\
+&\quad + \delta_{i j} l_0 r_0 - l_{c}^{j} r_{i}^{c} \notag \\
+&\quad - l_{c}^{j} r_0 t_{i}^{c} + l_{cd}^{jk} r_{k}^{c} t_{i}^{d} \notag \\
+&\quad - \frac{1}{2}\,l_{cd}^{jk} r_{ik}^{cd} - \frac{1}{2}\,l_{cd}^{jk} r_0 t_{ik}^{cd}
+\end{align}
+
+\begin{align}
+\gamma^{a}_{i} &= l_{c}^{k} r_{k}^{c} t_{i}^{a} - l_{c}^{k} r_{i}^{c} t_{k}^{a} \notag \\
+&\quad - l_{c}^{k} r_{k}^{a} t_{i}^{c} + l_{c}^{k} r_{ik}^{ac} \notag \\
+&\quad - l_{c}^{k} r_0 t_{i}^{c} t_{k}^{a} + l_{c}^{k} r_0 t_{ik}^{ac} \notag \\
+&\quad - l_{cd}^{kl} r_{k}^{c} t_{i}^{d} t_{l}^{a} + l_{cd}^{kl} r_{k}^{c} t_{il}^{ad} \notag \\
+&\quad - \frac{1}{2}\,l_{cd}^{kl} r_{i}^{c} t_{kl}^{ad} - \frac{1}{2}\,l_{cd}^{kl} r_{k}^{a} t_{il}^{cd} \notag \\
+&\quad + \frac{1}{4}\,l_{cd}^{kl} r_{kl}^{cd} t_{i}^{a} + \frac{1}{2}\,l_{cd}^{kl} r_{ik}^{cd} t_{l}^{a} \notag \\
+&\quad + \frac{1}{2}\,l_{cd}^{kl} r_{kl}^{ac} t_{i}^{d} + \frac{1}{2}\,l_{cd}^{kl} r_0 t_{i}^{d} t_{kl}^{ac} \notag \\
+&\quad - \frac{1}{2}\,l_{cd}^{kl} r_0 t_{k}^{a} t_{il}^{cd} + l_0 r_{i}^{a} \notag \\
+&\quad + l_0 r_0 t_{i}^{a}
+\end{align}
+
+\begin{align}
+\gamma^{i}_{a} &= l_{a}^{i} r_0 + l_{ac}^{ik} r_{k}^{c}
+\end{align}
+
+\begin{align}
+\gamma^{b}_{a} &= l_{a}^{k} r_{k}^{b} + l_{a}^{k} r_0 t_{k}^{b} \notag \\
+&\quad - l_{ac}^{kl} r_{k}^{c} t_{l}^{b} + \frac{1}{2}\,l_{ac}^{kl} r_{kl}^{bc} \notag \\
+&\quad + \frac{1}{2}\,l_{ac}^{kl} r_0 t_{kl}^{bc}
+\end{align}
+% END GENERATED one
+\clearpage
+\setlength{\jot}{4pt}
+\section{Two-body density}\label{sec:two}
+Reconstruct the other blocks by
+$\Gamma^{rs}_{pq}=-\Gamma^{rs}_{qp}=-\Gamma^{sr}_{pq}=\Gamma^{sr}_{qp}$. The displayed blocks include the reference contractions
+of Section~\ref{sec:dens}.
+% BEGIN GENERATED two
+\begin{align}
+\Gamma^{kl}_{ij} &= P(kl) \delta_{i k} \delta_{j l} l_{c}^{m} r_{m}^{c} + \frac{1}{4}\,P(kl) \delta_{i k} \delta_{j l} l_{cd}^{mn} r_{mn}^{cd} \notag \\
+&\quad + P(kl) \delta_{i k} \delta_{j l} l_0 r_0 - P(ij)P(kl) \delta_{i k} l_{c}^{l} r_{j}^{c} \notag \\
+&\quad - P(ij)P(kl) \delta_{i k} l_{c}^{l} r_0 t_{j}^{c} + P(ij)P(kl) \delta_{i k} l_{cd}^{lm} r_{m}^{c} t_{j}^{d} \notag \\
+&\quad - \frac{1}{2}\,P(ij)P(kl) \delta_{i k} l_{cd}^{lm} r_{jm}^{cd} - \frac{1}{2}\,P(ij)P(kl) \delta_{i k} l_{cd}^{lm} r_0 t_{jm}^{cd} \notag \\
+&\quad + P(ij) l_{cd}^{kl} r_{i}^{c} t_{j}^{d} + \frac{1}{2}\,l_{cd}^{kl} r_{ij}^{cd} \notag \\
+&\quad + l_{cd}^{kl} r_0 t_{i}^{c} t_{j}^{d} + \frac{1}{2}\,l_{cd}^{kl} r_0 t_{ij}^{cd}
+\end{align}
+
+\begin{align}
+\Gamma^{kc}_{ij} &= P(ij) \delta_{i k} l_{d}^{l} r_{l}^{d} t_{j}^{c} - P(ij) \delta_{i k} l_{d}^{l} r_{j}^{d} t_{l}^{c} \notag \\
+&\quad - P(ij) \delta_{i k} l_{d}^{l} r_{l}^{c} t_{j}^{d} + P(ij) \delta_{i k} l_{d}^{l} r_{jl}^{cd} \notag \\
+&\quad - P(ij) \delta_{i k} l_{d}^{l} r_0 t_{j}^{d} t_{l}^{c} + P(ij) \delta_{i k} l_{d}^{l} r_0 t_{jl}^{cd} \notag \\
+&\quad - P(ij) \delta_{i k} l_{de}^{lm} r_{l}^{d} t_{j}^{e} t_{m}^{c} + P(ij) \delta_{i k} l_{de}^{lm} r_{l}^{d} t_{jm}^{ce} \notag \\
+&\quad - \frac{1}{2}\,P(ij) \delta_{i k} l_{de}^{lm} r_{j}^{d} t_{lm}^{ce} - \frac{1}{2}\,P(ij) \delta_{i k} l_{de}^{lm} r_{l}^{c} t_{jm}^{de} \notag \\
+&\quad + \frac{1}{4}\,P(ij) \delta_{i k} l_{de}^{lm} r_{lm}^{de} t_{j}^{c} + \frac{1}{2}\,P(ij) \delta_{i k} l_{de}^{lm} r_{jl}^{de} t_{m}^{c} \notag \\
+&\quad + \frac{1}{2}\,P(ij) \delta_{i k} l_{de}^{lm} r_{lm}^{cd} t_{j}^{e} + \frac{1}{2}\,P(ij) \delta_{i k} l_{de}^{lm} r_0 t_{j}^{e} t_{lm}^{cd} \notag \\
+&\quad - \frac{1}{2}\,P(ij) \delta_{i k} l_{de}^{lm} r_0 t_{l}^{c} t_{jm}^{de} + P(ij) \delta_{i k} l_0 r_{j}^{c} \notag \\
+&\quad + P(ij) \delta_{i k} l_0 r_0 t_{j}^{c} - P(ij) l_{d}^{k} r_{i}^{d} t_{j}^{c} \notag \\
+&\quad + P(ij) l_{d}^{k} r_{i}^{c} t_{j}^{d} + l_{d}^{k} r_{ij}^{cd} \notag \\
+&\quad - P(ij) l_{d}^{k} r_0 t_{i}^{d} t_{j}^{c} + l_{d}^{k} r_0 t_{ij}^{cd} \notag \\
+&\quad + P(ij) l_{de}^{kl} r_{l}^{d} t_{i}^{e} t_{j}^{c} - l_{de}^{kl} r_{l}^{d} t_{ij}^{ce} \notag \\
+&\quad + P(ij) l_{de}^{kl} r_{i}^{d} t_{j}^{e} t_{l}^{c} - P(ij) l_{de}^{kl} r_{i}^{d} t_{jl}^{ce} \notag \\
+&\quad + l_{de}^{kl} r_{l}^{c} t_{i}^{d} t_{j}^{e} + \frac{1}{2}\,l_{de}^{kl} r_{l}^{c} t_{ij}^{de} \notag \\
+&\quad + \frac{1}{2}\,P(ij) l_{de}^{kl} r_{i}^{c} t_{jl}^{de} - \frac{1}{2}\,P(ij) l_{de}^{kl} r_{il}^{de} t_{j}^{c} \notag \\
+&\quad + \frac{1}{2}\,l_{de}^{kl} r_{ij}^{de} t_{l}^{c} - P(ij) l_{de}^{kl} r_{il}^{cd} t_{j}^{e} \notag \\
+&\quad + l_{de}^{kl} r_0 t_{i}^{d} t_{j}^{e} t_{l}^{c} + P(ij) l_{de}^{kl} r_0 t_{i}^{e} t_{jl}^{cd} \notag \\
+&\quad + \frac{1}{2}\,l_{de}^{kl} r_0 t_{l}^{c} t_{ij}^{de} + \frac{1}{2}\,P(ij) l_{de}^{kl} r_0 t_{i}^{c} t_{jl}^{de}
+\end{align}
+
+\begin{align}
+\Gamma^{cd}_{ij} &= P(cd) l_{e}^{k} r_{k}^{e} t_{i}^{c} t_{j}^{d} + l_{e}^{k} r_{k}^{e} t_{ij}^{cd} \notag \\
+&\quad - P(ij)P(cd) l_{e}^{k} r_{i}^{e} t_{k}^{c} t_{j}^{d} + P(ij) l_{e}^{k} r_{i}^{e} t_{jk}^{cd} \notag \\
+&\quad - P(ij)P(cd) l_{e}^{k} r_{k}^{c} t_{i}^{e} t_{j}^{d} + P(cd) l_{e}^{k} r_{k}^{c} t_{ij}^{de} \notag \\
+&\quad - P(ij)P(cd) l_{e}^{k} r_{i}^{c} t_{j}^{e} t_{k}^{d} + P(ij)P(cd) l_{e}^{k} r_{i}^{c} t_{jk}^{de} \notag \\
+&\quad + P(ij)P(cd) l_{e}^{k} r_{ik}^{ce} t_{j}^{d} - P(cd) l_{e}^{k} r_{ij}^{ce} t_{k}^{d} \notag \\
+&\quad - P(ij) l_{e}^{k} r_{ik}^{cd} t_{j}^{e} - P(ij)P(cd) l_{e}^{k} r_0 t_{i}^{e} t_{k}^{c} t_{j}^{d} \notag \\
+&\quad + P(ij) l_{e}^{k} r_0 t_{i}^{e} t_{jk}^{cd} + P(cd) l_{e}^{k} r_0 t_{k}^{c} t_{ij}^{de} \notag \\
+&\quad + P(ij)P(cd) l_{e}^{k} r_0 t_{i}^{c} t_{jk}^{de} - P(ij)P(cd) l_{ef}^{kl} r_{k}^{e} t_{i}^{f} t_{l}^{c} t_{j}^{d} \notag \\
+&\quad + P(ij) l_{ef}^{kl} r_{k}^{e} t_{i}^{f} t_{jl}^{cd} + P(cd) l_{ef}^{kl} r_{k}^{e} t_{l}^{c} t_{ij}^{df} \notag \\
+&\quad + P(ij)P(cd) l_{ef}^{kl} r_{k}^{e} t_{i}^{c} t_{jl}^{df} + P(ij) l_{ef}^{kl} r_{i}^{e} t_{j}^{f} t_{k}^{c} t_{l}^{d} \notag \\
+&\quad + \frac{1}{2}\,P(ij) l_{ef}^{kl} r_{i}^{e} t_{j}^{f} t_{kl}^{cd} - P(ij)P(cd) l_{ef}^{kl} r_{i}^{e} t_{k}^{c} t_{jl}^{df} \notag \\
+&\quad + \frac{1}{2}\,P(ij)P(cd) l_{ef}^{kl} r_{i}^{e} t_{j}^{c} t_{kl}^{df} + P(cd) l_{ef}^{kl} r_{k}^{c} t_{i}^{e} t_{j}^{f} t_{l}^{d} \notag \\
+&\quad + P(ij)P(cd) l_{ef}^{kl} r_{k}^{c} t_{i}^{f} t_{jl}^{de} + \frac{1}{2}\,P(cd) l_{ef}^{kl} r_{k}^{c} t_{l}^{d} t_{ij}^{ef} \notag \\
+&\quad + \frac{1}{2}\,P(ij)P(cd) l_{ef}^{kl} r_{k}^{c} t_{i}^{d} t_{jl}^{ef} + \frac{1}{2}\,P(ij)P(cd) l_{ef}^{kl} r_{i}^{c} t_{j}^{f} t_{kl}^{de} \notag \\
+&\quad - \frac{1}{2}\,P(ij)P(cd) l_{ef}^{kl} r_{i}^{c} t_{k}^{d} t_{jl}^{ef} + \frac{1}{4}\,P(cd) l_{ef}^{kl} r_{kl}^{ef} t_{i}^{c} t_{j}^{d} \notag \\
+&\quad + \frac{1}{4}\,l_{ef}^{kl} r_{kl}^{ef} t_{ij}^{cd} + \frac{1}{2}\,P(ij)P(cd) l_{ef}^{kl} r_{ik}^{ef} t_{l}^{c} t_{j}^{d} \notag \\
+&\quad - \frac{1}{2}\,P(ij) l_{ef}^{kl} r_{ik}^{ef} t_{jl}^{cd} + \frac{1}{2}\,l_{ef}^{kl} r_{ij}^{ef} t_{k}^{c} t_{l}^{d} \notag \\
+&\quad + \frac{1}{4}\,l_{ef}^{kl} r_{ij}^{ef} t_{kl}^{cd} + \frac{1}{2}\,P(ij)P(cd) l_{ef}^{kl} r_{kl}^{ce} t_{i}^{f} t_{j}^{d} \notag \\
+&\quad - \frac{1}{2}\,P(cd) l_{ef}^{kl} r_{kl}^{ce} t_{ij}^{df} - P(ij)P(cd) l_{ef}^{kl} r_{ik}^{ce} t_{j}^{f} t_{l}^{d} \notag \\
+&\quad + P(ij)P(cd) l_{ef}^{kl} r_{ik}^{ce} t_{jl}^{df} - \frac{1}{2}\,P(cd) l_{ef}^{kl} r_{ij}^{ce} t_{kl}^{df} \notag \\
+&\quad + \frac{1}{2}\,l_{ef}^{kl} r_{kl}^{cd} t_{i}^{e} t_{j}^{f} + \frac{1}{4}\,l_{ef}^{kl} r_{kl}^{cd} t_{ij}^{ef} \notag \\
+&\quad - \frac{1}{2}\,P(ij) l_{ef}^{kl} r_{ik}^{cd} t_{jl}^{ef} + l_{ef}^{kl} r_0 t_{i}^{e} t_{j}^{f} t_{k}^{c} t_{l}^{d} \notag \\
+&\quad + \frac{1}{2}\,l_{ef}^{kl} r_0 t_{i}^{e} t_{j}^{f} t_{kl}^{cd} + P(ij)P(cd) l_{ef}^{kl} r_0 t_{i}^{f} t_{k}^{c} t_{jl}^{de} \notag \\
+&\quad - \frac{1}{2}\,P(ij)P(cd) l_{ef}^{kl} r_0 t_{i}^{f} t_{j}^{c} t_{kl}^{de} + \frac{1}{2}\,l_{ef}^{kl} r_0 t_{k}^{c} t_{l}^{d} t_{ij}^{ef} \notag \\
+&\quad + \frac{1}{2}\,P(ij)P(cd) l_{ef}^{kl} r_0 t_{k}^{c} t_{i}^{d} t_{jl}^{ef} + \frac{1}{2}\,P(ij) l_{ef}^{kl} r_0 t_{il}^{ef} t_{jk}^{cd} \notag \\
+&\quad + \frac{1}{4}\,l_{ef}^{kl} r_0 t_{ij}^{ef} t_{kl}^{cd} - \frac{1}{2}\,P(cd) l_{ef}^{kl} r_0 t_{kl}^{ce} t_{ij}^{df} \notag \\
+&\quad + P(cd) l_{ef}^{kl} r_0 t_{ik}^{ce} t_{jl}^{df} + P(ij)P(cd) l_0 r_{i}^{c} t_{j}^{d} \notag \\
+&\quad + l_0 r_{ij}^{cd} + P(cd) l_0 r_0 t_{i}^{c} t_{j}^{d} \notag \\
+&\quad + l_0 r_0 t_{ij}^{cd}
+\end{align}
+
+\begin{align}
+\Gamma^{kl}_{ia} &= P(kl) \delta_{i k} l_{a}^{l} r_0 + P(kl) \delta_{i k} l_{ac}^{lm} r_{m}^{c} \notag \\
+&\quad + l_{ac}^{kl} r_{i}^{c} + l_{ac}^{kl} r_0 t_{i}^{c}
+\end{align}
+
+\begin{align}
+\Gamma^{kc}_{ia} &= \delta_{i k} l_{a}^{l} r_{l}^{c} + \delta_{i k} l_{a}^{l} r_0 t_{l}^{c} \notag \\
+&\quad - \delta_{i k} l_{ad}^{lm} r_{l}^{d} t_{m}^{c} + \frac{1}{2}\,\delta_{i k} l_{ad}^{lm} r_{lm}^{cd} \notag \\
+&\quad + \frac{1}{2}\,\delta_{i k} l_{ad}^{lm} r_0 t_{lm}^{cd} - l_{a}^{k} r_{i}^{c} \notag \\
+&\quad - l_{a}^{k} r_0 t_{i}^{c} - l_{ad}^{kl} r_{l}^{d} t_{i}^{c} \notag \\
+&\quad + l_{ad}^{kl} r_{i}^{d} t_{l}^{c} + l_{ad}^{kl} r_{l}^{c} t_{i}^{d} \notag \\
+&\quad - l_{ad}^{kl} r_{il}^{cd} + l_{ad}^{kl} r_0 t_{i}^{d} t_{l}^{c} \notag \\
+&\quad - l_{ad}^{kl} r_0 t_{il}^{cd}
+\end{align}
+
+\begin{align}
+\Gamma^{cd}_{ia} &= - P(cd) l_{a}^{k} r_{k}^{c} t_{i}^{d} + P(cd) l_{a}^{k} r_{i}^{c} t_{k}^{d} \notag \\
+&\quad + l_{a}^{k} r_{ik}^{cd} - P(cd) l_{a}^{k} r_0 t_{k}^{c} t_{i}^{d} \notag \\
+&\quad + l_{a}^{k} r_0 t_{ik}^{cd} + P(cd) l_{ae}^{kl} r_{k}^{e} t_{l}^{c} t_{i}^{d} \notag \\
+&\quad - l_{ae}^{kl} r_{k}^{e} t_{il}^{cd} + l_{ae}^{kl} r_{i}^{e} t_{k}^{c} t_{l}^{d} \notag \\
+&\quad + \frac{1}{2}\,l_{ae}^{kl} r_{i}^{e} t_{kl}^{cd} + P(cd) l_{ae}^{kl} r_{k}^{c} t_{i}^{e} t_{l}^{d} \notag \\
+&\quad - P(cd) l_{ae}^{kl} r_{k}^{c} t_{il}^{de} + \frac{1}{2}\,P(cd) l_{ae}^{kl} r_{i}^{c} t_{kl}^{de} \notag \\
+&\quad - \frac{1}{2}\,P(cd) l_{ae}^{kl} r_{kl}^{ce} t_{i}^{d} - P(cd) l_{ae}^{kl} r_{ik}^{ce} t_{l}^{d} \notag \\
+&\quad + \frac{1}{2}\,l_{ae}^{kl} r_{kl}^{cd} t_{i}^{e} + l_{ae}^{kl} r_0 t_{i}^{e} t_{k}^{c} t_{l}^{d} \notag \\
+&\quad + \frac{1}{2}\,l_{ae}^{kl} r_0 t_{i}^{e} t_{kl}^{cd} - P(cd) l_{ae}^{kl} r_0 t_{k}^{c} t_{il}^{de} \notag \\
+&\quad + \frac{1}{2}\,P(cd) l_{ae}^{kl} r_0 t_{i}^{c} t_{kl}^{de}
+\end{align}
+
+\begin{align}
+\Gamma^{kl}_{ab} &= l_{ab}^{kl} r_0
+\end{align}
+
+\begin{align}
+\Gamma^{kc}_{ab} &= l_{ab}^{kl} r_{l}^{c} + l_{ab}^{kl} r_0 t_{l}^{c}
+\end{align}
+
+\begin{align}
+\Gamma^{cd}_{ab} &= P(cd) l_{ab}^{kl} r_{k}^{c} t_{l}^{d} + \frac{1}{2}\,l_{ab}^{kl} r_{kl}^{cd} \notag \\
+&\quad + l_{ab}^{kl} r_0 t_{k}^{c} t_{l}^{d} + \frac{1}{2}\,l_{ab}^{kl} r_0 t_{kl}^{cd}
+\end{align}
+% END GENERATED two
+\clearpage
+\section{Verification and reproduction}
+\subhead{Two directions of a transition}
+Let $|0_R\rangle=e^T\refket$ and
+$\langle 0_L|=\refbra(1+\Lambda)e^{-T}$. For a transition from this
+ground-state bra to an independent right vector, impose zero overlap by setting
+\begin{equation}
+ r_0=-\lambda_a^i r_i^a-w\,\lambda_{ab}^{ij}r_{ij}^{ab}.
+\end{equation}
+In the opposite direction choose $R=1$ and $l_0=0$, retaining independent
+left singles and doubles. Both constructions give $S_{LR}=0$. Only the
+fully contracted reference terms then vanish identically. The terms involving
+one contraction and $d$ in Eq.~\eqref{eq:fulltwo} can still contribute.
+
+\subhead{Independent determinant calculation}
+The tests form $e^T$ and $e^{-T}$ as matrices on the full fixed-particle
+sector. They use complex amplitudes for both zero-overlap cases and for a
+general pair with nonzero complex overlap. For four electrons in four spatial
+orbitals, the singlet construction uses the 36 determinants with two electrons
+of each spin. The general spin-orbital construction uses all 70 determinants.
+The tests compare every block and check that tracing over spin recovers the
+spatial densities. A separate symbolic check sets $L=1+\Lambda$ and $R=1$
+and compares each block with its ground-state CCSD expression.
+
+\subhead{Reproducing the equations}
+From the repository root, run the following commands to verify the densities
+and rebuild both documents. The first command needs the symbolic test
+dependencies. The second also needs \texttt{latexmk} and pdfLaTeX.
+\begin{verbatim}
+python -m pytest -q tests/symbolic/test_eom_ccsd_rdms.py
+python dev/generate_eom_ccsd_documents.py --pdf
+\end{verbatim}
+Use \texttt{--check} in place of \texttt{--pdf} to compare the generated equations
+against the source without writing files.
+\begin{thebibliography}{4}
+\bibitem{stanton} J.~F. Stanton and R.~J. Bartlett,
+The equation of motion coupled-cluster method,
+\href{https://doi.org/10.1063/1.464746}{J. Chem. Phys. \textbf{98}, 7029--7039 (1993)}.
+\bibitem{hjo} T. Helgaker, P. J{\o}rgensen and J. Olsen,
+\href{https://doi.org/10.1002/9781119019572.ch13}{\textit{Molecular Electronic-Structure Theory}, Chap.~13},
+Wiley (2000).
+\bibitem{td} A.~S. Skeidsvoll et al.,
+Simulating weak-field attosecond processes with a Lanczos reduced basis approach
+to time-dependent equation-of-motion coupled-cluster theory,
+\href{https://doi.org/10.1103/PhysRevA.105.023103}{Phys. Rev. A \textbf{105}, 023103 (2022)}.
+\bibitem{koch} H. Koch, R. Kobayashi, A. S\'anchez de Mer\'as and P. J{\o}rgensen,
+Calculation of size-intensive transition moments from the coupled cluster singles
+and doubles linear response function,
+\href{https://doi.org/10.1063/1.466321}{J. Chem. Phys. \textbf{100}, 4393--4400 (1994)}.
+\end{thebibliography}
+\end{document}

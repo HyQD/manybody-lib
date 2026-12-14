@@ -67,9 +67,12 @@ def _normal_order(fields):
     return tuple(ordered), (-1) ** inversions
 
 
-def _hamiltonian_blocks():
+def _hamiltonian_blocks(*, one_body="f", two_body="v"):
+    """Normal-ordered vertices, optionally restricted to a one-body operator."""
     blocks = []
-    for rank in (1, 2):
+    for rank, name in enumerate((one_body, two_body), start=1):
+        if name is None:
+            continue
         for sectors in product((False, True), repeat=2 * rank):
             indices = tuple(
                 _orbital(label, virtual) for label, virtual in zip("pqrs", sectors)
@@ -79,7 +82,6 @@ def _hamiltonian_blocks():
                 _field(q, False, "H") for q in reversed(lower)
             )
             fields, sign = _normal_order(original)
-            name = "f" if rank == 1 else "v"
             blocks.append(
                 _Vertex(
                     fields,

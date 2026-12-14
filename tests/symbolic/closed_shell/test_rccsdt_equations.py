@@ -7,11 +7,8 @@ import pytest
 from scipy.linalg import expm
 
 from manybody_lib.symbolic.closed_shell import (
-    Delta,
     Expression,
     FOCK,
-    OrbitalDimension,
-    OrbitalSpace,
     RCCSD_LAMBDA1,
     RCCSD_LAMBDA2,
     RCCSD_T1,
@@ -30,8 +27,9 @@ from manybody_lib.symbolic.closed_shell.equations.rccsdt import (
     derive_rccsdt_right,
 )
 from manybody_lib.symbolic.closed_shell.manifolds.rccsdt import RCCSDT_LAMBDA3, RCCSDT_T3
-from tests.symbolic.closed_shell.test_rccsd_determinants import _operator_matrices
+from tests.symbolic.closed_shell.evaluate import evaluate
 from tests.symbolic.closed_shell.test_rccsdt_manifold import _column_symmetric_trial, _metric_action
+from tests.symbolic.determinant_matrices import closed_shell_matrices
 
 
 _RIGHT_SYMBOLS = (RCCSD_T1, RCCSD_T2, RCCSDT_T3)
@@ -72,7 +70,7 @@ def trial():
         - 2 * np.einsum("piqi->pq", u[:, occupied_block, :, occupied_block])
         + np.einsum("piiq->pq", u[:, occupied_block, occupied_block, :])
     )
-    reference, e, e2 = _operator_matrices(norb, nocc)
+    reference, e, e2 = closed_shell_matrices(norb, nocc)
     hamiltonian = np.einsum("pq,pqxy->xy", h, e) + 0.5 * np.einsum(
         "pqrs,pqrsxy->xy", u, e2
     )
@@ -121,33 +119,6 @@ def _equation_arrays(e_ref, f, u, t, lam):
     return arrays
 
 
-def _evaluate(expression, external, arrays, nocc, nvir):
-    dimensions = {OrbitalSpace.OCCUPIED: nocc, OrbitalSpace.VIRTUAL: nvir}
-    blocks = {OrbitalSpace.OCCUPIED: slice(nocc), OrbitalSpace.VIRTUAL: slice(nocc, None)}
-    result = np.zeros(tuple(dimensions[index.space] for index in external), dtype=complex)
-    for term in expression:
-        assert not term.operators
-        coefficient = complex(term.coefficient.real, term.coefficient.imag)
-        labels = {index: label for label, index in enumerate(dict.fromkeys(term.indices))}
-        operands = []
-        for factor in term.factors:
-            if isinstance(factor, OrbitalDimension):
-                coefficient *= dimensions[factor.space]
-                continue
-            if isinstance(factor, Delta):
-                assert factor.left.space is factor.right.space
-                value = np.eye(dimensions[factor.left.space])
-            else:
-                assert isinstance(factor, Tensor)
-                assert not factor.conjugated
-                value = arrays[factor.symbol]
-                if factor.symbol in (FOCK, TWO_ELECTRON):
-                    value = value[tuple(blocks[index.space] for index in factor.indices)]
-            operands.extend((value, [labels[index] for index in factor.indices]))
-        result += coefficient * np.einsum(*operands, [labels[index] for index in external])
-    return result
-
-
 @pytest.mark.parametrize("method,ranks", [(method, ranks) for method, _, ranks in _ORBITAL_CASES])
 def test_rccsdt_residuals_against_determinant_exponentials(trial, method, ranks):
     reference, hamiltonian, excitations, f, u, t, lam = trial
@@ -164,17 +135,17 @@ def test_rccsdt_residuals_against_determinant_exponentials(trial, method, ranks)
             _determinant_residuals(reference, hamiltonian, excitations, t_trial, lam_trial, ranks)
         )
         np.testing.assert_allclose(
-            _evaluate(right.energy, (), arrays, nocc, nvir), expected_energy, atol=2e-12
+            evaluate(right.energy, (), arrays, nocc, nvir), expected_energy, atol=2e-12
         )
         np.testing.assert_allclose(
-            _evaluate(left.lagrangian, (), arrays, nocc, nvir), expected_lagrangian, atol=2e-12
+            evaluate(left.lagrangian, (), arrays, nocc, nvir), expected_lagrangian, atol=2e-12
         )
         for rank in ranks:
             external = tuple(map(virtual, "abc"[:rank])) + tuple(map(occupied, "ijk"[:rank]))
             component = _COMPONENTS[rank - 1]
             for derived, expected in ((right, expected_right), (left, expected_left)):
                 np.testing.assert_allclose(
-                    _evaluate(getattr(derived, component), external, arrays, nocc, nvir),
+                    evaluate(getattr(derived, component), external, arrays, nocc, nvir),
                     expected[rank],
                     atol=2e-12,
                     rtol=2e-12,
