@@ -1,6 +1,5 @@
 """Compare native RCCSD expressions with literal spin-free determinant matrices."""
 
-from itertools import combinations, product
 from typing import NamedTuple
 
 import numpy as np
@@ -14,38 +13,9 @@ from manybody_lib.symbolic.closed_shell import (
     occupied,
     virtual,
 )
-from tests.symbolic.closed_shell.determinant_oracle import (
-    apply_E,
-    apply_e,
-    closed_shell_reference,
-    spin_orbital,
-)
 from tests.symbolic.closed_shell.test_ci_sigma_generation import _evaluate_component
 from tests.symbolic.closed_shell.test_rccsd_left import _symbolic_arrays, trial
-
-
-def _operator_matrices(norb, nocc):
-    # The spin-free words preserve N_alpha and N_beta separately.
-    occupations = tuple(combinations(range(norb), nocc))
-    determinants = tuple(
-        sum(1 << spin_orbital(p, 0) for p in alpha)
-        + sum(1 << spin_orbital(p, 1) for p in beta)
-        for alpha, beta in product(occupations, repeat=2)
-    )
-    rows = {det: row for row, det in enumerate(determinants)}
-    size = len(determinants)
-    bit_reference = next(iter(closed_shell_reference(norb, nocc)))
-    reference = np.eye(size)[rows[bit_reference]]
-
-    def operator_matrices(operator, nindices):
-        matrices = np.zeros((norb,) * nindices + (size, size))
-        for indices in np.ndindex((norb,) * nindices):
-            for column, ket in enumerate(determinants):
-                for bra, phase in operator({ket: 1}, *indices).items():
-                    matrices[indices + (rows[bra], column)] = phase.real
-        return matrices
-
-    return reference, operator_matrices(apply_E, 2), operator_matrices(apply_e, 4)
+from tests.symbolic.determinant_matrices import closed_shell_matrices
 
 
 class _DeterminantExpectations(NamedTuple):
@@ -62,7 +32,7 @@ def _determinant_expectations(f, u, t1, t2, l1, l2):
     """Evaluate the CC operators as matrices with virtual-first t and Lambda."""
     nvir, nocc = t1.shape
     norb = nocc + nvir
-    reference, E, e = _operator_matrices(norb, nocc)
+    reference, E, e = closed_shell_matrices(norb, nocc)
     o = slice(0, nocc)
     h = (
         f

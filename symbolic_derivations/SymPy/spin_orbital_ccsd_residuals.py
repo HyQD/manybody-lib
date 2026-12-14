@@ -83,9 +83,10 @@ class CCSDPrinter(LatexPrinter):
         return f"{sign}{permutations} {operand}"
 
 
-def latex_equations(equations):
+def latex_equations(equations, *, printer=None):
     """Render equations using aligned continuation rows."""
-    printer = CCSDPrinter()
+    if printer is None:
+        printer = CCSDPrinter()
     rows = []
     for name, expression in equations.items():
         printer.set_index_labels(expression)

@@ -1,0 +1,305 @@
+% Rebuild with python dev/generate_eom_ccsd_documents.py --document factorized --pdf
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,fancyhdr,booktabs}
+\usepackage[left=22mm,right=22mm,top=24mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\hypersetup{pdftitle={Factorized EOM-CCSD actions},pdfauthor={manybody-lib}}
+\definecolor{ink}{HTML}{183553}
+\definecolor{teal}{HTML}{006B68}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}EOM-CCSD \,/\, Factorized actions}
+\fancyhead[R]{\small\sffamily\color{teal}\nouppercase{\leftmark}}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}manybody-lib \enspace / \enspace Symbolic derivations}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\jot}{3pt}
+\raggedbottom
+\numberwithin{equation}{section}
+\newcommand{\subhead}[1]{\par\medskip{\large\sffamily\bfseries\color{teal}#1}\par\nobreak}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Pcol}{\mathcal P^{ab}_{ij}}
+\newcommand{\ketref}{|\Phi_0\rangle}
+\begin{document}
+\thispagestyle{plain}
+{\sffamily\bfseries\color{teal} MANYBODY-LIB \enspace / \enspace SYMBOLIC DERIVATIONS}\par
+{\Huge\sffamily\bfseries\color{ink}Factorized EOM-CCSD actions}\par
+{\large\sffamily Spin orbitals and closed-shell singlets in the HJO coordinates}\par
+\medskip
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr lr@{}}
+\toprule
+\hyperref[prep]{Preparation and particle ladder} & \pageref{prep} &
+\hyperref[so]{Spin-orbital actions} & \pageref{so}\\
+\hyperref[blocks]{Fixed operator blocks} & \pageref{blocks} &
+\hyperref[hjo]{Closed-shell actions} & \pageref{hjo}\\
+\hyperref[field]{One-body fields and checks} & \pageref{field} &
+\hyperref[refs]{References} & \pageref{refs}\\
+\bottomrule
+\end{tabular*}
+\section{The full projected operator}
+Let $\bar H=e^{-T}He^T$ with $T=T_1+T_2$. The cluster amplitudes are
+arbitrary. We retain the full electronic energy and use occupied labels
+$i,j,k,l,m,n$ and virtual labels $a,b,c,d,e,f$. Repeated indices are
+summed. For compactness, $F_{pq}=F^p_q$ and $W_{pqrs}=W^{pq}_{rs}$.
+The singles and doubles coordinates on either side are ordered $ai$ and
+$abij$. The bilinear pairing is
+\begin{equation}
+ (l,r)_M=l_0r_0+l_a^i r_i^a+w\,l_{ab}^{ij}r_{ij}^{ab},
+ \qquad M=\mathrm{diag}(1,I,wI).
+\end{equation}
+Doubles occupy a symmetry subspace. Write $P_{ab}$ and $P_{ij}$ for
+unsigned index swaps and $\Pcol=1+P_{ab}P_{ij}$. The projector $\Pi$
+acts on the raw doubles result $Z$ on either side.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Coordinates & $w$ & $\sigma_2=\Pi Z$\\
+\midrule
+Spin orbitals & $1/4$ & $\tfrac14(1-P_{ab})(1-P_{ij})Z$\\
+Closed-shell singlets \cite{hjo} & $1/2$ & $\tfrac12\Pcol Z$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The HJO doubles dual is $Y_{ab}^{ij}=\frac13 E^j_b E^i_a+\frac16 E^i_b E^j_a$
+for the excitation $E^a_i E^b_j$, where $E^p_q=\sum_s a^\dagger_{ps}a_{qs}$.
+The singles dual is $E^i_a/2$. The weights include coincident columns.
+
+\subhead{From CCSD residuals to unshifted sigma vectors}
+Let $(\E,\Omega_1,\Omega_2)$ be the projected reference column of
+$\bar H$. On the excitation space write $J=D_T\Omega$ and
+$(\eta,r_{\rm ex})_M=D_T\E[r_{\rm ex}]$. Commuting excitation operators
+give $D_T\bar H[r_{\rm ex}]=[\bar H,R_{\rm ex}]$. In
+$\bar H R_{\rm ex}\ketref=[\bar H,R_{\rm ex}]\ketref+
+R_{\rm ex}\bar H\ketref$, the second term contributes $\E r_{\rm ex}$
+and a product of singles. Thus \cite{eom,gs}
+\begin{align}
+ \sigma^R_0&=\E r_0+(\eta,r_{\rm ex})_M,&
+ \sigma^L_0&=\E l_0+(l_{\rm ex},\Omega)_M,\\
+ \sigma^R_{\rm ex}&=r_0\Omega+(\E I+J+C)r_{\rm ex},&
+ \sigma^L_{\rm ex}&=l_0\eta+(\E I+J^\sharp+C^\sharp)l_{\rm ex},\\
+ (Cr)_2&=w^{-1}\Pi[r_i^a\Omega_j^b],&
+ (C^\sharp l)_{ai}&=l_{ab}^{ij}\Omega_j^b .
+\end{align}
+Here $A^\sharp=M^{-1}A^{\mathsf T}M$ on the relevant subspace.
+There is no complex conjugation. The remaining blocks of $C$ vanish.
+The homogeneous $\Lambda$ equations supply $J^\sharp l_{\rm ex}$.
+Transposing each contraction with its metric weight gives the right action.
+
+\clearpage
+\section{Operator preparation and the particle ladder}\label{prep}
+Write $g=v$ for antisymmetrized spin-orbital integrals and $g=u$ for
+ordinary spatial integrals in physicists' order. Define $d=1$ for spin
+orbitals and $d=2$ for HJO, with $k=2w$. Introduce the combination
+$K_{pqrs}=v_{pqrs}$ or $K_{pqrs}=2u_{pqrs}-u_{pqsr}$, respectively.
+The input matrix $h$ contains the bare electronic one-body operator.
+\begin{align}
+ f_{pq}&=h_{pq}+K_{piqi},&
+ E_{\rm ref}&=\tfrac d2(h_{ii}+f_{ii}),\\
+ \E &= E_{\rm ref}+d f_{ia}t_i^a
+   +\tfrac d2 K_{ijab}(t_i^a t_j^b+k t_{ij}^{ab}).
+\end{align}
+The reference residuals $\Omega_1,\Omega_2$ are the usual right CCSD
+projections of $\bar H$ with the same $f,g,T$. Preparation evaluates
+both once. No diagonal Fock assumption enters the construction.
+
+\subhead{Triangular singles rotation}
+Embed $t_i^a$ in the virtual--occupied block of a matrix $S$ with all
+other entries zero. Since $S^2=0$, the orbital factors of the similarity
+transform are $A=I-S$ and $B=I+S$. Normal ordering again at the original
+reference gives
+\begin{align}
+ \tilde g_{pqrs} &= A_{pP} A_{qQ}\,g_{PQRS}\,B_{Rr} B_{Ss},\\
+ \tilde f_{pq} &= A_{pP}\big(f_{PQ}+K_{PmQe}t_m^e\big) B_{Qq}.
+\end{align}
+Capital dummy indices run over the full orbital basis. In spatial
+coordinates $\tilde L_{pqrs}=2\tilde u_{pqrs}-\tilde u_{pqsr}$.
+The $oovv$ interaction block is unchanged. The next page gives the
+additional $T_2$ dressing. A block with a tilde contains the singles
+rotation. A bare $u$ or $v$ in a ladder contraction retains the original
+integrals.
+
+\subhead{Avoiding a dressed four-virtual array}
+The formal ladder acting on the left doubles contains
+$\tilde g_{efab}+k\,t_{mn}^{ef}g_{mnab}$. Expand its two creation legs.
+The two linear terms in $t_1$ give equal contributions after the final
+projection. This yields
+\begin{align}
+ X^L_{emij}&=l_{ef}^{ij}t_m^f,\\
+ Y^L_{mnij}&=X^L_{enij}t_m^e+k\,l_{ef}^{ij}t_{mn}^{ef},\\
+ (\sigma^L_2)_{\rm ladder}
+ &= k\,\Pi\!\left[l_{ef}^{ij}g_{efab}
+              -2X^L_{emij}g_{emab}+Y^L_{mnij}g_{mnab}\right].
+\end{align}
+The right action reverses these contractions. Its $X^R,Y^R$ already
+include the weights from this reversal. Both directions use one packed
+bare matrix on virtual pairs. Each binary contraction has at most six
+distinct labels. No intermediate has more than four indices.
+
+\clearpage
+\section{Fixed similarity-transformed blocks}\label{blocks}
+Only the following one- and two-body blocks, the reference column and
+the ingredients of the remaining contractions must survive preparation.
+The mixed spatial blocks $W_{mbej}$ and $W_{mbje}$ are independent.
+Spin-orbital antisymmetry relates the two orientations.
+
+\subhead{Spin orbitals}
+The blocks follow the unperturbed CCSD $\Lambda$ factorization of Gauss
+and Stanton \cite{gs}, written after the singles rotation.
+% BEGIN GENERATED spin-blocks
+\begin{align}
+F_{ae} &= \tilde f_{ae} -\tfrac{1}{2}t^{af}_{mn}\,\tilde v_{mnef} \\
+F_{mi} &= \tilde f_{mi} +\tfrac{1}{2}t^{ef}_{in}\,\tilde v_{mnef} \\
+F_{me} &= \tilde f_{me} \\
+W_{mnij} &= \tilde v_{mnij} +\tfrac{1}{2}t^{ef}_{ij}\,\tilde v_{mnef} \\
+W_{mbej} &= \tilde v_{mbej} -t^{fb}_{jn}\,\tilde v_{mnef} \\
+W_{abei} &= \tilde v_{abei} -F_{me}\,t^{ab}_{mi} +\tfrac{1}{2}t^{ab}_{mn}\,\tilde v_{mnei} \notag\\ &\quad -t^{af}_{mi}\,\tilde v_{mbef} +t^{bf}_{mi}\,\tilde v_{maef} \\
+W_{mbij} &= \tilde v_{mbij} -F_{me}\,t^{be}_{ij} +\tfrac{1}{2}t^{ef}_{ij}\,\tilde v_{mbef} \notag\\ &\quad +t^{be}_{jn}\,\tilde v_{mnie} -t^{be}_{in}\,\tilde v_{mnje}
+\end{align}
+% END GENERATED spin-blocks
+
+\subhead{Closed-shell singlets}
+The exchange combination $\tilde L$ acts on the last two slots. The $W$
+blocks use the same coordinates as the closed-shell CCSD $\Lambda$ residuals.
+% BEGIN GENERATED hjo-blocks
+\begin{align}
+F_{ae} &= \tilde f_{ae} -t^{af}_{mn}\,\tilde L_{mnef} \\
+F_{mi} &= \tilde f_{mi} +t^{ef}_{in}\,\tilde L_{mnef} \\
+F_{me} &= \tilde f_{me} \\
+W_{mnij} &= \tilde u_{mnij} +t^{ef}_{ij}\,\tilde u_{mnef} \\
+W_{mbej} &= \tilde u_{mbej} -t^{fb}_{jn}\,\tilde u_{mnef} +t^{bf}_{jn}\,\tilde L_{mnef} \\
+W_{mbje} &= \tilde u_{mbje} -t^{fb}_{jn}\,\tilde u_{mnfe} \\
+W_{abei} &= \tilde u_{abei} -F_{me}\,t^{ab}_{mi} +t^{ab}_{mn}\,\tilde u_{mnei} \notag\\ &\quad -t^{fa}_{im}\,\tilde u_{mbef} -t^{fb}_{im}\,\tilde u_{amef} +t^{fb}_{mi}\,\tilde L_{amef} \\
+W_{mbij} &= \tilde u_{mbij} +F_{me}\,t^{eb}_{ij} +t^{ef}_{ij}\,\tilde u_{mbef} \notag\\ &\quad -t^{eb}_{in}\,\tilde u_{mnej} -t^{eb}_{jn}\,\tilde u_{mnie} +t^{be}_{jn}\,\tilde L_{mnie}
+\end{align}
+% END GENERATED hjo-blocks
+The $G$ contractions on the following pages depend on the trial vector.
+They collect the contributions in which the trial connects to a $T_2$
+vertex as well as to the transformed operator. This avoids storing a
+six-index block of $\bar H$.
+
+\clearpage
+\section{Spin-orbital actions}\label{so}
+For both actions, apply the signed projector
+$\sigma^{R,L}_{abij}=\tfrac14(1-P_{ab})(1-P_{ij})Z^{R,L}_{abij}$
+once after summing the raw doubles terms.
+\begingroup\setlength{\jot}{3pt}
+\subhead{Right action}
+% BEGIN GENERATED spin-right
+\begin{align}
+Y^R_{mnij} &= \tfrac{1}{8}r^{ef}_{ij}\,v_{mnef} \\
+X^R_{emij} &= -\tfrac{1}{4}r^{fa}_{ij}\,v_{emfa} +Y^R_{nmij}\,t^{e}_{n} \\
+G^R_{mi} &= -\tfrac{1}{2}v_{nmef}\,r^{ef}_{ni} -\tilde v_{mnie}\,r^{e}_{n} \\
+G^R_{ae} &= \tfrac{1}{2}v_{mnfe}\,r^{fa}_{mn} -\tilde v_{amef}\,r^{f}_{m} \\
+\sigma^{R}_0 &= \tfrac{1}{4}v_{mnef}\,r^{ef}_{mn} +F_{me}\,r^{e}_{m} +r_0\,\mathcal E \\
+\sigma^R_{ai} &= \tfrac{1}{2}r^{ef}_{im}\,\tilde v_{amef} -\tfrac{1}{2}r^{ae}_{mn}\,\tilde v_{mnie} +r^{ae}_{im}\,F_{me} +r^{e}_{i}\,F_{ae} \notag\\ &\quad -F_{mi}\,r^{a}_{m} +W_{maei}\,r^{e}_{m} +r^{a}_{i}\,\mathcal E +r_0\,\Omega^{a}_{i} \\
+Z^R_{abij} &= 2r^{ae}_{ij}\,F_{be} -2r^{ab}_{im}\,F_{mj} +\tfrac{1}{2}r^{ab}_{mn}\,W_{mnij} +4r^{ae}_{im}\,W_{mbej} \notag\\ &\quad +\tfrac{1}{2}r^{ef}_{ij}\,v_{abef} +r^{ab}_{ij}\,\mathcal E +2r^{e}_{i}\,W_{abej} -2W_{mbij}\,r^{a}_{m} \notag\\ &\quad +4r^{a}_{i}\,\Omega^{b}_{j} +r_0\,\Omega^{ab}_{ij} +2Y^R_{mnij}\,t^{ab}_{mn} +4X^R_{amij}\,t^{b}_{m} \notag\\ &\quad +2t^{ab}_{mj}\,G^R_{mi} -2G^R_{ae}\,t^{eb}_{ij}
+\end{align}
+% END GENERATED spin-right
+\subhead{Left action}
+% BEGIN GENERATED spin-left
+\begin{align}
+G^L_{ae} &= -\tfrac{1}{2}l^{mn}_{af}\,t^{ef}_{mn} \\
+G^L_{mi} &= \tfrac{1}{2}t^{ef}_{mn}\,l^{in}_{ef} \\
+X^L_{emij} &= l^{ij}_{ef}\,t^{f}_{m} \\
+Y^L_{mnij} &= X^L_{enij}\,t^{e}_{m} +\tfrac{1}{2}l^{ij}_{ef}\,t^{ef}_{mn} \\
+\sigma^{L}_0 &= l_0\,\mathcal E +l^{m}_{e}\,\Omega^{e}_{m} +\tfrac{1}{4}l^{mn}_{ef}\,\Omega^{ef}_{mn} \\
+\sigma^L_{ai} &= F_{ia}\,l_0 +l^{i}_{e}\,F_{ea} -F_{im}\,l^{m}_{a} +W_{ieam}\,l^{m}_{e} \notag\\ &\quad +\tfrac{1}{2}l^{im}_{ef}\,W_{efam} -\tfrac{1}{2}W_{iemn}\,l^{mn}_{ae} -\tilde v_{eifa}\,G^L_{ef} -\tilde v_{mina}\,G^L_{mn} \notag\\ &\quad +l^{i}_{a}\,\mathcal E +l^{im}_{ae}\,\Omega^{e}_{m} \\
+Z^L_{abij} &= v_{ijab}\,l_0 +2l^{ij}_{ae}\,F_{eb} -2l^{im}_{ab}\,F_{jm} +\tfrac{1}{2}l^{mn}_{ab}\,W_{ijmn} \notag\\ &\quad +2l^{i}_{e}\,\tilde v_{ejab} -2l^{m}_{a}\,\tilde v_{ijmb} +4l^{im}_{ae}\,W_{jebm} +4l^{i}_{a}\,F_{jb} \notag\\ &\quad +2v_{ijae}\,G^L_{be} -2v_{imab}\,G^L_{mj} +\tfrac{1}{2}l^{ij}_{ef}\,v_{efab} -X^L_{emij}\,v_{emab} \notag\\ &\quad +\tfrac{1}{2}Y^L_{mnij}\,v_{mnab} +l^{ij}_{ab}\,\mathcal E
+\end{align}
+% END GENERATED spin-left
+\endgroup
+
+\clearpage
+\section{Closed-shell singlet actions}\label{hjo}
+Use $\sigma^{R,L}_{abij}=\tfrac12\Pcol Z^{R,L}_{abij}$. In particular,
+the two contributions coincide for identical columns and their average
+has unit weight. Individual exchanges of occupied or virtual indices
+are retained explicitly.
+\begingroup\setlength{\jot}{3pt}
+\subhead{Right action}
+% BEGIN GENERATED hjo-right
+\begin{align}
+Y^R_{mnij} &= \tfrac{1}{2}r^{ef}_{ij}\,u_{mnef} \\
+X^R_{emij} &= -r^{fa}_{ij}\,u_{emfa} +Y^R_{nmij}\,t^{e}_{n} \\
+G^R_{mi} &= -r^{ef}_{in}\,\tilde L_{mnef} -\tilde L_{mnie}\,r^{e}_{n} \\
+G^R_{ae} &= \tilde L_{mnef}\,r^{af}_{mn} -\tilde L_{amef}\,r^{f}_{m} \\
+\sigma^{R}_0 &= \tilde L_{mnef}\,r^{ef}_{mn} +2F_{me}\,r^{e}_{m} +r_0\,\mathcal E \\
+\sigma^R_{ai} &= 2r^{ae}_{im}\,F_{me} -r^{ae}_{mi}\,F_{me} +r^{ef}_{im}\,\tilde L_{amef} -r^{ea}_{mn}\,\tilde L_{nmie} \notag\\ &\quad +r^{e}_{i}\,F_{ae} -F_{mi}\,r^{a}_{m} +2W_{maei}\,r^{e}_{m} -W_{maie}\,r^{e}_{m} \notag\\ &\quad +r^{a}_{i}\,\mathcal E +r_0\,\Omega^{a}_{i} \\
+Z^R_{abij} &= 2r^{eb}_{ij}\,F_{ae} -2F_{mi}\,r^{ab}_{mj} +W_{mnij}\,r^{ab}_{mn} +4W_{maei}\,r^{eb}_{mj} \notag\\ &\quad -2W_{maie}\,r^{eb}_{mj} -2r^{ea}_{jm}\,W_{mbie} -2r^{eb}_{jm}\,W_{maei} +r^{ef}_{ij}\,u_{abef} \notag\\ &\quad +r^{ab}_{ij}\,\mathcal E +2r^{e}_{i}\,W_{abej} -2W_{mbij}\,r^{a}_{m} +2r^{a}_{i}\,\Omega^{b}_{j} \notag\\ &\quad +r_0\,\Omega^{ab}_{ij} +2Y^R_{mnij}\,t^{ab}_{mn} +2X^R_{amij}\,t^{b}_{m} +2t^{ab}_{mj}\,G^R_{mi} \notag\\ &\quad -2G^R_{ae}\,t^{eb}_{ij}
+\end{align}
+% END GENERATED hjo-right
+\subhead{Left action}
+% BEGIN GENERATED hjo-left
+\begin{align}
+G^L_{ae} &= -l^{mn}_{af}\,t^{ef}_{mn} \\
+G^L_{mi} &= t^{ef}_{mn}\,l^{in}_{ef} \\
+X^L_{emij} &= l^{ij}_{ef}\,t^{f}_{m} \\
+Y^L_{mnij} &= X^L_{enij}\,t^{e}_{m} +l^{ij}_{ef}\,t^{ef}_{mn} \\
+\sigma^{L}_0 &= l_0\,\mathcal E +l^{m}_{e}\,\Omega^{e}_{m} +\tfrac{1}{2}l^{mn}_{ef}\,\Omega^{ef}_{mn} \\
+\sigma^L_{ai} &= 2F_{ia}\,l_0 +l^{i}_{e}\,F_{ea} -F_{im}\,l^{m}_{a} +2W_{ieam}\,l^{m}_{e} \notag\\ &\quad -W_{iema}\,l^{m}_{e} +l^{im}_{ef}\,W_{efam} -W_{iemn}\,l^{mn}_{ae} -\tilde L_{eifa}\,G^L_{ef} \notag\\ &\quad -\tilde L_{mina}\,G^L_{mn} +l^{i}_{a}\,\mathcal E +l^{im}_{ae}\,\Omega^{e}_{m} \\
+Z^L_{abij} &= 2\tilde L_{ijab}\,l_0 +4l^{i}_{a}\,F_{jb} -2l^{j}_{a}\,F_{ib} +2l^{ij}_{eb}\,F_{ea} \notag\\ &\quad -2F_{im}\,l^{mj}_{ab} +W_{ijmn}\,l^{mn}_{ab} +2l^{i}_{e}\,\tilde L_{ejab} -2l^{m}_{b}\,\tilde L_{jima} \notag\\ &\quad +4W_{ieam}\,l^{mj}_{eb} -2W_{iema}\,l^{mj}_{eb} -2l^{mi}_{be}\,W_{jema} -2l^{mi}_{eb}\,W_{jeam} \notag\\ &\quad +2\tilde L_{ijeb}\,G^L_{ae} -2G^L_{mi}\,\tilde L_{mjab} +l^{ij}_{ef}\,u_{efab} -2X^L_{emij}\,u_{emab} \notag\\ &\quad +Y^L_{mnij}\,u_{mnab} +l^{ij}_{ab}\,\mathcal E
+\end{align}
+% END GENERATED hjo-left
+\endgroup
+
+\clearpage
+\section{One-body operators and checks}\label{field}
+For a fixed one-body component $b$, set $h=b$ and remove the interaction
+from the previous equations. The remaining three Fock blocks and
+reference projections are
+\begin{align}
+ F_{me}&=b_{me},&
+ F_{ae}&=b_{ae}-t_m^a b_{me},&
+ F_{mi}&=b_{mi}+b_{me}t_i^e,\\
+ \E_b&=d\big(b_{ii}+b_{me}t_m^e\big).
+\end{align}
+Define $D_{ij}^{ab}=t_{ij}^{ab}$ for spin orbitals and
+$D_{ij}^{ab}=2t_{ij}^{ab}-t_{ij}^{ba}$ for spatial orbitals. Then
+\begin{align}
+ (\Omega_b)^a_i&=b_{ai}+b_{ae}t_i^e-t_m^a F_{mi}+F_{me}D^{ae}_{im},\\
+ (\Omega_b)^{ab}_{ij}&=\Pcol\!\left[t_{ij}^{ae}F_{be}-t_{im}^{ab}F_{mj}\right].
+\end{align}
+Here the simultaneous column sum applies in both representations.
+The only surviving $W$ terms are $W_{abei}=-F_{me}t^{ab}_{mi}$
+and $W_{mbij}=F_{me}t^{eb}_{ij}$. Substituting these in the left
+singles equation gives the compact expression
+\begin{equation}
+ k\big(l_{ef}^{im}W_{efam}-W_{iemn}l_{ae}^{mn}\big)
+ =-F_{na}G^L_{ni}+G^L_{af}F_{if}.
+\end{equation}
+The right field action uses its metric transpose. The implementation
+therefore needs neither a four-virtual ladder nor a mixed three-virtual
+field block. For $H(t)=H_0+\sum_\alpha c_\alpha(t)B_\alpha$ and fixed
+$T$, combine the three output ranks on either side using the same
+coefficients $c_\alpha(t)$. A change of $T$ requires fresh preparations.
+
+\subhead{Verification}
+The contraction generator expands the reference projections, all fixed
+blocks and each trial-dependent intermediate. After projection it compares
+every rational coefficient with the independent spin-orbital Wick and
+closed-shell singlet derivations. Dummy names and the allowed pair
+symmetries are removed before comparison. The numerical checks also
+use full determinant-space products at complex, nonstationary $T$.
+For example, the right reference vector gives $(\E,\Omega_1,\Omega_2)$.
+Setting $\Omega_1=0$ prematurely would miss both the doubles product
+and its transpose for a general applied field.
+
+\begingroup\small
+\begin{thebibliography}{9}\phantomsection\label{refs}
+\bibitem{hjo} T. Helgaker, P. Jørgensen and J. Olsen,
+\href{https://doi.org/10.1002/9781119019572.ch13}{\emph{Molecular Electronic-Structure Theory}},
+Chapter 13, Wiley (2000).
+\bibitem{eom} J. F. Stanton and R. J. Bartlett,
+\href{https://doi.org/10.1063/1.464746}{The equation of motion coupled-cluster method},
+\emph{J. Chem. Phys.} \textbf{98}, 7029--7039 (1993).
+\bibitem{gs} J. Gauss and J. F. Stanton,
+\href{https://doi.org/10.1063/1.470240}{Coupled-cluster calculations of nuclear magnetic resonance chemical shifts},
+\emph{J. Chem. Phys.} \textbf{103}, 3561--3577 (1995), Tables II and III.
+\end{thebibliography}
+\endgroup
+\end{document}

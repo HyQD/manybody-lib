@@ -42,7 +42,12 @@ def _add_slabs(out, subscripts, operands, scale, slab_size, *, integral=None):
         out[target] += scale * _contract(subscripts, sliced)
 
 
-_LADDER_TRANSPOSE = {"cdij,abcd->abij": False, "cdij,cdab->abij": True}
+_LADDER_TRANSPOSE = {
+    "cdij,abcd->abij": False,
+    "cdij,cdab->abij": True,
+    "abij,efab->efij": False,  # EOM right
+    "efij,efab->abij": True,   # EOM left
+}
 
 
 def add_terms(
@@ -53,7 +58,7 @@ def add_terms(
         return
     for numerator, denominator, subscripts, names in terms:
         scale = numerator / denominator
-        if ladder is not None and len(names) == 2 and names[1] == "u_vvvv":
+        if ladder is not None and len(names) == 2 and names[1] in ("u_vvvv", "v_vvvv"):
             product = ladder.apply(
                 get_operand(names[0]), transpose=_LADDER_TRANSPOSE[subscripts],
             )

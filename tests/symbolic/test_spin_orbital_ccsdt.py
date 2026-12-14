@@ -27,8 +27,8 @@ from symbolic_derivations.SymPy.spin_orbital_ccsdt_residuals import (
     derive_ccsdt_residuals,
     equation_sections,
 )
+from tests.symbolic.determinant_matrices import SpinOrbitalSpace
 from tests.symbolic.test_spin_orbital_ccsd import (
-    _DeterminantSpace,
     _evaluate,
     _hamiltonian,
     _kernel_amplitudes,
@@ -122,7 +122,7 @@ def test_ccsdt_density_permutations_expand_exactly():
 def test_ccsdt_residuals_against_determinants(equations):
     rng = np.random.default_rng(823)
     nocc = nvir = 4
-    space = _DeterminantSpace(nocc, nvir)
+    space = SpinOrbitalSpace(nocc, nvir)
     hamiltonian, h, v = _hamiltonian(space, rng)
     tensors, cluster, left, projectors = _trial_ccsdt(space, rng)
     f = h + np.einsum("piqi->pq", v[:, :nocc, :, :nocc])

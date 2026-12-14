@@ -24,7 +24,7 @@ from symbolic_derivations.SymPy._ccsd.reference import (
     reference_intermediates,
     reference_rdms,
 )
-from tests.symbolic.closed_shell.determinant_oracle import apply_fermion_sequence
+from tests.symbolic.determinant_matrices import SpinOrbitalSpace
 
 
 @pytest.fixture(scope="module")
@@ -69,32 +69,6 @@ def _evaluate(expression, tensors, free, nocc, nvir):
         contracted = np.einsum(*operands, output, optimize=True) if operands else 1
         result += float(coefficient) * contracted
     return result
-
-
-class _DeterminantSpace:
-    def __init__(self, nocc, nvir):
-        self.occupied = range(nocc)
-        self.virtual = range(nocc, nocc + nvir)
-        self.norb = nocc + nvir
-        self.basis = [
-            sum(1 << p for p in orbitals)
-            for orbitals in combinations(range(self.norb), nocc)
-        ]
-        self.rows = {determinant: row for row, determinant in enumerate(self.basis)}
-        self.reference = np.zeros(len(self.basis))
-        self.reference[0] = 1
-
-    def operator(self, upper, lower):
-        sequence = tuple(("create", p) for p in upper) + tuple(
-            ("annihilate", p) for p in reversed(lower)
-        )
-        matrix = np.zeros((len(self.basis), len(self.basis)))
-        for column, determinant in enumerate(self.basis):
-            for target, phase in apply_fermion_sequence(
-                {determinant: 1}, sequence
-            ).items():
-                matrix[self.rows[target], column] = phase.real
-        return matrix
 
 
 def _random_complex(rng, shape):
@@ -159,7 +133,7 @@ def test_residuals_against_determinants(equations):
     # Arbitrary trial amplitudes exercise the off-shell left singles correction.
     rng = np.random.default_rng(708)
     nocc, nvir = 3, 4
-    space = _DeterminantSpace(nocc, nvir)
+    space = SpinOrbitalSpace(nocc, nvir)
     hamiltonian, h, v = _hamiltonian(space, rng)
     tensors, cluster, left, projectors = _trial_ccsd(space, rng)
     tensors["f", 1] = h + np.einsum("piqi->pq", v[:, :nocc, :, :nocc])
@@ -256,7 +230,7 @@ def test_rdms_against_determinants(rdm_blocks):
     # Lambda is independent of T, even though every amplitude is complex.
     rng = np.random.default_rng(896)
     nocc, nvir = 4, 4
-    space = _DeterminantSpace(nocc, nvir)
+    space = SpinOrbitalSpace(nocc, nvir)
     tensors, cluster, left, _ = _trial_ccsd(space, rng)
     left = left @ expm(-cluster)
     right = expm(cluster) @ space.reference

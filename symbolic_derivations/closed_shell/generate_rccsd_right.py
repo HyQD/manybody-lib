@@ -30,6 +30,8 @@ def _render_component(
     factor: bool = False,
     permutation_latex: str = r"\mathcal{P}^{ab}_{ij}",
     group_permutation: bool = False,
+    terms_per_row: int = 3,
+    number_each_row: bool = True,
 ) -> str:
     groups = [(expression, None)]
     if factor:
@@ -51,11 +53,11 @@ def _render_component(
     for part, permutation in groups:
         bodies = [
             expression_to_latex(
-                Expression(part.terms[start : start + 3]),
+                Expression(part.terms[start : start + terms_per_row]),
                 rename_dummies=True,
                 reserved_indices=indices,
             )
-            for start in range(0, part.term_count, 3)
+            for start in range(0, part.term_count, terms_per_row)
         ]
         if permutation and group_permutation and len(bodies) > 1:
             lines = [
@@ -76,6 +78,8 @@ def _render_component(
                 rows.append(rf"{label} &= {body}")
     if not rows:
         rows.append(rf"{label} &= 0")
+    if not number_each_row:
+        rows[:-1] = [row + r" \notag" for row in rows[:-1]]
     return "\n".join([r"\begin{align}", " \\\\\n".join(rows), r"\end{align}"])
 
 
