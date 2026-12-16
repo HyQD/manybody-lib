@@ -264,6 +264,51 @@ python dev/generate_eom_ccsd_kernels.py --check
 python -m pytest -q tests/coupled_cluster/test_eom_ccsd*.py
 ```
 
+## Configuration weights
+
+Both EOM-CCSD namespaces provide `compute_configuration_weights`.
+Use the cluster amplitudes `t = (t1, t2)` and vectors
+`left = (l0, l1, l2)` and `right = (r0, r1, r2)` defined above.
+Singles use axes `(a, i)`, doubles use `(a, b, i, j)`, and
+`l0` and `r0` are scalars. The amplitudes and left duals follow the
+spin-orbital or HJO conventions of the selected namespace.
+
+```python
+w0, w1, w2 = eom.compute_configuration_weights(*t, *left, *right)
+reference, singles, doubles = eom.compute_configuration_weights(
+    *t, *left, *right, per_configuration=True
+)
+```
+
+In the working orthonormal orbital basis the signed weight of a
+determinant $|\Phi_\mu\rangle$ is
+
+$$
+W_\mu = \mathrm{Re}\bigl(
+\langle\Phi_0|L e^{-T}|\Phi_\mu\rangle
+\langle\Phi_\mu|e^T R|\Phi_0\rangle
+\bigr).
+$$
+
+The left and right amplitudes enter bilinearly. Their weights sum to
+`eom.compute_overlap(*left, *right).real`. The sum is one for a
+biorthonormal state and zero for a zero-overlap pair, whose individual
+weights can still be nonzero. The default returns the three rank totals
+for the reference, singles, and doubles. The dressed bra has support
+through doubles, so every higher-rank determinant has zero weight.
+
+With `per_configuration=True`, the reference is a scalar, singles
+have shape `(nvir, nocc)`, and the doubles matrix uses lexicographically
+ordered virtual pairs as rows and occupied pairs as columns.
+
+| Representation | Virtual pairs | Occupied pairs | Each entry represents |
+| --- | --- | --- | --- |
+| Spin orbitals | $a<b$ | $i<j$ | One determinant |
+| Closed-shell HJO | $a\le b$ | $i\le j$ | One spatial occupation summed over spin assignments |
+
+Summing either array gives its rank total.
+[Algebraic derivation](eom_ccsd_configuration_weights.md)
+
 ## Repeated actions at fixed T
 
 Use one preparation per independent operator. The same object works for

@@ -181,6 +181,38 @@ Use `--normal-ordered` for the reference-normal-ordered blocks and
 [regeneration instructions](../../dev/eom_ccsd_plan.md#4-derive-and-document-the-general-densities)
 cover the complete documents.
 
+## Configuration weights
+
+For a spatial occupation $\mathcal C$ in the fixed orthonormal working basis,
+sum the signed bilinear determinant weights over its spin assignments [3].
+
+$$
+W_{\mathcal C}=\mathrm{Re}\!\sum_{\mu\in\mathcal C}
+\langle\Phi_0|L e^{-T}|\Phi_\mu\rangle
+\langle\Phi_\mu|e^T R|\Phi_0\rangle .
+$$
+
+The amplitude arguments use the virtual-first HJO coordinates above. The
+same call returns real rank totals $(W_0,W_1,W_2)$ if the keyword is
+omitted. Their sum is $\mathrm{Re}\,\langle\Phi_0|LR|\Phi_0\rangle$.
+
+```python
+from manybody_lib.coupled_cluster.closed_shell.eom_ccsd import (
+    compute_configuration_weights,
+)
+
+w0, w1, w2 = compute_configuration_weights(
+    t1, t2, l0, l1, l2, r0, r1, r2, per_configuration=True
+)
+```
+
+The single entries are `w1[a, i]`. The doubles matrix has rows for spatial
+virtual pairs $a\le b$ and columns for spatial occupied pairs $i\le j$,
+both in lexicographic order. Repeated indices represent two electrons
+entering or leaving the same spatial orbital.
+[API conventions](../../dev/eom_ccsd_conventions.md#configuration-weights) ·
+[Algebraic derivation](../../dev/eom_ccsd_configuration_weights.md)
+
 ## Action and density formulas with transformed integrals
 
 The [companion PDF](closed_shell_eom_ccsd_t1transformed_expressions.pdf)
@@ -200,3 +232,4 @@ python dev/generate_eom_ccsd_documents.py --document closed-shell-t1 --pdf
 
 1. T. Helgaker, P. Jørgensen and J. Olsen, [Molecular Electronic-Structure Theory, Chapter 13](https://doi.org/10.1002/9781119019572.ch13), Wiley (2000).
 2. J. F. Stanton and R. J. Bartlett, [The equation of motion coupled-cluster method](https://doi.org/10.1063/1.464746), *J. Chem. Phys.* **98**, 7029–7039 (1993).
+3. H. E. Kristiansen, H. Kvernmoen, S. Kvaal and T. B. Pedersen, [Configuration Weights in Coupled-Cluster Theory](https://doi.org/10.1021/acs.jpca.4c07443), *J. Phys. Chem. A* **129**, 2638–2654 (2025).

@@ -173,6 +173,40 @@ Use `--normal-ordered` for the reference-normal-ordered blocks and
 [regeneration instructions](../../dev/eom_ccsd_plan.md#4-derive-and-document-the-general-densities)
 cover the two complete documents.
 
+## Configuration weights
+
+In the fixed orthonormal working basis, the weight of a Slater determinant
+is the real part of the product of its dressed bra and ket coefficients [2].
+The weight can be negative.
+
+$$
+W_\mu=\mathrm{Re}\!\left[
+\langle\Phi_0|L e^{-T}|\Phi_\mu\rangle
+\langle\Phi_\mu|e^T R|\Phi_0\rangle
+\right].
+$$
+
+The amplitude arguments use the virtual-first order above. The same call
+returns real rank totals $(W_0,W_1,W_2)$ if the keyword is omitted. Their
+sum is $\mathrm{Re}\,\langle\Phi_0|LR|\Phi_0\rangle$.
+
+```python
+from manybody_lib.coupled_cluster.spin_orbital.eom_ccsd import (
+    compute_configuration_weights,
+)
+
+w0, w1, w2 = compute_configuration_weights(
+    t1, t2, l0, l1, l2, r0, r1, r2, per_configuration=True
+)
+```
+
+The single entries are `w1[a, i]`. The doubles matrix has rows for virtual
+pairs $a<b$ and columns for occupied pairs $i<j$, both in lexicographic
+order. Each entry is one determinant weight.
+[API conventions](../../dev/eom_ccsd_conventions.md#configuration-weights) ·
+[Algebraic derivation](../../dev/eom_ccsd_configuration_weights.md)
+
 ## References
 
 1. J. F. Stanton and R. J. Bartlett, [The equation of motion coupled-cluster method](https://doi.org/10.1063/1.464746), *J. Chem. Phys.* **98**, 7029–7039 (1993).
+2. H. E. Kristiansen, H. Kvernmoen, S. Kvaal and T. B. Pedersen, [Configuration Weights in Coupled-Cluster Theory](https://doi.org/10.1021/acs.jpca.4c07443), *J. Phys. Chem. A* **129**, 2638–2654 (2025).
