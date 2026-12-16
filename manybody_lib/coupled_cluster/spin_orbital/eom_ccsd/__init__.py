@@ -10,6 +10,7 @@ T need not be stationary. L and R are independent and may have zero overlap.
 All actions retain the reference scalar. No input is conjugated or normalized.
 """
 
+from .configuration_weights import compute_configuration_weights
 from .one_body_sigma_l import compute_one_body_sigma_l
 from .one_body_sigma_r import compute_one_body_sigma_r
 from .one_rdm import compute_one_rdm
@@ -27,6 +28,7 @@ __all__ = [
     "compute_one_body_sigma_r",
     "compute_one_body_sigma_l",
     "compute_overlap",
+    "compute_configuration_weights",
     "compute_one_rdm",
     "compute_two_rdm",
 ]
