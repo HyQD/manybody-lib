@@ -24,9 +24,9 @@ from manybody_lib.configuration_interaction.closed_shell.cisdt.amplitudes import
 )
 from manybody_lib.coupled_cluster.closed_shell import (
     _contractions,
-    _lambda_density,
-    _lambda_products,
-    _triples,
+    _triples_dressing,
+    _triples_kernels,
+    _triples_program,
 )
 
 _PREPARED_EVALUATIONS = ("prepared_left", "lambda_action")
@@ -164,16 +164,8 @@ def _time_prepared(section, prepare, left_amplitudes, args):
 
 def _profile(section, call):
     timings = defaultdict(list)
+    phases = defaultdict(list)
     original = _contractions._contract
-    in_ladder = False
-
-    def timed_ladder(*args, **kwargs):
-        nonlocal in_ladder
-        in_ladder = True
-        try:
-            return _contractions_slabs(*args, **kwargs)
-        finally:
-            in_ladder = False
 
     def track(subscripts, operands):
         start = perf_counter()
@@ -181,12 +173,8 @@ def _profile(section, call):
         timings[subscripts].append(perf_counter() - start)
         return result
 
-    phases = defaultdict(list)
-
-    def time_phase(function, label, *, ladder_only=False):
+    def time_phase(function, label):
         def wrapped(*args, **kwargs):
-            if ladder_only and not in_ladder:
-                return function(*args, **kwargs)
             start = perf_counter()
             result = function(*args, **kwargs)
             phases[label].append(perf_counter() - start)
@@ -194,42 +182,21 @@ def _profile(section, call):
 
         return wrapped
 
-    _contractions_slabs = _contractions._add_slabs
-    # NumPy tensordot flattens the transposed inputs before calling dot.
-    # The difference includes copies, reshapes and tensordot dispatch.
-    oe_contract = import_module("opt_einsum.contract")
-    np_numeric = import_module("numpy._core.numeric")
     with ExitStack() as stack:
-        stack.enter_context(patch.object(_contractions, "_contract", track))
-        stack.enter_context(
-            patch.object(
-                _contractions,
-                "_add_slabs",
-                time_phase(timed_ladder, "four_virtual_ladder_and_dressing"),
-            )
-        )
+        for module in (_contractions, _triples_dressing, _triples_program):
+            stack.enter_context(patch.object(module, "_contract", track))
+        # The generated program includes the slabs and triangles of one block.
         for module, name, label in (
-            (oe_contract, "_tensordot", "ladder_tensordot"),
-            (np_numeric, "dot", "ladder_dot"),
-        ):
-            wrapper = time_phase(getattr(module, name), label, ladder_only=True)
-            stack.enter_context(patch.object(module, name, wrapper))
-        for module, name, label in (
-            (_triples, "_add_permutations", "triple_column_permutations"),
-            (_lambda_density, "add_shared_density", "shared_virtual_density"),
-            (
-                _lambda_products,
-                "evaluate_amplitude_products",
-                "weighted_amplitude_products",
-            ),
-            (_triples.TriplesContractions, "build_intermediates", "intermediates"),
+            (_triples_kernels, "dressed_blocks", "singles_dressing"),
+            (_triples_kernels, "add_right_ladder", "right_four_virtual_ladder"),
+            (_triples_kernels, "add_left_ladder", "left_four_virtual_ladder"),
+            (_triples_program, "run", "generated_contractions"),
+            (_triples_program, "sum_physical_columns", "column_sum_and_projection"),
+            (_triples_program, "physical_component", "multiplier_projection"),
         ):
             wrapper = time_phase(getattr(module, name), label)
             stack.enter_context(patch.object(module, name, wrapper))
         call(0)
-    if phases.get("ladder_dot") and phases.get("ladder_tensordot"):
-        packing = sum(phases["ladder_tensordot"]) - sum(phases["ladder_dot"])
-        phases["ladder_packing_and_dispatch"] = [packing]
     _emit(
         event="phases",
         section=section,
@@ -266,7 +233,7 @@ def main():
         "--max-cache-bytes",
         type=int,
         default=16 * 1024**2,
-        help="maximum bytes of the optional prepared weighted-amplitude cache",
+        help="maximum bytes of the optional prepared exchange-triples cache",
     )
     parser.add_argument("--profile", action="store_true")
     parser.add_argument("--verify", action="store_true")

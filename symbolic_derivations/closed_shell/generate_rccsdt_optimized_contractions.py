@@ -1,322 +1,404 @@
-"""Generate factored RCCSDT and RCCDT residuals using original integrals."""
+"""Generate the compact RCCSDT and RCCDT contraction program and its adjoint.
+
+The right equations come from the verified tables of the symbolic layer. With
+T1-dressed integrals, one program serves both methods. Differentiating the
+Lagrangian
+
+    L = E + lambda1 . R1 + lambda2 . R2 / 2 + lambda3 . R3 / 6
+
+backwards through that program gives the partial densities and the left
+residual. Each row ``out += c A B`` contributes ``c out_bar B`` to ``A_bar`` and
+``c out_bar A`` to ``B_bar``.
+"""
 
 from __future__ import annotations
 
 import argparse
-from dataclasses import replace
-from functools import cache
+from fractions import Fraction
+from itertools import combinations, permutations, product
 from pathlib import Path
-from pprint import pformat
 
-from _lambda_factorization import factor_schedule
-
-from generate_rccsd_contractions import REPO_ROOT, _SPACE, _term_spec
+from generate_rccsd_contractions import REPO_ROOT
 from generate_rccsd_optimized_contractions import _render_rows
-from generate_rccsdt_contractions import _triples_operand
 
-from manybody_lib.coupled_cluster.closed_shell._triples import _share_triples_products
-from manybody_lib.symbolic.closed_shell import Expression, Tensor
-from manybody_lib.symbolic.closed_shell.equations.rccsd_factorization import (
-    DRESSED_REFERENCE,
-    _dressed_definition,
-    _exchange_definition,
-    _expand,
-    _key,
-)
-from manybody_lib.symbolic.closed_shell.equations.rccsdt_factorization import (
-    _SINGLES,
-    _without,
-    factor_rccsdt,
-)
-from manybody_lib.symbolic.closed_shell.manifolds.rccsdt import (
-    RCCSDT_LAMBDA3,
-    RCCSDT_T3,
-)
-from manybody_lib.symbolic.closed_shell.presentation import (
-    ColumnPermutationPresentation,
-    TriplesColumnPermutationPresentation,
+from manybody_lib.symbolic.closed_shell.equations import _rccsdt_contractions as tables
+from manybody_lib.symbolic.closed_shell.equations.rccsdt_compact import (
+    verify_compact_rccsdt_right,
 )
 
-_OUTPUT_DIR = REPO_ROOT / "manybody_lib" / "coupled_cluster" / "closed_shell"
-_METHODS = ("ccsdt", "ccdt")
-_RANK_NAMES = {1: "SINGLES", 2: "DOUBLES", 3: "TRIPLES"}
+
+_OUTPUT = (
+    REPO_ROOT / "manybody_lib" / "coupled_cluster" / "closed_shell" / "_triples_specs.py"
+)
+# Electron exchange maps the other mixed blocks to these nine.
+_BLOCKS = ("oooo", "ooov", "oovv", "ovoo", "ovov", "ovvo", "ovvv", "vvvo", "vvoo")
+_VIRTUAL = set("abcdefgh")
+_AMPLITUDES = {
+    ("t", 4): "t2", ("t", 6): "t3", ("B", 4): "B2", ("B", 6): "B3",
+}
 
 
-def _spaces(indices):
-    return "".join(_SPACE[index.space] for index in indices)
+def _spaces(slots):
+    return "".join("v" if slot in _VIRTUAL else "o" for slot in slots)
 
 
-def _triples_axes(action):
-    # A substitution lower/upper index p -> action[p] uses the inverse
-    # axis order when written as a NumPy transpose of the representative.
-    inverse = tuple(action.index(position) for position in range(3))
-    return inverse + tuple(position + 3 for position in inverse)
+def _block(slots):
+    """Use electron exchange to name one of the stored integral blocks."""
+    if _spaces(slots) not in _BLOCKS:
+        p, q, r, s = slots
+        slots = q + p + s + r
+    if _spaces(slots) not in _BLOCKS:
+        raise ValueError(f"no stored integral block for {slots}")
+    return slots
 
 
-def _triples_group_axes(actions):
-    identity = (0, 1, 2)
-    if actions.count(identity) != 1 or any(
-        tuple(sorted(action)) != identity for action in actions
-    ):
-        raise ValueError(f"Invalid triples column permutations {actions}")
-    if len(set(actions)) != len(actions):
-        raise ValueError(f"Repeated triples column permutation in {actions}")
-    return tuple(_triples_axes(action) for action in actions if action != identity)
+def _operand(token):
+    key, slots = token.split(":")
+    if (key, len(slots)) in _AMPLITUDES:
+        return _AMPLITUDES[key, len(slots)], slots
+    if key in ("u", "L"):
+        slots = _block(slots)
+    return f"{key}_{_spaces(slots)}", slots
 
 
-def _is_shared_virtual_density(definition):
-    return (
-        _spaces(definition.indices) == "vvvv"
-        and bool(definition.expression)
-        and all(
-            len(term.factors) == 2
-            and all(isinstance(factor, Tensor) for factor in term.factors)
-            and {factor.symbol for factor in term.factors}
-            == {RCCSDT_LAMBDA3, RCCSDT_T3}
-            for term in definition.expression
-        )
-    )
-
-
-def _split_virtual_density(schedule, outputs, groups, names):
-    """Extract a four-virtual block and its cross-rank consumers."""
-
-    if len(names) != 1:
-        raise ValueError("Expected one shared four-virtual Lambda density")
-    (density,) = names
-    (producer,) = (terms for name, _, terms in schedule if name == density)
-    schedule = tuple(entry for entry in schedule if entry[0] != density)
-    if any(density in term[3] for _, _, terms in schedule for term in terms) or any(
-        density in term[3] for _, terms in groups for term in terms
-    ):
-        raise ValueError(
-            "Shared four-virtual density requires direct residual consumers"
-        )
-
-    consumers = []
-    for output, terms in outputs.items():
-        ordinary = []
-        for term in terms:
-            if density in term[3]:
-                if output not in ("SINGLES", "DOUBLES"):
-                    raise ValueError("Expected a singles or doubles density consumer")
-                consumers.append((1 if output == "SINGLES" else 2, term))
-            else:
-                ordinary.append(term)
-        outputs[output] = tuple(ordinary)
-    if not consumers:
-        raise ValueError("Shared four-virtual density has no residual consumers")
-    return schedule, (density, producer, tuple(consumers))
-
-
-def _contraction_schedule(intermediates, sectors, method, side):
-    by_key = {_key(definition.label): definition for definition in intermediates}
-
-    @cache
-    def definition_for(key):
-        definition = (
-            by_key.get(key) or _exchange_definition(*key) or _dressed_definition(*key)
-        )
-        if definition is not None and method == "ccdt":
-            return replace(
-                definition, expression=_without(definition.expression, _SINGLES)
+def _rows(output, terms):
+    rows = []
+    for coefficient, monomial in terms:
+        names, inputs = zip(*map(_operand, monomial.split()), strict=True)
+        coefficient = Fraction(coefficient)
+        rows.append(
+            (
+                coefficient.numerator,
+                coefficient.denominator,
+                f"{','.join(inputs)}->{output}",
+                names,
             )
-        return definition
+        )
+    return tuple(rows)
 
-    def inline(factor):
-        definition = definition_for(_key(factor))
-        if definition is None:
-            return None
-        expression = definition.expression
-        spaces = _spaces(definition.indices)
-        if (
-            definition.symbol == DRESSED_REFERENCE
-            or (
-                spaces == "vvvv"
-                and not (side == "left" and _is_shared_virtual_density(definition))
-            )
-            or (len(spaces) == 6 and spaces.count("v") > 3)
-            or not expression
-            or (expression.term_count == 1 and len(expression.terms[0].factors) == 1)
+
+# Simultaneous column permutations that leave an operand unchanged.
+_PAIR = ((0, 1), (1, 0))
+_COLUMN_SYMMETRIES = {
+    "t3": tuple(permutations(range(3))),
+    "R3_bar": tuple(permutations(range(3))),
+    "B3": ((0, 1, 2), (0, 2, 1)),
+    **dict.fromkeys(("t2", "B2", "R2_bar", "u_oovv", "L_oovv", "W_oooo"), _PAIR),
+}
+# These blocks are summed over permutations of the listed columns afterwards.
+_SYMMETRIZED = {"R3": (0, 1, 2), "B3_bar": (1, 2), "t3_bar": (0, 1, 2)}
+
+
+def _orderings(name, slots):
+    half = len(slots) // 2
+    upper, lower = slots[:half], slots[half:]
+    for order in _COLUMN_SYMMETRIES.get(name, (tuple(range(half)),)):
+        yield "".join(upper[k] for k in order) + "".join(lower[k] for k in order)
+
+
+def _equivalent(names, inputs, swapped, dummies):
+    """Match two products up to dummy labels and operand symmetries."""
+
+    original = sorted(zip(names, inputs, strict=True))
+    groups = [
+        [label for label in dummies if (label in _VIRTUAL) == virtual]
+        for virtual in (True, False)
+    ]
+    for orders in product(*map(permutations, groups)):
+        rename = str.maketrans(
+            "".join(label for group in groups for label in group),
+            "".join(label for order in orders for label in order),
+        )
+        choices = (
+            _orderings(name, slots.translate(rename))
+            for name, slots in zip(names, swapped, strict=True)
+        )
+        if any(
+            sorted(zip(names, choice, strict=True)) == original
+            for choice in product(*choices)
         ):
-            # Expose bare u_vvvv for tiling and let the path optimizer avoid
-            # rank-six intermediates with more than three virtual slots.
-            return definition
-        return None
+            return True
+    return False
 
-    definitions = {}
 
-    def visit(expression):
-        for term in expression:
-            for factor in term.factors:
-                if not isinstance(factor, Tensor):
-                    continue
-                key = _key(factor)
-                definition = definition_for(key)
-                if definition is not None and key not in definitions:
-                    lowered = _expand(definition.expression, inline)
-                    visit(lowered)
-                    definitions[key] = replace(definition, expression=lowered)
+def _symmetric_pair(target, subscripts, names):
+    """Return two virtual labels whose exchange leaves the contraction unchanged.
 
-    def lower(expression):
-        lowered = _expand(expression, inline)
-        visit(lowered)
-        return lowered
+    Half of the label pairs then suffice. The labels are either both summed, or
+    both free in a block that is summed over column permutations afterwards. In
+    that case their occupied partners must move with them.
+    """
 
-    expressions = {}
-    triples_groups = {}
-    for sector in sectors:
-        if sector.rank == 0:
-            continue
-        name = _RANK_NAMES[sector.rank]
-        polynomial = sector.polynomial
-        if isinstance(polynomial, ColumnPermutationPresentation):
-            if sector.rank != 2:
-                raise ValueError("A doubles column permutation must have rank two")
-            a, b, i, j = sector.indices
-            if dict(polynomial.substitutions) != {a: b, b: a, i: j, j: i}:
-                raise ValueError(
-                    "Expected a simultaneous virtual and occupied doubles exchange"
-                )
-            expressions["DOUBLES_PAIR"] = (
-                sector.indices,
-                lower(polynomial.representative),
-            )
-            polynomial = polynomial.explicit
-        elif isinstance(polynomial, TriplesColumnPermutationPresentation):
-            if sector.indices != polynomial.upper_indices + polynomial.lower_indices:
-                raise ValueError("Expected virtual-first triples permutation columns")
-            for group in polynomial.groups:
-                axes = _triples_group_axes(group.actions)
-                representative = lower(group.representatives)
-                if representative:
-                    if axes in triples_groups:
-                        raise ValueError(f"Duplicate triples permutation group {axes}")
-                    triples_groups[axes] = (sector.indices, representative)
-            polynomial = polynomial.explicit
-        if not isinstance(polynomial, Expression):
-            raise ValueError(
-                f"Unsupported residual presentation {type(polynomial).__name__}"
-            )
-        expressions[name] = (sector.indices, lower(polynomial))
+    inputs, output = subscripts.split("->")
+    inputs = inputs.split(",")
+    if len(inputs) < 2 or max(map(len, (*inputs, output))) < 6:
+        return ""
+    labels = "".join(dict.fromkeys(output + "".join(inputs)))
+    virtual = [label for label in labels if label in _VIRTUAL]
+    for pair in combinations(virtual, 2):
+        free = [label in output for label in pair]
+        partner = ()
+        if any(free):
+            columns = [output.find(label) for label in pair]
+            if not set(columns) <= set(_SYMMETRIZED.get(target, ())):
+                continue
+            partner = tuple(output[3 + column] for column in columns)
+        dummies = [label for label in labels if label not in (*output, *pair)]
+        swap = str.maketrans(
+            "".join((*pair, *partner)), "".join((*pair[::-1], *partner[::-1]))
+        )
+        swapped = [slots.translate(swap) for slots in inputs]
+        if _equivalent(names, inputs, swapped, dummies):
+            return "".join(pair)
+    return ""
 
-    names = {
-        key: f"{definition.symbol.name}_{_spaces(definition.indices)}"
-        for key, definition in definitions.items()
-    }
 
-    def operand(factor):
-        if isinstance(factor, Tensor):
-            name = names.get(_key(factor))
-            if name is not None:
-                return name, factor.indices
-        return _triples_operand(factor)
-
-    def specs(indices, expression):
-        return tuple(_term_spec(term, indices, operand) for term in expression)
-
-    schedule = tuple(
+def _annotate(program):
+    return tuple(
         (
-            names[key],
-            _spaces(definition.indices),
-            specs(definition.indices, definition.expression),
-        )
-        for key, definition in definitions.items()
-    )
-    outputs = {
-        name: specs(indices, expression)
-        for name, (indices, expression) in expressions.items()
-    }
-    groups = tuple(
-        (axes, specs(indices, expression))
-        for axes, (indices, expression) in triples_groups.items()
-    )
-    density = ()
-    amplitude_products = ()
-    if side == "left":
-        density_names = [
-            names[key]
-            for key, definition in definitions.items()
-            if _is_shared_virtual_density(definition)
-        ]
-        schedule, density = _split_virtual_density(
-            schedule, outputs, groups, density_names
-        )
-        amplitude_products, schedule = factor_schedule(
-            schedule, _share_triples_products
-        )
-    return schedule, outputs, groups, density, amplitude_products
-
-
-def _render_schedule(side, intermediates, outputs, groups, density, amplitude_products):
-    blocks = []
-    for name, spaces, terms in intermediates:
-        rows = _render_rows(terms, 12)
-        blocks.append(
-            f"    (\n        {name!r}, {spaces!r}, (\n{rows}\n        ),\n    ),"
-        )
-    rows = "\n".join(blocks)
-    sections = [f"{side}_INTERMEDIATES = (\n{rows}\n)"]
-    for name, terms in outputs.items():
-        sections.append(f"{side}_{name} = (\n{_render_rows(terms, 4)}\n)")
-    rendered_groups = "\n".join(
-        f"    (\n        {axes!r}, (\n{_render_rows(terms, 12)}\n        ),\n    ),"
-        for axes, terms in groups
-    )
-    if groups:
-        sections.append(f"{side}_TRIPLES_GROUPS = (\n{rendered_groups}\n)")
-    if side == "LEFT":
-        sections.append(
-            f"{side}_AMPLITUDE_PRODUCTS = {pformat(amplitude_products, width=84, compact=True)}"
-        )
-    if density:
-        name, producer, consumers = density
-        render_consumers = "\n".join(
-            f"        ({rank}, {term!r})," for rank, term in consumers
-        )
-        sections.append(
-            f"{side}_SHARED_DENSITY = (\n"
-            f"    {name!r},\n    (\n{_render_rows(producer, 8)}\n    ),\n"
-            f"    (\n{render_consumers}\n    ),\n)"
-        )
-    return "\n\n\n".join(sections)
-
-
-def generate(method, output_dir):
-    """Write the dependency-ordered schedule of one truncation."""
-
-    factorization = factor_rccsdt()
-    factored = next(block for block in factorization.methods if block.method == method)
-    sections = [
-        _render_schedule(
-            side.upper(),
-            *_contraction_schedule(
-                factorization.intermediates, getattr(factored, side), method, side
+            target,
+            spaces,
+            tuple(
+                (*row, _symmetric_pair(target, row[2], row[3])) for row in rows
             ),
         )
-        for side in ("right", "left")
-    ]
+        for target, spaces, rows in program
+    )
+
+
+def _exchange_blocks():
+    yield "B2", "vvoo", ((2, 1, "abij->abij", ("t2",)), (-1, 1, "abji->abij", ("t2",)))
+    yield "B3", "vvvooo", (
+        (2, 1, "abcijk->abcijk", ("t3",)),
+        (-1, 1, "abcjik->abcijk", ("t3",)),
+        (-1, 1, "abckji->abcijk", ("t3",)),
+    )
+    for slots in ("mnie", "mnef", "maef"):
+        p, q, r, s = slots
+        yield f"L_{_spaces(slots)}", _spaces(slots), _rows(
+            slots, ((2, f"u:{slots}"), (-1, f"u:{p}{q}{s}{r}"))
+        )
+
+
+def _right_program():
+    intermediates = (
+        *_exchange_blocks(),
+        *(
+            (f"{symbol}_{_spaces(slots)}", _spaces(slots), _rows(slots, terms))
+            for symbol, slots, terms in tables.blocks
+        ),
+    )
+    residuals = (
+        ("R1", "vo", _rows("ai", tables.right_singles)),
+        ("R2", "vvoo", _rows("abij", tables.right_doubles)),
+        ("R3", "vvvooo", _rows("abcijk", tables.right_triples)),
+    )
+    return intermediates, residuals
+
+
+def _adjoint(intermediates, residuals):
+    """Differentiate backwards, visiting the consumers of a block before it.
+
+    Return the partial densities of all operator blocks, followed by the
+    derivatives with respect to the amplitudes. Densities contain no integrals.
+    """
+
+    contributions = {}
+    for name, _, rows in (*intermediates, *residuals):
+        for numerator, denominator, subscripts, operands in rows:
+            inputs, output = subscripts.split("->")
+            inputs = inputs.split(",")
+            for position, (operand, slots) in enumerate(
+                zip(operands, inputs, strict=True)
+            ):
+                others = [k for k in range(len(operands)) if k != position]
+                sources = [output, *(inputs[k] for k in others)]
+                contributions.setdefault((operand, _spaces(slots)), []).append(
+                    (
+                        numerator,
+                        denominator,
+                        f"{','.join(sources)}->{slots}",
+                        (f"{name}_bar", *(operands[k] for k in others)),
+                    )
+                )
+    defined = {name: position for position, (name, _, _) in enumerate(intermediates)}
+    # Bare operands have no dependencies and come last.
+    order = sorted(
+        contributions, key=lambda key: defined.get(key[0], -1), reverse=True
+    )
+    derivatives = tuple(
+        (f"{name}_bar", spaces, tuple(contributions[name, spaces]))
+        for name, spaces in order
+    )
+    amplitudes = ("B3_bar", "B2_bar", "t2_bar", "t3_bar")
+    return (
+        tuple(block for block in derivatives if block[0] not in amplitudes),
+        tuple(block for block in derivatives if block[0] in amplitudes),
+    )
+
+
+def _energy_derivatives():
+    """Differentiate E = E_ref(T1) + L_oovv t2, which is independent of Lambda."""
+
+    ((coefficient, monomial),) = tables.right_energy_correlation
+    (integral, integral_slots), (amplitude, amplitude_slots) = map(
+        _operand, monomial.split()
+    )
+    if coefficient != 1:
+        raise ValueError("unexpected correlation-energy coefficient")
+    density = (
+        f"{integral}_bar",
+        _spaces(integral_slots),
+        ((1, 1, f"{amplitude_slots}->{integral_slots}", (amplitude,)),),
+    )
+    source = (
+        ("t1_bar", "vo", ((2, 1, "me->em", ("f_ov",)),)),
+        (
+            f"{amplitude}_bar",
+            _spaces(amplitude_slots),
+            ((1, 1, f"{integral_slots}->{amplitude_slots}", (integral,)),),
+        ),
+    )
+    return (density,), source
+
+
+def _singles_rows():
+    """Differentiate the T1-dressed operators with respect to t1[e, m].
+
+    Dressing replaces a virtual creation slot a by a - t1[a, m] m and an
+    occupied annihilation slot i by i + t1[e, i] e. Excitations commute, so
+    the derivative is again expressed in dressed blocks. The four-virtual
+    block is formed by rows and its terms use the bare integrals here.
+    """
+
+    rows = []
+    # One-body blocks, including the mean field of t1 in the dressed Fock.
+    for p, q in ("ij", "ia", "ai", "ab"):
+        spaces = _spaces(p + q)
+        density = f"f_{spaces}_bar"
+        if p in _VIRTUAL:
+            rows.append((-1, 1, f"e{q},m{q}->em", (density, f"f_{_spaces('m' + q)}")))
+        if q not in _VIRTUAL:
+            rows.append((1, 1, f"{p}m,{p}e->em", (density, f"f_{_spaces(p + 'e')}")))
+        for weight, slots in ((2, p + "m" + q + "e"), (-1, p + "m" + "e" + q)):
+            slots = _block(slots)
+            rows.append(
+                (weight, 1, f"{p}{q},{slots}->em", (density, f"u_{_spaces(slots)}"))
+            )
+    for spaces in _BLOCKS:
+        occupied, virtual = iter("ijkl"), iter("abcd")
+        slots = "".join(next(virtual if s == "v" else occupied) for s in spaces)
+        for position, space in enumerate(spaces):
+            creation = position < 2
+            if creation != (space == "v"):
+                continue
+            free, other = ("e", "m") if creation else ("m", "e")
+            density = slots[:position] + free + slots[position + 1 :]
+            integral = slots[:position] + other + slots[position + 1 :]
+            sign = -1 if creation else 1
+            if _spaces(integral) == "vvvv":
+                a, b, c, _ = integral
+                rows.extend(
+                    (
+                        (1, 1, f"{density},{a}{b}{c}e->em", ("u_vvvo_bar", "bare_vvvv")),
+                        (-1, 1, f"{density},{a}k,k{b}{c}e->em",
+                         ("u_vvvo_bar", "t1", "bare_ovvv")),
+                        (-1, 1, f"{density},{b}k,k{a}e{c}->em",
+                         ("u_vvvo_bar", "t1", "bare_ovvv")),
+                        (1, 1, f"{density},{a}k,{b}l,kl{c}e->em",
+                         ("u_vvvo_bar", "t1", "t1", "bare_oovv")),
+                    )
+                )
+                continue
+            integral = _block(integral)
+            rows.append(
+                (
+                    sign, 1, f"{density},{integral}->em",
+                    (f"u_{spaces}_bar", f"u_{_spaces(integral)}"),
+                )
+            )
+    return (("t1_bar", "vo", tuple(rows)),)
+
+
+def _render(name, comment, program):
+    blocks = "\n".join(
+        f"    (\n        {target!r}, {spaces!r}, (\n{_render_rows(rows, 12)}\n"
+        "        ),\n    ),"
+        for target, spaces, rows in _annotate(program)
+    )
+    return f"# {comment}\n{name} = (\n{blocks}\n)"
+
+
+def generate(output, *, verify=True):
+    """Check the compact equations exactly, then write the numerical program."""
+
+    if verify:
+        for method in ("ccsdt", "ccdt"):
+            verify_compact_rccsdt_right(method)
+    intermediates, residuals = _right_program()
+    densities, derivatives = _adjoint(intermediates, residuals)
+    energy_density, energy_source = _energy_derivatives()
+    sections = (
+        _render(
+            "INTERMEDIATES",
+            "Blocks of the right equations in dependency order.",
+            intermediates,
+        ),
+        _render(
+            "RIGHT",
+            "Representatives before the column sums and the triples projection.",
+            residuals,
+        ),
+        _render(
+            "DENSITIES",
+            "Derivatives of lambda . R with respect to every operator block, linear\n"
+            "# in Lambda and independent of the integrals. The seeds are R*_bar.",
+            densities,
+        ),
+        _render(
+            "LEFT",
+            "Derivatives of lambda . R with respect to the amplitudes.",
+            derivatives,
+        ),
+        _render(
+            "SINGLES",
+            "Derivative of the T1-dressed operators contracted with their densities.",
+            _singles_rows(),
+        ),
+        _render(
+            "ENERGY_DENSITIES",
+            "Operator derivative of the energy beyond its T1-dressed reference part.",
+            energy_density,
+        ),
+        _render(
+            "ENERGY_SOURCE",
+            "Amplitude derivatives of the energy, the left residual at zero Lambda.",
+            energy_source,
+        ),
+    )
     header = (
-        f'"""Generated original-integral R{method.upper()} intermediate and residual contractions.\n\n'
+        '"""Generated compact RCCSDT and RCCDT contractions in T1-dressed integrals.\n\n'
         "Regenerate with symbolic_derivations/closed_shell/"
-        f"generate_rccsdt_optimized_contractions.py --method {method}.\n"
+        "generate_rccsdt_optimized_contractions.py.\n"
+        "Rows contain numerator, denominator, einsum subscripts, operands, and a pair of\n"
+        "virtual labels whose exchange leaves the contraction unchanged, if there is one.\n"
+        "The four-virtual ladders are evaluated separately in _triples_ladder.py.\n"
         '"""\n'
     )
-    destination = output_dir / method / "_intermediate_specs.py"
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.write_text(
-        header + "\n\n" + "\n\n\n".join(sections) + "\n", encoding="utf-8"
-    )
-    print(destination)
+    output.write_text(header + "\n\n" + "\n\n\n".join(sections) + "\n", encoding="utf-8")
+    print(output)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--method", choices=(*_METHODS, "both"), default="both")
-    parser.add_argument("--output-dir", type=Path, default=_OUTPUT_DIR)
+    parser.add_argument("--output", type=Path, default=_OUTPUT)
+    parser.add_argument(
+        "--skip-verification",
+        action="store_true",
+        help="write the tables without the exact symbolic comparison",
+    )
     args = parser.parse_args()
-    for method in _METHODS if args.method == "both" else (args.method,):
-        generate(method, args.output_dir)
+    generate(args.output, verify=not args.skip_verification)
 
 
 if __name__ == "__main__":

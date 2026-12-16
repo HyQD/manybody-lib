@@ -1,11 +1,86 @@
 # Factorized RCCSDT and RCCDT residuals
 
-The public `rhs_t` and `rhs_l` kernels use original spatial integrals
-and the generated intermediates. The `rhs_t_ref` and `rhs_l_ref`
-modules evaluate the expanded equations for comparisons. RCCDT
-returns doubles and triples on both sides. The multiplier equations
-use the algebraic transpose of the four-virtual ladder, including for
-complex orbitals. [Conventions](closed_shell_cc_triples_conventions.md)
+The public kernels evaluate the compact equations below. The `rhs_t_ref`
+and `rhs_l_ref` modules evaluate the expanded equations for comparisons.
+RCCDT returns doubles and triples on both sides. No integral is
+approximated. [Conventions](closed_shell_cc_triples_conventions.md)
+
+## Compact equations
+
+The exact $T_1$ dressing of $f$ and $u$ removes $T_1$ from the doubles and
+triples equations. With $S$ the sum over the six simultaneous column
+permutations, the triples residual is
+
+$$
+R_3=P_{\rm phys}\,S\bigl[Z\bigr],\qquad
+\widehat t^{abc}_{ijk}=2t^{abc}_{ijk}-t^{abc}_{jik}-t^{abc}_{kji}.
+$$
+
+The representative $Z$ has nine contractions, two with $T_2$ and seven with
+$T_3$ or $\widehat t$. The earlier equations instead distributed $P_{\rm phys}$
+over every term. Products that contract an integral with three indices of
+$T_3$ enter through the two-body blocks $W_{vvvo}$ and $W_{ovoo}$, so no
+six-index intermediate other than $\widehat t$ is needed.
+
+- The left residual is the exact algebraic transpose of this program. The
+  generator differentiates each contraction, and the same partial densities
+  give the one- and two-particle density matrices.
+- The four-virtual ladders act on the even and odd combinations of ordered
+  orbital pairs, with a quarter of the multiplications. $T_2$ and $T_3$ share
+  one operator, whose rows are dressed a few at a time.
+- Two of the three ring contractions are unchanged when their spectator
+  columns are exchanged. They run over a triangle of virtual blocks. The
+  occupied ladder and the corresponding left contractions do the same.
+- Larger contractions run in slabs of about 32 MiB. The column sum and the
+  projection update the triples array in place.
+
+### Path selection
+
+The contraction planner limits intermediates to the largest operand. When no
+pair of operands satisfied the limit, opt_einsum contracted all remaining
+operands in one loop without BLAS. The RCCSDT right triples did so for
+$n_v>n_o^3$, and some two-particle density terms already at 5 × 19. These
+contractions are now planned without the limit. The helper is shared with the
+CCD, CCSD, and EOM-CCSD kernels, whose paths are otherwise unchanged.
+
+### Measurements
+
+The timings are the best of one or more warm complex128 calls on one P-core
+of a throttled Core i7-1260P laptop with MKL. Other programs were running
+and repeated calls varied by up to a factor of two, so only the ratios are
+meaningful. Peak memory is the traced allocation of one call, including the
+result, in units of one complex128 triples array.
+
+| Method | Size | Kernel | Earlier (s) | Compact (s) | Speedup | Earlier peak | Compact peak |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| RCCSDT | 3 × 5 | Right | 0.074 | 0.016 | 5× | 12.4 | 6.1 |
+| RCCSDT | 3 × 5 | Left | 0.138 | 0.030 | 5× | 28.5 | 7.6 |
+| RCCSDT | 5 × 19 | Right | 11.4 | 0.71 | 16× | 7.2 | 4.2 |
+| RCCSDT | 5 × 19 | Left | 17.3 | 1.49 | 12× | 21.2 | 5.3 |
+| RCCSDT | 5 × 19 | Pair | 28.1 | 2.12 | 13× | 22.2 | 7.4 |
+| RCCSDT | 5 × 19 | 2-RDM | 71.6* | 1.00 | 72× | – | 4.5 |
+| RCCSDT | 3 × 28 | Right | 302 | 1.34 | 225× | – | 4.4 |
+| RCCSDT | 5 × 30 | Right | 122 | 6.04 | 20× | – | 3.2 |
+| RCCSDT | 5 × 30 | Left | 123 | 7.64 | 16× | – | 4.2 |
+| RCCDT | 5 × 19 | Right | 8.2 | 0.69 | 12× | 7.0 | 4.1 |
+| RCCDT | 5 × 19 | Left | 16.2 | 1.09 | 15× | 20.8 | 5.0 |
+| RCCDT | 5 × 19 | Pair | 23.0 | 1.94 | 12× | 21.8 | 7.2 |
+
+\* The earlier 2-RDM is timed with the path selection already corrected. With
+the original selection it did not finish within 500 s at 5 × 12. The 3 × 28
+row also includes the effect of the path selection. The 3 × 28, 5 × 30, and
+2-RDM rows compare runs from different sessions.
+
+For H₂O in the cc-pVDZ basis (5 × 19) the converged densities reproduce the
+RCCSDT energy of −76.241352 Hartree to $2\times10^{-11}$ Hartree.
+
+[Regression tests](../tests/coupled_cluster/test_closed_shell_cc_triples_optimized.py) · [Symbolic comparison](../tests/symbolic/closed_shell/test_rccsdt_compact.py)
+
+# Earlier factorized schedules
+
+The sections below record the schedules that the compact equations replaced.
+Their timings use other machine settings and cannot be compared directly with
+the table above.
 
 ## Contraction and storage choices
 

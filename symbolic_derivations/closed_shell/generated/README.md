@@ -252,16 +252,17 @@ residuals in its appendices. [LaTeX source](../closed_shell_ccsdt_expressions.te
 
 ## Factorized numerical RCCSDT and RCCDT contractions
 
-The public `rhs_t` and `rhs_l` modules evaluate the factorized schedules
-in each method's `_intermediate_specs.py`. The schedules take the original
-spatial integrals and explicit singles for RCCSDT. They retain the
-doubles and triples permutation groups. The numerical four-virtual ladder
-contracts the bare integral in tiles. The left schedule factors weighted
-amplitude permutations and uses a shared four-virtual partial density, which
-is evaluated in slabs when its full shape exceeds the workspace limit.
-RCCDT has only doubles and triples residuals.
+The public residuals and densities evaluate one compact program in
+`manybody_lib/coupled_cluster/closed_shell/_triples_specs.py`. Both methods share
+it, because $T_1$ only enters through dressed integrals. The equations are
+tabulated in `equations/_rccsdt_contractions.py` of the symbolic layer and
+`verify_compact_rccsdt_right` expands them exactly against the BCH derivation.
+The generator differentiates the right program backwards to obtain the partial
+densities and the left residual. It also marks contractions that are unchanged
+when two virtual labels are exchanged, so that the kernels evaluate half of them.
 
-Regenerate the numerical schedules from the repository root.
+Regenerate the program from the repository root. The exact comparison takes
+several minutes, and `--skip-verification` omits it.
 
 ```console
 python symbolic_derivations/closed_shell/generate_rccsdt_optimized_contractions.py
