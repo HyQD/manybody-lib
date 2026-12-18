@@ -107,7 +107,7 @@ def _add_correlation(density, one_body, values):
         vvvv[a, : a + 1] = rows
         vvvv[: a + 1, a] = rows.swapaxes(1, 2)
         # The ladder operator also contains t2[ab,mn] u[mn,ef].
-        weight = np.ones(a + 1)
+        weight = np.ones(a + 1, dtype=rows.real.dtype)
         weight[a] = 0.5
         term = np.tensordot(values.t2[a, : a + 1] * weight[:, None, None], rows, (0, 0))
         oovv += term

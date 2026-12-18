@@ -19,7 +19,7 @@ from . import _triples_program
 class _Pairs:
     """Pack T2 and T3 into matrices over ordered virtual and occupied pairs."""
 
-    def __init__(self, nvir, nocc):
+    def __init__(self, nvir, nocc, dtype):
         self.nvir, self.nocc = nvir, nocc
         i, j = np.tril_indices(nocc)
         self._lower, self._upper = i * nocc + j, j * nocc + i
@@ -29,7 +29,9 @@ class _Pairs:
             (nvir * nocc + 1) * size for size in (len(i), len(distinct))
         )
         # A diagonal occupied pair occurs once in the sum over both orders.
-        half = np.where(i == j, 0.5, 1.0)
+        # Keep the real weights in the precision of the packed amplitudes.
+        half = np.ones(i.size, dtype=np.empty((), dtype=dtype).real.dtype)
+        half[i == j] = 0.5
         triples = np.broadcast_to(half[:, None], (nvir, len(i), nocc))
         self.occupied_weight = np.concatenate((triples.ravel(), half))
 
@@ -56,10 +58,14 @@ class _Pairs:
                 strict=True,
             ):
                 split = nvir * len(lower) * nocc
+                # Promote before the pair arithmetic so a narrow input
+                # cannot round away a component of the wider residual.
                 sector[rows, :split] = combine(
-                    triples[:, :, lower], triples[:, :, upper]
+                    triples[:, :, lower], triples[:, :, upper], dtype=dtype
                 ).reshape(a + 1, -1)
-                sector[rows, split:] = combine(doubles[:, lower], doubles[:, upper])
+                sector[rows, split:] = combine(
+                    doubles[:, lower], doubles[:, upper], dtype=dtype
+                )
         return sectors
 
     def unpack(self, even, odd, a, t2, t3):
@@ -69,7 +75,7 @@ class _Pairs:
         distinct pair also carries the contribution of its exchange.
         """
         nvir, nocc = self.nvir, self.nocc
-        weight = np.full(a + 1, 0.5)
+        weight = np.full(a + 1, 0.5, dtype=even.real.dtype)
         weight[a] = 0.25
         split_even = nvir * len(self._lower) * nocc
         split_odd = nvir * len(self._strict[0]) * nocc
@@ -115,7 +121,7 @@ def _operator_rows(blocks, t1, t2, pairs, start, stop, dtype):
     offset = pairs.rows(start).start
     count = pairs.rows(start, stop).stop - offset
     result = np.empty((count, nvir, nvir), dtype=dtype)
-    tau = np.empty((count, nocc, nocc), dtype=t2.dtype)
+    tau = np.empty((count, nocc, nocc), dtype=dtype)
     for a in range(start, stop):
         rows = pairs.rows(a)
         rows = slice(rows.start - offset, rows.stop - offset)
@@ -125,7 +131,9 @@ def _operator_rows(blocks, t1, t2, pairs, start, stop, dtype):
         if t1 is not None:
             block -= np.tensordot(t1[a], ovvv[:, : a + 1], axes=1)
             block -= np.tensordot(t1[: a + 1], ovvv[:, a], axes=1).swapaxes(1, 2)
-            tau[rows] += t1[a][:, None] * t1[: a + 1, None, :]
+            tau[rows] += np.multiply(
+                t1[a][:, None], t1[: a + 1, None, :], dtype=dtype
+            )
     result += np.tensordot(tau, oovv, axes=2)
     return result
 
@@ -145,7 +153,7 @@ def add_right_ladder(doubles, triples, blocks, t1, t2, t3):
     """Add the ladder terms to both representatives of the right residual."""
     nvir, nocc = t2.shape[0], t2.shape[-1]
     dtype = triples.dtype
-    pairs = _Pairs(nvir, nocc)
+    pairs = _Pairs(nvir, nocc, dtype)
     lower, upper, diagonal = _virtual_pairs(nvir)
     amplitudes = pairs.pack(t2, t3, 0, nvir, dtype)
     for start, stop in _ranges(nvir, dtype.itemsize):
@@ -187,7 +195,7 @@ def add_left_ladder(derivatives, blocks, t1, t2, t3, l2, l3):
     """
     nvir, nocc = t2.shape[0], t2.shape[-1]
     dtype = derivatives["t3_bar"].dtype
-    pairs = _Pairs(nvir, nocc)
+    pairs = _Pairs(nvir, nocc, dtype)
     lower, upper, _ = _virtual_pairs(nvir)
     amplitudes = pairs.pack(t2, t3, 0, nvir, dtype)
     results = tuple(np.zeros_like(sector) for sector in amplitudes)
@@ -230,7 +238,7 @@ def ladder_density(t2, t3, l2, l3, dtype):
     enters the energy with a factor of one half.
     """
     nvir, nocc = t2.shape[0], t2.shape[-1]
-    pairs = _Pairs(nvir, nocc)
+    pairs = _Pairs(nvir, nocc, dtype)
     lower, upper, _ = _virtual_pairs(nvir)
     amplitudes = pairs.pack(t2, t3, 0, nvir, dtype)
     for start, stop in _ranges(nvir, dtype.itemsize):

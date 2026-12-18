@@ -36,6 +36,10 @@ class _Inputs:
         nvir, nocc = self.t2.shape[0], self.t2.shape[-1]
         self.f, self.u = validate_integrals(f, numeric_array(u), nvir, nocc)
         self.dtype = np.result_type(self.f, self.u, *cluster)
+        if self.t1 is not None:
+            # Dressing forms and sums integral corrections before contraction
+            # with other operands. Use the residual precision for those sums.
+            self.t1 = self.t1.astype(self.dtype, copy=False)
         self.sizes = {"o": nocc, "v": nvir}
         self.empty = not (nocc and nvir)
         self.names = tuple(f"{rank}" for rank in range(4 - len(cluster), 4))
