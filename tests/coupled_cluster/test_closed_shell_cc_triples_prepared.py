@@ -132,14 +132,19 @@ def test_prepared_and_joint_residuals_with_empty_space(kernel, ranks, nocc, nvir
 
 
 @pytest.mark.parametrize("kernel,ranks", _METHODS)
-def test_prepared_lambda_limits_retained_weighted_arrays(kernel, ranks):
-    f, u, t, _, _ = _trial(2, 3, ranks, np.complex128, np.complex128, np.complex128)
+def test_prepared_lambda_limits_retained_exchange_triples(kernel, ranks):
+    f, u, t, lam, _ = _trial(2, 3, ranks, np.complex128, np.complex128, np.complex128)
+    expected = kernel.compute_rhs_l(f, u, *t, *lam)
     limit = t[-1].nbytes
     for budget in (0, limit - 1, limit):
         prepared = kernel.prepare_rhs_l(f, u, *t, max_cache_bytes=budget)
-        retained = sum(array.nbytes for array in prepared._weighted.values())
-        if prepared._density_cluster is not None:
-            retained += prepared._density_cluster.nbytes
-        assert retained <= budget
-        if budget == limit:
-            assert retained == limit
+        cached = prepared._exchange_triples
+        assert (cached is not None) == (budget == limit)
+        assert cached is None or cached.nbytes == limit
+        assert all(
+            block.ndim < 6 or block is cached or block is t[-1]
+            for block in prepared._operands.values()
+        )
+        _assert_blocks(prepared(*lam), expected)
+    with pytest.raises(ValueError, match="non-negative"):
+        kernel.prepare_rhs_l(f, u, *t, max_cache_bytes=-1)

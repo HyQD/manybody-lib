@@ -89,7 +89,7 @@ def _index(name: str, *, dummy: bool = False) -> Index:
     return factory(name, dummy=dummy)
 
 
-def _polynomial(free: str, terms) -> Expression:
+def _polynomial(free: str, terms, *, symbols=_SYMBOLS) -> Expression:
     """Assemble displayed contractions such as (2, 'l:ia F:jb')."""
 
     result = []
@@ -98,7 +98,7 @@ def _polynomial(free: str, terms) -> Expression:
         for token in monomial.split():
             key, slots = token.split(":")
             indices = tuple(_index(name, dummy=name not in free) for name in slots)
-            symbol = _SYMBOLS[key]
+            symbol = symbols[key]
             if isinstance(symbol, dict):
                 symbol = symbol[len(indices)]
             factors.append(symbol(*indices))

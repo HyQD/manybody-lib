@@ -134,9 +134,10 @@ the intermediates that depend on the trial $\Lambda$. The evaluator
 borrows the validated inputs and expects them to stay fixed. If a trial
 $\Lambda$ promotes the cluster amplitude dtype, that call rebuilds the
 fixed intermediates in the promoted dtype. The optional
-`max_cache_bytes` limits retained weighted cluster arrays and defaults to
-16 MiB. Set it to zero to retain only the fixed intermediates and the
-nonzero source blocks.
+`max_cache_bytes` limits one additional array of the size of $T_3$, the
+exchange combination $\widehat t$ of the
+[compact equations](closed_shell_cc_triples_benchmark.md#compact-equations). It
+defaults to 16 MiB. Without that array each call forms the combination again.
 
 RCCDT provides the same interface with ranks two and three. For coupled
 time propagation, `compute_rhs_pair` evaluates both residuals at the same
